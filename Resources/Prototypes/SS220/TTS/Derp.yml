@@ -1077,3 +1077,11 @@
       sexes: [ Female ]
     - !type:TtsSponsorRequirement
       sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: rustem2
+  name: "плейсхолдер"
+  description: "Это просто голос рустемчика, чтобы ничего вдруг не сломалось"
+  speaker: default
+  provider: Derp
+  categories: [ Misc ]

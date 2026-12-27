@@ -3359,3 +3359,101 @@
   categories: [ Misc ]
   requirement: !type:TtsSexRequirement
     sexes: [ Male ]
+
+
+
+- type: ttsVoice
+  id: admin_tf2
+  name: "Администратор"
+  description: "Администратор из ТФ2"
+  speaker: admin_tf2
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: default
+  name: "Рустам"
+  description: "Это реально он, это реально он!"
+  speaker: default
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: dio
+  name: "Дио"
+  description: "Погоди, это чё вова что-ли записывал?"
+  speaker: dio
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: dva_tanka
+  name: "Два танка"
+  description: "Мы просили два танка, всего два танка и мы бы не отправляли 12 гробов сейчас!"
+  speaker: dva_tanka
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: engineer
+  name: "Инжинер"
+  description: "Инжинер из нишевой игры ТФ2"
+  speaker: engineer
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: franklin
+  name: "Франклин"
+  description: "Это даня"
+  speaker: franklin
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: jotaro
+  name: "Джотаро"
+  description: "Заклятый враг дио"
+  speaker: jotaro
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: medic_tf2
+  name: "Медик"
+  description: "Не самый лучший медик, но что имеем то и имеем"
+  speaker: medic_tf2
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: motherfucker
+  name: "мазерфакер"
+  description: "Даже я не знаю кто это"
+  speaker: motherfucker
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: petr_2
+  name: "Пётр 2"
+  description: "Кто это? не знаю. Зачем он тут? тоже не знаю."
+  speaker: petr_2
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: pudge
+  name: "Брунчик"
+  description: "Это он, он самый, самый любимый... Брунчик"
+  speaker: pudge
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
+  id: zeus_dota_2
+  name: "Зевс"
+  description: "Ну типо молнии из глаз как у старого"
+  speaker: zeus
+  provider: NTTS
+  categories: [ Misc ]

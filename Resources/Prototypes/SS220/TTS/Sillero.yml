@@ -10600,3 +10600,10 @@
   categories: [ WOW ]
   requirement: !type:TtsSexRequirement
     sexes: [ Male ]
+- type: ttsVoice
+  id: rustem3
+  name: "плейсхолдер"
+  description: "Это просто голос рустемчика, чтобы ничего вдруг не сломалось"
+  speaker: default
+  provider: Silero
+  categories: [ Misc ]
