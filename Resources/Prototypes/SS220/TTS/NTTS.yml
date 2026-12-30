@@ -1228,15 +1228,15 @@
     # - !type:TtsSponsorRequirement
       # sponsorTier: Shlopa
 
-- type: ttsVoice
-  id: engineer
-  name: "Инженер"
-  description: "Голос персонажа Инженер из игры Team Fortress 2"
-  speaker: engineer
-  provider: NTTS
-  categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+# - type: ttsVoice
+#   id: engineer
+#   name: "Инженер"
+#   description: "Голос персонажа Инженер из игры Team Fortress 2"
+#   speaker: engineer
+#   provider: NTTS
+#   categories: [ Misc ]
+#   requirement: !type:TtsSexRequirement
+#     sexes: [ Male ]
 
 - type: ttsVoice
   id: heavy
@@ -2880,19 +2880,19 @@
     # - !type:TtsSponsorRequirement
       # sponsorTier: Shlopa
 
-- type: ttsVoice
-  id: zeus_dota_2
-  name: "Zeus"
-  description: "Голос персонажа Zeus из игры Dota 2"
-  speaker: zeus_dota_2
-  provider: NTTS
-  categories: [ Misc ]
-  requirement: !type:TtsAllRequirement
-    requirements:
-    - !type:TtsSexRequirement
-      sexes: [ Male ]
-    # - !type:TtsSponsorRequirement
-      # sponsorTier: BigShlopa
+# - type: ttsVoice
+#   id: zeus_dota_2
+#   name: "Zeus"
+#   description: "Голос персонажа Zeus из игры Dota 2"
+#   speaker: zeus_dota_2
+#   provider: NTTS
+#   categories: [ Misc ]
+#   requirement: !type:TtsAllRequirement
+#     requirements:
+#     - !type:TtsSexRequirement
+#       sexes: [ Male ]
+#     # - !type:TtsSponsorRequirement
+#       # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: mita
@@ -3395,6 +3395,14 @@
   categories: [ Misc ]
 
 - type: ttsVoice
+  id: engineer
+  name: "Инжинер"
+  description: "Инжинер из нишевой игры ТФ2"
+  speaker: engineer
+  provider: NTTS
+  categories: [ Misc ]
+
+- type: ttsVoice
   id: franklin
   name: "Франклин"
   description: "Это даня"
@@ -3443,7 +3451,7 @@
   categories: [ Misc ]
 
 - type: ttsVoice
-  id: zeus_alt
+  id: zeus_dota_2
   name: "Зевс"
   description: "Ну типо молнии из глаз как у старого"
   speaker: zeus

@@ -16,12 +16,9 @@
   - type: MeleeWeapon
     soundHit:
       path: /Audio/_Custom/Objects/konchat.ogg
-    wideAnimationRotation: 180
-    attackRate: 1
-    range: 10.0
-    damage:
-      types:
-        slash: 0
+  - type: EmitSoundOnActivate
+    sound:
+      path: /Audio/_Custom/noviy_polzovatel.ogg
   - type: Item
     size: Small
   - type: UseDelay
