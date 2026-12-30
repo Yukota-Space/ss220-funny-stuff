@@ -39,7 +39,9 @@ public partial class TtsSystem
             ConfigurationManager.OnValueChanged(CCVars220.TtsSileroApiUrl, v => _apiUrl = v, true);
             ConfigurationManager.OnValueChanged(CCVars220.TtsSileroApiToken, v =>
             {
-                _httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", v);
+                _httpClient.DefaultRequestHeaders.Authorization = string.IsNullOrWhiteSpace(v)
+                    ? null
+                    : new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", v);
                 _apiToken = v;
             }, true);
             ConfigurationManager.OnValueChanged(CCVars220.TtsSileroMaxCache, v =>
@@ -61,7 +63,8 @@ public partial class TtsSystem
 
         public override async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, string speaker, TtsKind kind)
         {
-            if (string.IsNullOrEmpty(_apiUrl) || string.IsNullOrEmpty(_apiToken))
+            if (!Uri.TryCreate(_apiUrl, UriKind.Absolute, out var endpoint)
+                || (!endpoint.IsLoopback && string.IsNullOrWhiteSpace(_apiToken)))
                 return null;
 
             ObserveWanted();

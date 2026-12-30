@@ -1,0 +1,30 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+blend_mode multiply;
+
+#include "/Textures/SS220/Shaders/normal_map_common.swsl"
+
+uniform sampler2D LightField;
+uniform highp vec2 StepX;
+uniform highp vec2 StepY;
+uniform highp float Detail;
+
+void fragment()
+{
+    highp vec4 texel = zTexture(UV);
+    highp vec3 n = decodeNormal(texel.rgb);
+    if (texel.a == 0.0 || dot(n.xy, n.xy) < 0.00001)
+        discard;
+
+    n.xy = vec2(abs(UV2.x) < 1.5 ? n.x : n.y, abs(UV2.y) < 1.5 ? n.x : n.y) * sign(UV2);
+    highp vec2 pos = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 delta = normalResponse(LightField, pos, StepX, StepY, n) * (texel.a * Detail);
+
+    // Clyde's multiply is dst * (src.rgb + 1 - src.a). This also preserves destination alpha.
+    highp float alpha = max(0.0, -min(delta.r, min(delta.g, delta.b)));
+    highp vec4 result = vec4(delta + alpha, alpha);
+    if (zAdjustResult(vec4(0.5)).r > 0.6)
+        result = zFromSrgb(result);
+    COLOR = result;
+}

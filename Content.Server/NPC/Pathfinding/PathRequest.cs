@@ -32,14 +32,19 @@ public abstract class PathRequest
 
     #region Data
 
+    internal readonly CancellationToken Cancellation;
     public readonly PathFlags Flags;
     public readonly int CollisionLayer;
     public readonly int CollisionMask;
+
+    //SS220-autonomous-raid
+    public IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? RaidDoorCosts;
 
     #endregion
 
     public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
     {
+        Cancellation = cancelToken;
         Start = start;
         Flags = flags;
         CollisionLayer = layer;
@@ -51,6 +56,9 @@ public abstract class PathRequest
 public sealed class AStarPathRequest : PathRequest
 {
     public EntityCoordinates End;
+
+    // SS220-autonomous-raid: preserves the total budget across time-sliced station routes.
+    internal int RaidNodesExpanded;
 
     /// <summary>
     /// How close we need to be to the end node to be considered as arrived.

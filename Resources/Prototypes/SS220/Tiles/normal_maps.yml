@@ -1,0 +1,129 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: tileNormalMap
+  id: FloorSteel
+  normal: /Textures/SS220/NormalMaps/steel.png
+
+- type: tileNormalMap
+  id: FloorSteelMini
+  normal: /Textures/SS220/NormalMaps/steel_mini.png
+
+- type: tileNormalMap
+  id: FloorSteelMono
+  normal: /Textures/SS220/NormalMaps/steel_mono.png
+
+- type: tileNormalMap
+  id: FloorSteelOffset
+  normal: /Textures/SS220/NormalMaps/steel_offset.png
+
+- type: tileNormalMap
+  id: FloorSteelDiagonal
+  normal: /Textures/SS220/NormalMaps/steel_diagonal.png
+
+- type: tileNormalMap
+  id: FloorSteelDiagonalMini
+  normal: /Textures/SS220/NormalMaps/steel_diagonal_mini.png
+
+- type: tileNormalMap
+  id: FloorSteelPavement
+  normal: /Textures/SS220/NormalMaps/steel_pavement.png
+
+- type: tileNormalMap
+  id: FloorSteelPavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorSteelHerringbone
+  normal: /Textures/SS220/NormalMaps/steel_herringbone.png
+
+- type: tileNormalMap
+  id: FloorDark
+  normal: /Textures/SS220/NormalMaps/steel.png
+
+- type: tileNormalMap
+  id: FloorDarkMini
+  normal: /Textures/SS220/NormalMaps/steel_mini.png
+
+- type: tileNormalMap
+  id: FloorDarkMono
+  normal: /Textures/SS220/NormalMaps/steel_mono.png
+
+- type: tileNormalMap
+  id: FloorDarkOffset
+  normal: /Textures/SS220/NormalMaps/steel_offset.png
+
+- type: tileNormalMap
+  id: FloorDarkDiagonal
+  normal: /Textures/SS220/NormalMaps/steel_diagonal.png
+
+- type: tileNormalMap
+  id: FloorDarkDiagonalMini
+  normal: /Textures/SS220/NormalMaps/steel_diagonal_mini.png
+
+- type: tileNormalMap
+  id: FloorDarkPavement
+  normal: /Textures/SS220/NormalMaps/steel_pavement.png
+
+- type: tileNormalMap
+  id: FloorDarkPavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorDarkHerringbone
+  normal: /Textures/SS220/NormalMaps/steel_herringbone.png
+
+- type: tileNormalMap
+  id: FloorWhite
+  normal: /Textures/SS220/NormalMaps/steel.png
+
+- type: tileNormalMap
+  id: FloorWhiteMini
+  normal: /Textures/SS220/NormalMaps/steel_mini.png
+
+- type: tileNormalMap
+  id: FloorWhiteMono
+  normal: /Textures/SS220/NormalMaps/steel_mono.png
+
+- type: tileNormalMap
+  id: FloorWhiteOffset
+  normal: /Textures/SS220/NormalMaps/steel_offset.png
+
+- type: tileNormalMap
+  id: FloorWhiteDiagonal
+  normal: /Textures/SS220/NormalMaps/steel_diagonal.png
+
+- type: tileNormalMap
+  id: FloorWhiteDiagonalMini
+  normal: /Textures/SS220/NormalMaps/steel_diagonal_mini.png
+
+- type: tileNormalMap
+  id: FloorWhitePavement
+  normal: /Textures/SS220/NormalMaps/steel_pavement.png
+
+- type: tileNormalMap
+  id: FloorWhitePavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorWhiteHerringbone
+  normal: /Textures/SS220/NormalMaps/steel_herringbone.png
+
+- type: tileNormalMap
+  id: FloorSteelSlatsContinuous
+  normal: /Textures/SS220/NormalMaps/steel_slats_continuous.png
+
+- type: tileNormalMap
+  id: FloorSteelHorizontalSlatsBordered
+  normal: /Textures/SS220/NormalMaps/steel_horizontal_slats_bordered.png
+
+- type: tileNormalMap
+  id: FloorSteelVerticalSlatsBordered
+  normal: /Textures/SS220/NormalMaps/steel_vertical_slats_bordered.png
+
+- type: tileNormalMap
+  id: Plating
+  normal: /Textures/SS220/NormalMaps/plating.png
+
+- type: tileNormalMap
+  id: PlatingRCD
+  normal: /Textures/SS220/NormalMaps/plating.png

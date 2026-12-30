@@ -9434,7 +9434,7 @@
       # sponsorTier: Shlopa
 
 - type: ttsVoice
-  id: Ladyvashj
+  id: LadyVashjWarcraft
   name: "Леди Вайш"
   description: "Голос персонажа «Леди Вайш» из вселенной Warcraft."
   speaker: ladyvashj

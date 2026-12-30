@@ -67,6 +67,7 @@ public sealed partial class AudioTab : Control
             _cfg.GetCVar(CCVars.MaxMaxAmbientSourcesConfigured));
 
         Control.AddOptionCheckBox(CCVars.LobbyMusicEnabled, LobbyMusicCheckBox);
+        Control.AddOptionCheckBox(CCVars220.StationAcoustics, StationAcousticsCheckBox); // SS220-acoustics
         Control.AddOptionCheckBox(CCVars.RestartSoundsEnabled, RestartSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.AdminSoundsEnabled, AdminSoundsCheckBox);

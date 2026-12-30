@@ -8,6 +8,7 @@ using Microsoft.IO;
 using Prometheus;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -31,6 +32,7 @@ public sealed partial class TtsSystem : SharedTtsSystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;
+    [Dependency] private IResourceManager _resources = default!;
 
     #region Prometheus
     private const string ProviderLabel = "provider";
@@ -74,20 +76,14 @@ public sealed partial class TtsSystem : SharedTtsSystem
 
     private readonly RecyclableMemoryStreamManager _memoryStreamPool = new();
 
-    private static readonly ProtoId<LocalizedDatasetPrototype> VoiceTestSamplesDatasetId = "TtsVoiceTestSamples";
-    private LocalizedDatasetPrototype _voiceTestSamplesDataset = default!;
-
     public override void Initialize()
     {
         base.Initialize();
-
-        _voiceTestSamplesDataset = _prototypeManager.Index(VoiceTestSamplesDatasetId);
 
         Subs.CVar(_cfg, CCVars220.MaxCharInTTSAnnounceMessage, x => _maxAnnounceMessageChars = x, true);
         Subs.CVar(_cfg, CCVars220.MaxCharInTTSMessage, x => _maxMessageChars = x, true);
         Subs.CVar(_cfg, CCVars220.TtsRequestTimeout, v => _requestTimeout = v, true);
 
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeNetworkEvent<RequestTtsVoiceTestEvent>(OnRequestTtsVoiceTest);
 
         // remove if Robust PR for clientCVar subs merged
@@ -101,25 +97,38 @@ public sealed partial class TtsSystem : SharedTtsSystem
         InitializeNTTS();
         InitializeDerp();
         InitializeSilero();
+        InitializeCatalog();
     }
 
-    private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+    public override void Update(float frameTime)
     {
-        ClearCache();
+        base.Update(frameTime);
+        UpdateCatalog(frameTime);
+    }
+
+    public override void Shutdown()
+    {
+        _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
+        ++_catalogRevision;
+        _catalogClient.Dispose();
+        base.Shutdown();
     }
 
     private void OnRequestTtsVoiceTest(RequestTtsVoiceTestEvent ev, EntitySessionEventArgs args)
     {
-        if (IsVoiceTestCooldowned(args.SenderSession))
+        if (ev.RequestId == 0 || IsVoiceTestCooldowned(args.SenderSession)
+            || !TryGetVoice(ev.VoiceId, out var voice)
+            || !IsVoiceOffered(voice) || voice.EditorHidden)
+        {
+            RaiseNetworkEvent(new TtsVoiceTestFailedEvent(ev.RequestId), args.SenderSession.Channel);
             return;
-
-        if (!_prototypeManager.TryIndex(ev.VoiceId, out var voice))
-            return;
+        }
 
         var request = new TtsVoiceTestRequest()
         {
+            RequestId = ev.RequestId,
             Voice = voice,
-            Text = Loc.GetString(_random.Pick(_voiceTestSamplesDataset.Values)),
+            Text = Loc.GetString("ss220-tts-preview-sample"),
             Receivers = [args.SenderSession]
         };
 
@@ -139,6 +148,8 @@ public sealed partial class TtsSystem : SharedTtsSystem
     {
         if (e.NewStatus == SessionStatus.Disconnected)
             _sessionsNotToSend.Remove(e.Session);
+        else if (e.NewStatus is SessionStatus.Connected or SessionStatus.InGame)
+            SendSileroCatalog(e.Session);
     }
 
     /// <summary>

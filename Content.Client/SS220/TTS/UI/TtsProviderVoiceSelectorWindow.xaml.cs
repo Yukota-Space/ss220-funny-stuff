@@ -19,7 +19,7 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
 
     public const float BetweenCategoriesMargin = 30f;
 
-    public event Action<TtsVoicePrototype>? OnVoiceSelected;
+    public event Action<TtsVoice>? OnVoiceSelected;
 
     private const int AllCategoriesOptionId = 0;
 
@@ -34,7 +34,7 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
     private readonly HashSet<SponsorTier> _selectedSponsorTiers = [];
     private string? _selectedCategoryId;
 
-    public readonly TtsProvider Provider;
+    public readonly TtsProvider? Provider;
 
     public TtsVoiceRequirementCheckData? RequirementsCheckData
     {
@@ -58,7 +58,7 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
     }
     private TtsVoiceRequirementCheckData? _requirementsCheckData;
 
-    public TtsProviderVoiceSelectorWindow(TtsProvider provider, TtsVoiceRequirementCheckData? checkData = null)
+    public TtsProviderVoiceSelectorWindow(TtsProvider? provider, TtsVoiceRequirementCheckData? checkData = null)
     {
         RobustXamlLoader.Load(this);
 
@@ -67,7 +67,8 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
         Provider = provider;
         _requirementsCheckData = checkData;
 
-        Title = Loc.GetString("ui-tts-provider-voice-selector-window-title", ("providerName", Provider.ToString()));
+        Title = provider == null ? Loc.GetString("ss220-tts-catalog-title")
+            : Loc.GetString("ui-tts-provider-voice-selector-window-title", ("providerName", provider.Value.ToString()));
         SearchLineEdit.OnTextChanged += _ => RefreshSearchState();
         OnlyAvailableCheckBox.OnToggled += _ => RefreshSearchState();
         OnlyMySexCheckBox.OnToggled += _ => RefreshSearchState();
@@ -89,13 +90,18 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
     {
         CategoryEntriesContainer.RemoveAllChildren();
 
-        var sortedCategories = _tts.EnumerateProviderVoiceCategories(Provider)
-            .Where(x => x.Value.Any(v => !v.EditorHidden))
-            .OrderByDescending(x => x.Key.SortPriority)
-            .ThenBy(x => GetPlainCategoryName(x.Key))
+        var sortedCategories = Enum.GetValues<TtsProvider>()
+            .Where(provider => (Provider == null || Provider == provider) && _tts.IsProviderEnabled(provider))
+            .SelectMany(_tts.EnumerateProviderVoiceCategories)
+            .GroupBy(category => category.Key.ID)
+            .Select(group => (Category: group.First().Key, Voices: group.SelectMany(category => category.Value)
+                .Where(voice => !voice.EditorHidden && _tts.IsVoiceOffered(voice)).DistinctBy(voice => voice.ID).ToList()))
+            .Where(entry => entry.Voices.Count > 0)
+            .OrderByDescending(entry => entry.Category.SortPriority)
+            .ThenBy(entry => GetPlainCategoryName(entry.Category))
             .ToList();
 
-        RefreshCategoryOptions(sortedCategories.Select(x => x.Key));
+        RefreshCategoryOptions(sortedCategories.Select(entry => entry.Category));
 
         foreach (var (category, voices) in sortedCategories)
         {
@@ -177,7 +183,8 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
 
                 var voicePassSearch = categoryPassSearch ||
                     voiceEntry.Voice.ID.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                    voiceEntry.Voice.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase);
+                    voiceEntry.Voice.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase) ||
+                    voiceEntry.Voice.Provider.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase);
 
                 var voicePassSex = sexCheckData == null ||
                     _tts.IsPassVoiceRequirements(voiceEntry.Voice, sexCheckData.Value);

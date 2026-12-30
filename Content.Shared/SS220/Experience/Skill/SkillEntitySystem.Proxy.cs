@@ -30,18 +30,20 @@ public partial class SkillEntitySystem : EntitySystem
     {
         experienceEntity = null;
 
-        DebugTools.AssertEqual(HasComp<SkillComponent>(skillUid), true);
-        DebugTools.AssertEqual(_container.IsEntityInContainer(skillUid), true, $"Got entity {ToPrettyString(skillUid)} with {nameof(SkillComponent)} but not in container");
-
         var experienceUid = Transform(skillUid).ParentUid;
-
         if (!TryComp<ExperienceComponent>(experienceUid, out var experienceComponent))
         {
+            // Deletion detaches a skill entity before removing its components.
+            if (TerminatingOrDeleted(skillUid) || (experienceUid.IsValid() && TerminatingOrDeleted(experienceUid)))
+                return false;
+
             Log.Error($"Got entity {ToPrettyString(skillUid)} in container which entity owner don't have {nameof(ExperienceComponent)}! Queued that entity to be deleted");
             QueueDel(skillUid);
             return false;
         }
 
+        DebugTools.AssertEqual(HasComp<SkillComponent>(skillUid), true);
+        DebugTools.AssertEqual(_container.IsEntityInContainer(skillUid), true, $"Got entity {ToPrettyString(skillUid)} with {nameof(SkillComponent)} but not in container");
         experienceEntity = (experienceUid, experienceComponent);
         return true;
     }

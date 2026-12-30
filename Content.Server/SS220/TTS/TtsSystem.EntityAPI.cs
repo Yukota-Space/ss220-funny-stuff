@@ -110,7 +110,7 @@ public partial class TtsSystem
         if (playTts)
         {
             preferences = new TtsVoicePreferences();
-            if (_prototypeManager.TryIndex(args.SpokeVoiceId, out var voice))
+            if (TryGetVoice(args.SpokeVoiceId, out var voice))
                 preferences.Add(voice.Provider, voice.ID);
 
             preferences.SoftMergeWith(DefaultAnnouncementVoicePreferences);

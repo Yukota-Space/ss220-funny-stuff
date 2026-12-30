@@ -447,6 +447,7 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         }
 
         steering.PathfindToken = new CancellationTokenSource();
+        var requestToken = steering.PathfindToken; //SS220-autonomous-raid
 
         var flags = _pathfindingSystem.GetFlags(uid);
 
@@ -455,8 +456,13 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             xform.Coordinates,
             steering.Coordinates,
             steering.Range,
-            steering.PathfindToken.Token,
-            flags);
+            requestToken.Token,
+            flags,
+            steering.RaidDoorCosts); // SS220-autonomous-raid
+
+        //SS220-autonomous-raid
+        if (requestToken.IsCancellationRequested || steering.PathfindToken != requestToken)
+            return;
 
         steering.PathfindToken = null;
 

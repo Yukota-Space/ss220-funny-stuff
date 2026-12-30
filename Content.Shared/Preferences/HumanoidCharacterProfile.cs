@@ -326,7 +326,7 @@ namespace Content.Shared.Preferences
                     continue;
 
                 var providerVoice = random.Pick(avaliableVoices);
-                voicePreferences.Add(provider, providerVoice);
+                voicePreferences.Add(provider, providerVoice.ID);
             }
 
             voicePreferences.SoftMergeWith(SharedTtsSystem.DefaultVoicePreferences);
@@ -749,13 +749,11 @@ namespace Content.Shared.Preferences
                 Session = session
             };
 
+            var validVoices = ttsSys.RemoveNotAvailableVoices(VoicePreferences, checkData);
             var notValidKeys = new List<TtsProvider>();
-            foreach (var (provider, voiceId) in VoicePreferences)
+            foreach (var (provider, _) in VoicePreferences)
             {
-                var valid = prototypeManager.TryIndex(voiceId, out var voice) &&
-                    ttsSys.IsPassVoiceRequirements(voice, checkData, out _);
-
-                if (valid)
+                if (validVoices.TryGetValue(provider, out _))
                     continue;
 
                 notValidKeys.Add(provider);

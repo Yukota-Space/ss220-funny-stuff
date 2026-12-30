@@ -8,6 +8,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 
 namespace Content.Shared.SS220.TTS.Systems;
 
@@ -20,10 +21,14 @@ public abstract partial class SharedTtsSystem : EntitySystem
     public const string TtsCommandsPrefix = "tts.";
 
     public event Action<TtsProvider, bool>? OnTtsProviderStateChanged;
+    public event Action? VoiceCatalogChanged;
 
     protected bool TtsEnabled = false;
 
     private readonly HashSet<TtsProvider> _enabledProviders = [];
+    private HashSet<string>? _sileroSpeakers;
+    private readonly List<TtsVoice> _localSileroVoices = new();
+    private readonly Dictionary<string, TtsVoice> _voicesById = new(StringComparer.Ordinal);
 
     public static readonly TtsVoicePreferences DefaultVoicePreferences = new()
     {
@@ -39,9 +44,21 @@ public abstract partial class SharedTtsSystem : EntitySystem
         [TtsProvider.Derp] = "Derp_glados"
     };
 
+    /// <summary>
+    /// Providers implemented by the game server.
+    /// </summary>
+    public static bool IsProviderSelectable(TtsProvider provider)
+    {
+        return provider is TtsProvider.NTTS or TtsProvider.Silero or TtsProvider.Derp;
+    }
+
     public override void Initialize()
     {
-        _cfg.OnValueChanged(CCVars220.TtsEnabled, v => TtsEnabled = v, true);
+        _cfg.OnValueChanged(CCVars220.TtsEnabled, enabled =>
+        {
+            TtsEnabled = enabled;
+            VoiceCatalogChanged?.Invoke();
+        }, true);
         _cfg.OnValueChanged(CCVars220.TtsNTTSEnabled, v => UpdateProviderEnabled(TtsProvider.NTTS, v), true);
         _cfg.OnValueChanged(CCVars220.TtsSileroEnabled, v => UpdateProviderEnabled(TtsProvider.Silero, v), true);
 
@@ -95,22 +112,22 @@ public abstract partial class SharedTtsSystem : EntitySystem
     /// Tries to get the currently available voice for the specified <paramref name="entity"/>, excluding those whose provider is disabled.
     /// </summary>
     /// <param name="allowOverride">Whether to allow overriding the entity's voice preferences via <see cref="GetTtsVoiceOverrideEvent"/>.</param>
-    public bool TryGetAvailableVoice(Entity<TtsComponent?> entity, [NotNullWhen(true)] out TtsVoicePrototype? voice, bool allowOverride = true)
+    public bool TryGetAvailableVoice(Entity<TtsComponent?> entity, [NotNullWhen(true)] out TtsVoice? voice, bool allowOverride = true)
     {
         voice = null;
-        return TryGetAvailableVoiceId(entity, out var id, allowOverride) && _proto.TryIndex(id, out voice);
+        return TryGetAvailableVoiceId(entity, out var id, allowOverride) && TryGetVoice(id, out voice);
     }
 
     /// <summary>
     /// Tries to get the currently available voice from the <paramref name="preferences"/>, excluding those whose provider is disabled.
     /// </summary>
-    public bool TryGetAvailableVoice(TtsVoicePreferences preferences, [NotNullWhen(true)] out TtsVoicePrototype? voice)
+    public bool TryGetAvailableVoice(TtsVoicePreferences preferences, [NotNullWhen(true)] out TtsVoice? voice)
     {
         voice = null;
-        return TryGetAvailableVoiceId(preferences, out var voiceId) && _proto.TryIndex(voiceId, out voice);
+        return TryGetAvailableVoiceId(preferences, out var voiceId) && TryGetVoice(voiceId, out voice);
     }
 
-    /// <inheritdoc cref="TryGetAvailableVoice(Entity{TtsComponent?}, out TtsVoicePrototype?, bool)"/>
+    /// <inheritdoc cref="TryGetAvailableVoice(Entity{TtsComponent?}, out TtsVoice?, bool)"/>
     public bool TryGetAvailableVoiceId(Entity<TtsComponent?> entity, [NotNullWhen(true)] out ProtoId<TtsVoicePrototype>? voiceId, bool allowOverride = true)
     {
         voiceId = null;
@@ -120,42 +137,32 @@ public abstract partial class SharedTtsSystem : EntitySystem
         if (!TryGetVoicePreferences(entity, out var preferences, allowOverride))
             return false;
 
-        foreach (var pair in preferences)
-        {
-            if (IsProviderEnabled(pair.Key))
-            {
-                voiceId = pair.Value;
-                return true;
-            }
-        }
-
-        return false;
+        return TryGetAvailableVoiceId(preferences, out voiceId);
     }
 
-    /// <inheritdoc cref="TryGetAvailableVoice(TtsVoicePreferences, out TtsVoicePrototype?)"/>
+    /// <inheritdoc cref="TryGetAvailableVoice(TtsVoicePreferences, out TtsVoice?)"/>
     public bool TryGetAvailableVoiceId(TtsVoicePreferences preferences, [NotNullWhen(true)] out ProtoId<TtsVoicePrototype>? voiceId)
     {
-        foreach (var pair in preferences)
+        foreach (var (_, id) in preferences)
         {
-            if (IsProviderEnabled(pair.Key))
+            if (TryGetVoice(id, out var voice) && IsVoiceOffered(voice))
             {
-                voiceId = pair.Value;
+                voiceId = id;
                 return true;
             }
         }
 
-        voiceId = null;
-        return false;
+        return TryGetDefaultPreferredVoice(out voiceId);
     }
 
     public bool IsProviderEnabled(TtsProvider provider)
     {
-        return TtsEnabled && _enabledProviders.Contains(provider);
+        return TtsEnabled && IsProviderSelectable(provider) && _enabledProviders.Contains(provider);
     }
 
     public bool IsAnyProviderEnabled()
     {
-        return TtsEnabled && _enabledProviders.Count > 0;
+        return TtsEnabled && _enabledProviders.Count != 0;
     }
 
     public bool TryGetDefaultPreferredVoice([NotNullWhen(true)] out ProtoId<TtsVoicePrototype>? protoId)
@@ -164,16 +171,64 @@ public abstract partial class SharedTtsSystem : EntitySystem
         if (!IsAnyProviderEnabled())
             return false;
 
-        foreach (var (provider, id) in DefaultVoicePreferences)
+        foreach (var (_, id) in DefaultVoicePreferences)
         {
-            if (!IsProviderEnabled(provider))
+            if (!TryGetVoice(id, out var voice) || !IsVoiceOffered(voice))
                 continue;
 
             protoId = id;
-            break;
+            return true;
         }
 
-        return protoId != null;
+        foreach (var voice in _voicesById.Values)
+        {
+            if (voice.EditorHidden || voice.Requirement != null || !IsVoiceOffered(voice))
+                continue;
+
+            protoId = new ProtoId<TtsVoicePrototype>(voice.ID);
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool IsVoiceOffered(TtsVoice voice)
+    {
+        return IsProviderEnabled(voice.Provider)
+            && (voice.Provider != TtsProvider.Silero || _sileroSpeakers == null || _sileroSpeakers.Contains(voice.Speaker));
+    }
+
+    public bool TryGetVoice(ProtoId<TtsVoicePrototype>? id, [NotNullWhen(true)] out TtsVoice? voice)
+    {
+        voice = null;
+        return id is { } key && _voicesById.TryGetValue(key.Id, out voice);
+    }
+
+    protected void SetSileroCatalog(string[]? speakers)
+    {
+        var names = speakers?.ToHashSet(StringComparer.Ordinal);
+        if (names == null ? _sileroSpeakers == null : _sileroSpeakers?.SetEquals(names) == true)
+            return;
+
+        _sileroSpeakers = names;
+        _localSileroVoices.Clear();
+        if (names != null)
+        {
+            var registered = _proto.EnumeratePrototypes<TtsVoicePrototype>()
+                .Where(voice => voice.Provider == TtsProvider.Silero)
+                .Select(voice => voice.Speaker)
+                .ToHashSet(StringComparer.Ordinal);
+            foreach (var speaker in names.Order(StringComparer.Ordinal))
+            {
+                if (registered.Contains(speaker))
+                    continue;
+
+                _localSileroVoices.Add(TtsVoice.FromLocalSilero(speaker));
+            }
+        }
+
+        BuildVoiceCaches();
+        VoiceCatalogChanged?.Invoke();
     }
 
     private void UpdateProviderEnabled(TtsProvider provider, bool enabled)
@@ -227,6 +282,7 @@ public struct TtsMetadata
     public string? ChannelPrototype;
     public NetEntity? Source;
     public NetEntity? PlayEntity;
+    public uint PreviewId;
 }
 
 [Flags]

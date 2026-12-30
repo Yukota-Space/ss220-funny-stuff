@@ -107,6 +107,8 @@ public sealed class MsgPlayTts : NetMessage
     private static void WriteMetadata(NetOutgoingMessage buffer, TtsMetadata metadata)
     {
         buffer.Write((byte)metadata.Kind);
+        if (metadata.Kind == TtsKind.VoiceTest)
+            buffer.Write(metadata.PreviewId);
 
         buffer.Write(metadata.Provider.HasValue);
         if (metadata.Provider is { } provider)
@@ -126,6 +128,9 @@ public sealed class MsgPlayTts : NetMessage
         {
             Kind = (TtsKind)buffer.ReadByte()
         };
+
+        if (metadata.Kind == TtsKind.VoiceTest)
+            metadata.PreviewId = buffer.ReadUInt32();
 
         if (buffer.ReadBoolean())
             metadata.Provider = (TtsProvider)buffer.ReadByte();

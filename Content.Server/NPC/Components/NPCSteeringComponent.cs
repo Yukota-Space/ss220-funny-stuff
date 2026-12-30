@@ -114,6 +114,9 @@ public sealed partial class NPCSteeringComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)] public PathFlags Flags = PathFlags.None;
 
+    //SS220-autonomous-raid
+    public IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? RaidDoorCosts;
+
     /// <summary>
     /// If the NPC is using a do_after to clear an obstacle.
     /// </summary>

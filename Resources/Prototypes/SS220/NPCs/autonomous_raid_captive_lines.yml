@@ -1,0 +1,73 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveHearing
+  values:
+    prefix: autonomous-raid-captive-hearing-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveQuestion
+  values:
+    prefix: autonomous-raid-captive-question-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveHeard
+  values:
+    prefix: autonomous-raid-captive-heard-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveRepeat
+  values:
+    prefix: autonomous-raid-captive-repeat-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveAsk
+  values:
+    prefix: autonomous-raid-captive-ask-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveQuiet
+  values:
+    prefix: autonomous-raid-captive-quiet-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveDistress
+  values:
+    prefix: autonomous-raid-captive-distress-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveRelease
+  values:
+    prefix: autonomous-raid-captive-release-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptivePurpose
+  values:
+    prefix: autonomous-raid-captive-purpose-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveIdentity
+  values:
+    prefix: autonomous-raid-captive-identity-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveLaughter
+  values:
+    prefix: autonomous-raid-captive-laughter-
+    count: 3
+
+- type: localizedDataset
+  id: AutonomousRaidCaptiveOtherQuestion
+  values:
+    prefix: autonomous-raid-captive-other-question-
+    count: 3

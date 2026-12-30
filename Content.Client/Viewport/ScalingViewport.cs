@@ -39,6 +39,8 @@ namespace Content.Client.Viewport
 
         public int CurrentRenderScale => _curRenderScale;
 
+        internal bool OwnsRenderViewport(IClydeViewport viewport) => ReferenceEquals(_viewport, viewport); //SS220-remembered-visibility
+
         /// <summary>
         ///     The eye to render.
         /// </summary>

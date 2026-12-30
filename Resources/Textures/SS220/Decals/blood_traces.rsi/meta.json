@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original artwork for SS220",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "boot_l"
+    },
+    {
+      "name": "boot_r"
+    },
+    {
+      "name": "bare_l"
+    },
+    {
+      "name": "bare_r"
+    },
+    {
+      "name": "drops_0"
+    },
+    {
+      "name": "drops_1"
+    },
+    {
+      "name": "drops_2"
+    },
+    {
+      "name": "splash"
+    },
+    {
+      "name": "smear"
+    }
+  ]
+}

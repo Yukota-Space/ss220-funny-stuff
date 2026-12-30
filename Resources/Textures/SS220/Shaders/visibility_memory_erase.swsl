@@ -1,0 +1,9 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+blend_mode none;
+
+void fragment()
+{
+    COLOR = vec4(0.0);
+}

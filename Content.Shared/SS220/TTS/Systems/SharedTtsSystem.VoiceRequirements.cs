@@ -7,12 +7,12 @@ namespace Content.Shared.SS220.TTS.Systems;
 
 public partial class SharedTtsSystem
 {
-    public bool IsPassVoiceRequirements(TtsVoicePrototype proto, TtsVoiceRequirementCheckData data)
+    public bool IsPassVoiceRequirements(TtsVoice proto, TtsVoiceRequirementCheckData data)
     {
         return IsPassVoiceRequirements(proto, data, out _);
     }
 
-    public bool IsPassVoiceRequirements(TtsVoicePrototype proto, TtsVoiceRequirementCheckData data, [NotNullWhen(false)] out FormattedMessage? reason)
+    public bool IsPassVoiceRequirements(TtsVoice proto, TtsVoiceRequirementCheckData data, [NotNullWhen(false)] out FormattedMessage? reason)
     {
         reason = null;
         if (proto.Requirement == null)
@@ -29,13 +29,16 @@ public partial class SharedTtsSystem
         var result = new TtsVoicePreferences();
         foreach (var (provider, voiceId) in preferences)
         {
-            if (!_proto.TryIndex(voiceId, out var voice))
-                continue;
-
-            if (!IsPassVoiceRequirements(voice, data))
-                continue;
-
-            result.Add(provider, voiceId);
+            if (TryGetVoice(voiceId, out var voice))
+            {
+                if (voice.Provider == provider && IsPassVoiceRequirements(voice, data))
+                    result.Add(provider, voiceId);
+            }
+            else if (provider == TtsProvider.Silero && TtsVoice.IsLocalSileroId(voiceId.Id))
+            {
+                // Preserve a selected model speaker when the local inference service is temporarily offline.
+                result.Add(provider, voiceId);
+            }
         }
 
         return result;

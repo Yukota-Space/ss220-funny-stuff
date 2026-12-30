@@ -25,6 +25,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Utility;
 using Robust.Shared.Containers;
 using Content.Server.SS220.Forensics.Components;
+using Content.Server.SS220.Blood; // SS220-blood
 using Content.Shared.Cloning.Events;
 using Content.Shared.Hands.Components;
 
@@ -33,6 +34,7 @@ namespace Content.Server.Forensics
     public sealed class ForensicsSystem : SharedForensicsSystem
     {
         [Dependency] private readonly IRobustRandom _random = default!;
+        [Dependency] private readonly BloodTraceSystem _blood = default!; // SS220-blood
         [Dependency] private readonly InventorySystem _inventory = default!;
         [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
@@ -50,7 +52,7 @@ namespace Content.Server.Forensics
             SubscribeLocalEvent<ForensicsComponent, MeleeHitEvent>(OnMeleeHit);
             SubscribeLocalEvent<ForensicsComponent, GotRehydratedEvent>(OnRehydrated);
             SubscribeLocalEvent<CleansForensicsComponent, AfterInteractEvent>(OnAfterInteract, after: new[] { typeof(AbsorbentSystem) });
-            SubscribeLocalEvent<ForensicsComponent, CleanForensicsDoAfterEvent>(OnCleanForensicsDoAfter);
+            SubscribeLocalEvent<CleansForensicsComponent, CleanForensicsDoAfterEvent>(OnCleanForensicsDoAfter); // SS220-blood
             SubscribeLocalEvent<DnaComponent, TransferDnaEvent>(OnTransferDnaEvent);
             SubscribeLocalEvent<DnaSubstanceTraceComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
             SubscribeLocalEvent<CleansForensicsComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
@@ -246,16 +248,13 @@ namespace Content.Server.Forensics
         /// <returns>True if the target can be cleaned and has some sort of DNA or fingerprints / fibers and false otherwise.</returns>
         public bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target)
         {
-            if (!TryComp<ForensicsComponent>(target, out var forensicsComp))
-            {
-                _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", Identity.Entity(target, EntityManager))), user, user, PopupType.MediumCaution);
-                return false;
-            }
+            // SS220-blood-begin
+            var hasOtherEvidence = TryComp<ForensicsComponent>(target, out var forensicsComp)
+                && (forensicsComp.Fingerprints.Count > 0 || forensicsComp.Fibers.Count > 0 || forensicsComp.MicroFibers.Count > 0
+                    || forensicsComp.DNAs.Count > 0 && forensicsComp.CanDnaBeCleaned);
 
-            var totalPrintsAndFibers = forensicsComp.Fingerprints.Count + forensicsComp.Fibers.Count + forensicsComp.MicroFibers.Count;//SS220 Micro_fibers
-            var hasRemovableDNA = forensicsComp.DNAs.Count > 0 && forensicsComp.CanDnaBeCleaned;
-
-            if (hasRemovableDNA || totalPrintsAndFibers > 0)
+            if (hasOtherEvidence || _blood.HasStain(target))
+            // SS220-blood-end
             {
                 var cleanDelay = cleanForensicsEntity.Comp.CleanDelay;
                 var doAfterArgs = new DoAfterArgs(EntityManager, user, cleanDelay, new CleanForensicsDoAfterEvent(), cleanForensicsEntity, target: target, used: cleanForensicsEntity)
@@ -264,7 +263,7 @@ namespace Content.Server.Forensics
                     BreakOnDamage = true,
                     BreakOnMove = true,
                     MovementThreshold = 0.01f,
-                    DistanceThreshold = forensicsComp.CleanDistance,
+                    DistanceThreshold = forensicsComp?.CleanDistance ?? 1.5f, // SS220-blood
                 };
 
                 _doAfterSystem.TryStartDoAfter(doAfterArgs);
@@ -281,14 +280,18 @@ namespace Content.Server.Forensics
 
         }
 
-        private void OnCleanForensicsDoAfter(EntityUid uid, ForensicsComponent component, CleanForensicsDoAfterEvent args)
+        // SS220-blood-begin
+        private void OnCleanForensicsDoAfter(EntityUid uid, CleansForensicsComponent component, CleanForensicsDoAfterEvent args)
         {
-            if (args.Handled || args.Cancelled || args.Args.Target == null)
+            if (args.Handled || args.Cancelled || args.Target is not { } target)
                 return;
 
-            if (!TryComp<ForensicsComponent>(args.Target, out var targetComp))
+            if (!TryComp<ForensicsComponent>(target, out var targetComp) && !_blood.HasStain(target))
                 return;
 
+            _blood.Clean(target);
+            targetComp ??= EnsureComp<ForensicsComponent>(target);
+            // SS220-blood-end
             targetComp.Fibers = new();
             targetComp.MicroFibers = new();//SS220 Micro_fibers
             targetComp.Fingerprints = new();

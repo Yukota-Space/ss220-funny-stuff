@@ -354,9 +354,11 @@ namespace Content.Server.NPC.Pathfinding
             EntityCoordinates end,
             float range,
             CancellationToken cancelToken,
-            PathFlags flags = PathFlags.None)
+            PathFlags flags = PathFlags.None,
+            IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? raidDoorCosts = null) // SS220-autonomous-raid
         {
             var request = GetRequest(entity, start, end, range, cancelToken, flags);
+            request.RaidDoorCosts = raidDoorCosts; // SS220-autonomous-raid
             return await GetPath(request, true);
         }
 

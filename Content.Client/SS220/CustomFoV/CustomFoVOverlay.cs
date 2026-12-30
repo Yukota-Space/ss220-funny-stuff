@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Numerics;
+using Content.Client.SS220.Visibility;
 using Content.Shared.SS220.CustomFoV;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -18,11 +19,13 @@ public sealed class CustomFoVOverlay : Overlay
     private readonly SpriteSystem _sprite;
     private readonly SharedTransformSystem _transform;
     private readonly MapSystem _map;
+    private readonly SS220VisibilityObserverSystem _visibilityMemory;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
     private readonly SpriteSpecifier _fovCorner;
     private readonly ShaderInstance _shader;
+    private readonly ShaderInstance _fogCorner;
     private readonly Dictionary<EntityUid, Dictionary<Vector2i, Entity<TransformComponent>>> _entMapDict = new();
 
     private static readonly ProtoId<ShaderPrototype> ShaderProtoId = "unshaded";
@@ -35,10 +38,12 @@ public sealed class CustomFoVOverlay : Overlay
         _fovCorner = new SpriteSpecifier.Texture(new("SS220/Misc/fov_corner.png"));
 
         _map = entMan.System<MapSystem>();
+        _visibilityMemory = entMan.System<SS220VisibilityObserverSystem>();
         _sprite = _entMan.System<SpriteSystem>();
         _transform = _entMan.System<SharedTransformSystem>();
 
-        _shader = _prototype.Index(ShaderProtoId).InstanceUnique();
+        _shader = _prototype.Index(ShaderProtoId).Instance();
+        _fogCorner = _prototype.Index(VisibilityMemoryOverlay.FogShader).Instance();
 
         ZIndex = (int) Shared.DrawDepth.DrawDepth.WallFovOverlay;
     }
@@ -51,6 +56,7 @@ public sealed class CustomFoVOverlay : Overlay
             return;
 
         var texture = _sprite.Frame0(_fovCorner);
+        var rememberCorners = _visibilityMemory.IsSamplingWallCorners(args.Viewport);
         var handle = args.WorldHandle;
 
         var customFovQuery = _entMan.AllEntityQueryEnumerator<FoVOverlayComponent>();
@@ -82,13 +88,15 @@ public sealed class CustomFoVOverlay : Overlay
             gridDict.Add(tile, entityEntry);
         }
 
-        handle.UseShader(_shader);
+        handle.UseShader(_visibilityMemory.UsesGrayFog(args.Viewport) ? _fogCorner : _shader);
 
         void DrawFoVCorner(Vector2 worldPosition, Angle worldRot)
         {
             var rotatedMatrix = Matrix3Helpers.CreateTransform(worldPosition, worldRot);
             handle.SetTransform(rotatedMatrix);
             handle.DrawTexture(texture, new Vector2(-0.5f, -0.5f));
+            if (rememberCorners)
+                _visibilityMemory.RecordNativeWallCorner(worldPosition, worldRot);
         }
 
         foreach (var (gridUid, objMap) in _entMapDict)

@@ -1,0 +1,21 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: raidArmament
+  id: AutonomousRaidSidearm
+  weapon: WeaponPistolViper
+  magazine: MagazinePistolHighCapacity
+  spareMagazines: 2
+
+- type: raidArmament
+  id: AutonomousRaidSMG
+  weapon: WeaponSubMachineGunC20r
+  magazine: MagazinePistolSubMachineGun
+  minimumDifficulty: 0.3
+  spareMagazines: 2
+
+- type: raidArmament
+  id: AutonomousRaidRifle
+  weapon: WeaponRifleLecter
+  magazine: MagazineRifle
+  minimumDifficulty: 0.72
+  spareMagazines: 3

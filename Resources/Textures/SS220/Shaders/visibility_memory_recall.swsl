@@ -1,0 +1,17 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+
+#include "/Textures/SS220/Shaders/visibility_memory_common.swsl"
+
+void fragment()
+{
+    highp vec4 memory = zTexture(UV);
+    if (memory.a < 0.99)
+        discard;
+
+    highp float light = dot(memory.rgb, vec3(0.2126, 0.7152, 0.0722));
+    highp vec3 remembered = mix(vec3(light), memory.rgb, 0.12);
+    // Composite the veil over the last observation, never over the live world.
+    COLOR = vec4(mix(remembered, MemoryFog, 0.38), 1.0);
+}

@@ -62,6 +62,30 @@ public sealed partial class CCVars220
     /// </summary>
     public static readonly CVarDef<int> TtsNTTSMaxCache =
         CVarDef.Create("tts.ntts.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Persistently stores generated NTTS audio on disk so phrases survive round and server restarts.
+    /// </summary>
+    public static readonly CVarDef<bool> TtsDiskCacheEnabled =
+        CVarDef.Create("tts.cache.disk_enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Maximum size of the persistent TTS cache on disk in megabytes. 0 disables storing new files.
+    /// </summary>
+    public static readonly CVarDef<int> TtsDiskCacheMaxSizeMb =
+        CVarDef.Create("tts.cache.max_disk_mb", 256, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Pre-generates fixed machine phrases (vending machines, etc.) in background after round start.
+    /// </summary>
+    public static readonly CVarDef<bool> TtsPrewarmEnabled =
+        CVarDef.Create("tts.prewarm.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Delay between pre-generation requests in milliseconds to avoid overloading the TTS backend.
+    /// </summary>
+    public static readonly CVarDef<int> TtsPrewarmDelayMs =
+        CVarDef.Create("tts.prewarm.delay_ms", 120, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
     #region Derp

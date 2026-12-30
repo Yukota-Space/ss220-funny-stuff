@@ -4,6 +4,8 @@
   id: GarlandYellow
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: Sprite
     sprite: SS220/Structures/Wallmounts/garland.rsi
     state: yellow_on
@@ -48,6 +50,8 @@
   id: GarlandYellowEmpty
   parent: PoweredlightEmpty
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: Sprite
     sprite: SS220/Structures/Wallmounts/garland.rsi
     state: yellow_off

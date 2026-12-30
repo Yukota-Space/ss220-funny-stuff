@@ -1,0 +1,54 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+uniform lowp vec4 StainColor;
+uniform highp float Coverage;
+uniform highp float Dryness;
+uniform sampler2D displacementMap;
+uniform highp vec4 displacementUV;
+uniform highp float DisplacementSize;
+varying highp vec2 displacementUVOut;
+
+void vertex()
+{
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+highp float grain(highp vec2 point)
+{
+    return fract(52.9829189 * fract(dot(point, vec2(0.06711056, 0.00583715))));
+}
+
+highp float spot(highp vec2 p, highp vec2 center, highp vec2 axes)
+{
+    highp vec2 distance = (p - center) / axes;
+    return exp(-dot(distance, distance));
+}
+
+void fragment()
+{
+    highp vec2 uv = UV;
+    highp float outerAlpha = 1.0;
+    if (DisplacementSize > 0.0)
+    {
+        lowp vec4 fit = texture2D(displacementMap, displacementUVOut);
+        highp vec2 offset = (fit.xy - vec2(128.0 / 255.0)) / (1.0 - 128.0 / 255.0);
+        uv += offset * TEXTURE_PIXEL_SIZE * DisplacementSize * vec2(1.0, -1.0);
+        outerAlpha = fit.a;
+    }
+
+    lowp vec4 fabric = zTexture(uv);
+    highp vec2 pixel = floor(uv / TEXTURE_PIXEL_SIZE);
+    highp vec2 p = mod(pixel, 32.0) / 32.0;
+    highp float blotches = max(
+        spot(p, vec2(0.52, 0.53), vec2(0.15, 0.27)),
+        max(spot(p, vec2(0.29, 0.38), vec2(0.10, 0.14)),
+            spot(p, vec2(0.72, 0.64), vec2(0.07, 0.13))));
+    highp float graininess = grain(pixel) * 0.16 + grain(floor(pixel * 0.40)) * 0.15;
+    highp float rim = blotches + graininess - mix(1.09, 0.25, clamp(Coverage, 0.0, 1.0));
+    highp float mask = smoothstep(-0.02, 0.10, rim);
+    highp float luma = dot(fabric.rgb, vec3(0.2126, 0.7152, 0.0722));
+    lowp vec3 blood = mix(StainColor.rgb * 0.87, StainColor.rgb * 0.55 + vec3(0.034, 0.015, 0.009), Dryness);
+    blood *= mix(0.82, 1.22, luma);
+    blood += (1.0 - Dryness) * 0.11 * smoothstep(0.05, 0.17, rim) * graininess;
+    COLOR = vec4(mix(fabric.rgb, blood, 0.89 * mask), fabric.a * outerAlpha);
+}
+

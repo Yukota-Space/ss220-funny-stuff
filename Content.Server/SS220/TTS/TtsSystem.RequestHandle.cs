@@ -287,13 +287,16 @@ public partial class TtsSystem
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
             return;
 
-        var validReceivers = ToValidReceivers(request.Receivers);
-        if (!validReceivers.Any())
+        using var response = await ConvertTextToSpeech(request.Text, request.Voice, TtsKind.VoiceTest);
+        if (!response.TryGetValue(out var audioData))
+        {
+            foreach (var receiver in request.Receivers)
+            {
+                if (receiver.Channel.IsConnected)
+                    RaiseNetworkEvent(new TtsVoiceTestFailedEvent(request.RequestId), receiver.Channel);
+            }
             return;
-
-        using var responce = await ConvertTextToSpeech(request.Text, request.Voice, TtsKind.VoiceTest);
-        if (!responce.TryGetValue(out var audioData))
-            return;
+        }
 
         var msg = new MsgPlayTts(new PlayTtsMessageData
         {
@@ -301,11 +304,12 @@ public partial class TtsSystem
             TtsMetadata = new TtsMetadata()
             {
                 Kind = TtsKind.VoiceTest,
+                PreviewId = request.RequestId,
                 Provider = request.Voice.Provider
             }
         });
 
-        foreach (var receiver in validReceivers)
+        foreach (var receiver in request.Receivers)
             SendTtsMessage(msg, receiver);
     }
 

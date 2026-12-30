@@ -1,0 +1,193 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: localizedDataset
+  id: AutonomousRaidRadio
+  values:
+    prefix: autonomous-raid-cue-radio-
+    count: 12
+
+- type: localizedDataset
+  id: AutonomousRaidContact
+  values:
+    prefix: autonomous-raid-cue-contact-
+    count: 12
+
+- type: localizedDataset
+  id: AutonomousRaidLostContact
+  values:
+    prefix: autonomous-raid-cue-lost-contact-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidMoving
+  values:
+    prefix: autonomous-raid-cue-moving-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidDocked
+  values:
+    prefix: autonomous-raid-cue-docked-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidBlocked
+  values:
+    prefix: autonomous-raid-cue-blocked-
+    count: 9
+
+- type: localizedDataset
+  id: AutonomousRaidEquipment
+  values:
+    prefix: autonomous-raid-cue-equipment-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidWounded
+  values:
+    prefix: autonomous-raid-cue-wounded-
+    count: 10
+
+- type: localizedDataset
+  id: AutonomousRaidBleeding
+  values:
+    prefix: autonomous-raid-cue-bleeding-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidBreathing
+  values:
+    prefix: autonomous-raid-cue-breathing-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidCritical
+  values:
+    prefix: autonomous-raid-cue-critical-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidTreating
+  values:
+    prefix: autonomous-raid-cue-treating-
+    count: 10
+
+- type: localizedDataset
+  id: AutonomousRaidStabilized
+  values:
+    prefix: autonomous-raid-cue-stabilized-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidSupplies
+  values:
+    prefix: autonomous-raid-cue-supplies-
+    count: 9
+
+- type: localizedDataset
+  id: AutonomousRaidRetreat
+  values:
+    prefix: autonomous-raid-cue-retreat-
+    count: 9
+
+- type: localizedDataset
+  id: AutonomousRaidSurrender
+  values:
+    prefix: autonomous-raid-cue-surrender-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidFear
+  values:
+    prefix: autonomous-raid-cue-fear-
+    count: 10
+
+- type: localizedDataset
+  id: AutonomousRaidFrustration
+  values:
+    prefix: autonomous-raid-cue-frustration-
+    count: 10
+
+- type: localizedDataset
+  id: AutonomousRaidAssured
+  values:
+    prefix: autonomous-raid-cue-assured-
+    count: 9
+
+- type: localizedDataset
+  id: AutonomousRaidLoss
+  values:
+    prefix: autonomous-raid-cue-loss-
+    count: 9
+
+- type: localizedDataset
+  id: AutonomousRaidBoarding
+  values:
+    prefix: autonomous-raid-cue-boarding-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidFoundObjective
+  values:
+    prefix: autonomous-raid-cue-found-objective-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidMissionSuccess
+  values:
+    prefix: autonomous-raid-cue-mission-success-
+    count: 10
+
+- type: localizedDataset
+  id: AutonomousRaidMissionFailure
+  values:
+    prefix: autonomous-raid-cue-mission-failure-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidThanks
+  values:
+    prefix: autonomous-raid-cue-thanks-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyStatus
+  values:
+    prefix: autonomous-raid-cue-reply-status-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyIdentity
+  values:
+    prefix: autonomous-raid-cue-reply-identity-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyWait
+  values:
+    prefix: autonomous-raid-cue-reply-wait-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyHelp
+  values:
+    prefix: autonomous-raid-cue-reply-help-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyMission
+  values:
+    prefix: autonomous-raid-cue-reply-mission-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyGreeting
+  values:
+    prefix: autonomous-raid-cue-reply-greeting-
+    count: 8
+
+- type: localizedDataset
+  id: AutonomousRaidReplyUnknown
+  values:
+    prefix: autonomous-raid-cue-reply-unknown-
+    count: 8

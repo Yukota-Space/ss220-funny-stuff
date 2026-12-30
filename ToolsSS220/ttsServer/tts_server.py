@@ -1,30 +1,54 @@
-from flask import Flask, json
-from flask import request
-from tts_processor import tts_creator
+import base64
 
-api = Flask(__name__)
-primary_speaker = 'aidar'
+from flask import Flask, Response, jsonify, request
 
-host = "127.0.0.1"
-port = 5005
-tts_module = tts_creator()
+from tts_processor import TtsCreator
 
-#Get request, consume text, make tts, build response, return to sender.
-@api.route('/tts/', methods=['GET'])
-def process_tts():
-   text = request.args.get('text')
-   original_speaker = request.args.get('speaker')
-   extension = request.args.get('ext')
-   print(f'Got request with text "{text}" and speaker: "{original_speaker}"') #Strictly debugging thing, uncomment if uncomfortable.
-   speaker = primary_speaker
-   if extension == 'ogg':
-      payload = tts_module.make_ogg(text=text, speaker=speaker, sample_rate=24000)
-   else:
-      payload = tts_module.make_wav(text=text, speaker=speaker, sample_rate=24000)
-   return payload
 
-if __name__ == '__main__':
-    #Note: if you don't change host and port, default setting to import to sensitive.dm will be "http://127.0.0.1:5000/tts/"
-    print(f'Server is starting up. TTS URL: "http://{host}:{port}/tts/"')
-    api.run(host=host, port=port)
+def create_app(synthesizer):
+    api = Flask(__name__)
+    api.config["MAX_CONTENT_LENGTH"] = 16_384
 
+    @api.get("/tts/voices")
+    def list_voices():
+        return jsonify(voices=list(synthesizer.speakers))
+
+    @api.route("/tts/", methods=["GET", "POST"])
+    def process_tts():
+        options = request.get_json(silent=True) if request.method == "POST" else request.args
+        if not hasattr(options, "get"):
+            return jsonify(error="Expected a JSON object"), 400
+
+        text = options.get("text")
+        speaker = options.get("speaker") or synthesizer.default_speaker
+        encoding = options.get("format", options.get("ext", "wav"))
+        ssml = options.get("ssml", False) is True
+
+        if not isinstance(text, str) or not text.strip() or len(text) > 4000:
+            return jsonify(error="Expected a non-empty text of at most 4000 characters"), 400
+        if not isinstance(speaker, str) or speaker not in synthesizer.speakers:
+            return jsonify(error="Speaker is unavailable"), 404
+        if encoding not in ("wav", "ogg"):
+            return jsonify(error="Unsupported output format"), 400
+
+        try:
+            audio = synthesizer.synthesize(text, speaker, encoding, ssml)
+        except (ValueError, AssertionError):
+            return jsonify(error="The model could not speak the supplied text"), 422
+        except RuntimeError as error:
+            api.logger.warning("TTS synthesis failed for %s (%s)", speaker, type(error).__name__)
+            return jsonify(error="The synthesis backend is unavailable"), 503
+
+        if request.method == "POST":
+            return jsonify(results=[{"audio": base64.b64encode(audio).decode("ascii")}])
+
+        mimetype = "audio/ogg" if encoding == "ogg" else "audio/wav"
+        return Response(audio, mimetype=mimetype)
+
+    return api
+
+
+if __name__ == "__main__":
+    host, port = "127.0.0.1", 5005
+    print(f'TTS URL: "http://{host}:{port}/tts/"')
+    create_app(TtsCreator()).run(host=host, port=port)

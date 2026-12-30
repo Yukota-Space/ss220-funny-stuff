@@ -61,7 +61,16 @@ public sealed partial class PathfindingSystem
 
             // TODO: Handling power + door prying
             // Door we should be able to open
-            if (isDoor && !isAccess && (request.Flags & PathFlags.Interact) != 0x0)
+            //SS220-autonomous-raid
+            if (isDoor && request.RaidDoorCosts != null && request.RaidDoorCosts.TryGetValue(
+                (end.GraphUid, new Vector2i((int) Math.Floor(end.Box.Center.X), (int) Math.Floor(end.Box.Center.Y))), out var doorCost))
+            {
+                if (doorCost <= 0f)
+                    return 0f;
+
+                modifier += doorCost;
+            }
+            else if (isDoor && !isAccess && (request.Flags & PathFlags.Interact) != 0x0)
             {
                 modifier += 0.5f;
             }

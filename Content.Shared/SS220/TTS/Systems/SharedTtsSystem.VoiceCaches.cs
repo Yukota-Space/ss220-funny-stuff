@@ -22,7 +22,7 @@ public partial class SharedTtsSystem
     /// <summary>
     /// Enumerates all voices for the specified <paramref name="categoryPrototype"/>
     /// </summary>
-    public IEnumerable<TtsVoicePrototype> EnumerateCategoryVoices(TtsVoiceCategoryPrototype categoryPrototype)
+    public IEnumerable<TtsVoice> EnumerateCategoryVoices(TtsVoiceCategoryPrototype categoryPrototype)
     {
         if (!_categoryVoicesCache.TryGetValue(categoryPrototype, out var voices))
             yield break;
@@ -34,12 +34,12 @@ public partial class SharedTtsSystem
     /// <summary>
     /// Enumerates all voices for the specified <paramref name="provider"/>
     /// </summary>
-    public IEnumerable<TtsVoicePrototype> EnumerateProviderVoices(TtsProvider provider)
+    public IEnumerable<TtsVoice> EnumerateProviderVoices(TtsProvider provider)
     {
         if (!_providerVoicesCache.TryGetValue(provider, out var categoryCache))
             yield break;
 
-        var returnedProtos = new HashSet<TtsVoicePrototype>();
+        var returnedProtos = new HashSet<TtsVoice>();
         foreach (var voice in categoryCache.Values.SelectMany(x => x))
         {
             if (!returnedProtos.Add(voice))
@@ -52,13 +52,13 @@ public partial class SharedTtsSystem
     /// <summary>
     /// Enumerates all voice categories for the specified <paramref name="provider"/>, along with their associated voices.
     /// </summary>
-    public IEnumerable<KeyValuePair<TtsVoiceCategoryPrototype, List<TtsVoicePrototype>>> EnumerateProviderVoiceCategories(TtsProvider provider)
+    public IEnumerable<KeyValuePair<TtsVoiceCategoryPrototype, List<TtsVoice>>> EnumerateProviderVoiceCategories(TtsProvider provider)
     {
         if (!_providerVoicesCache.TryGetValue(provider, out var categoryCache))
             yield break;
 
         foreach (var (category, voices) in categoryCache)
-            yield return new KeyValuePair<TtsVoiceCategoryPrototype, List<TtsVoicePrototype>>(category, voices);
+            yield return new KeyValuePair<TtsVoiceCategoryPrototype, List<TtsVoice>>(category, voices);
     }
 
     private void BuildVoiceCaches()
@@ -66,8 +66,17 @@ public partial class SharedTtsSystem
         _providerVoicesCache.Clear();
         _categoryVoicesCache.Clear();
 
-        foreach (var proto in _proto.EnumeratePrototypes<TtsVoicePrototype>())
+        _voicesById.Clear();
+        foreach (var configured in _proto.EnumeratePrototypes<TtsVoicePrototype>())
+            _voicesById.Add(configured.ID, TtsVoice.FromPrototype(configured));
+        foreach (var local in _localSileroVoices)
+            _voicesById.TryAdd(local.ID, local);
+
+        foreach (var proto in _voicesById.Values)
         {
+            if (!IsProviderSelectable(proto.Provider))
+                continue;
+
             var providerCategoryCache = _providerVoicesCache.GetOrNew(proto.Provider);
 
             if (proto.Categories.Count == 0)
@@ -99,5 +108,5 @@ public partial class SharedTtsSystem
 
     private sealed class ProviderVoicesCache : Dictionary<TtsProvider, CategoryVoicesCache> { }
 
-    private sealed class CategoryVoicesCache : Dictionary<TtsVoiceCategoryPrototype, List<TtsVoicePrototype>> { }
+    private sealed class CategoryVoicesCache : Dictionary<TtsVoiceCategoryPrototype, List<TtsVoice>> { }
 }

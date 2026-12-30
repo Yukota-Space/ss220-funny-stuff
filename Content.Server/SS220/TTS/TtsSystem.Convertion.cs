@@ -27,7 +27,7 @@ public partial class TtsSystem
     {
         foreach (var (provider, voiceId) in preferences)
         {
-            if (!IsProviderEnabled(provider) || !_prototypeManager.TryIndex(voiceId, out var voice))
+            if (!TryGetVoice(voiceId, out var voice) || voice.Provider != provider || !IsVoiceOffered(voice))
                 continue;
 
             var response = await ConvertTextToSpeech(text, voice, kind);
@@ -38,7 +38,7 @@ public partial class TtsSystem
         return (null, null);
     }
 
-    public async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, TtsVoicePrototype voice, TtsKind kind)
+    public async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, TtsVoice voice, TtsKind kind)
     {
         return await ConvertTextToSpeech(text, voice.Provider, voice.Speaker, kind);
     }

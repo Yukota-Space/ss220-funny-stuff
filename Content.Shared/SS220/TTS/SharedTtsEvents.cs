@@ -9,9 +9,22 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.SS220.TTS;
 
 [Serializable, NetSerializable]
-public sealed class RequestTtsVoiceTestEvent(ProtoId<TtsVoicePrototype> voiceId) : EntityEventArgs
+public sealed class RequestTtsVoiceTestEvent(ProtoId<TtsVoicePrototype> voiceId, uint requestId) : EntityEventArgs
 {
     public readonly ProtoId<TtsVoicePrototype> VoiceId = voiceId;
+    public readonly uint RequestId = requestId;
+}
+
+[Serializable, NetSerializable]
+public sealed class TtsVoiceTestFailedEvent(uint requestId) : EntityEventArgs
+{
+    public readonly uint RequestId = requestId;
+}
+
+[Serializable, NetSerializable]
+public sealed class TtsVoiceCatalogEvent(string[]? sileroSpeakers) : EntityEventArgs
+{
+    public readonly string[]? SileroSpeakers = sileroSpeakers;
 }
 
 [Serializable, NetSerializable]

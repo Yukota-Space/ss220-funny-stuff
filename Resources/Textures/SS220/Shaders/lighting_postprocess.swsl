@@ -1,0 +1,106 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D LIGHT_TEXTURE;
+uniform highp vec2 LightPixelSize;
+uniform highp vec2 BloomScale;
+uniform highp float Aspect;
+
+highp float peak(highp vec3 color)
+{
+    return max(color.r, max(color.g, color.b));
+}
+
+highp float luminance(highp vec3 color)
+{
+    return dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
+
+highp vec3 readLight(highp vec2 uv)
+{
+    return zTextureSpec(LIGHT_TEXTURE, clamp(uv, 0.0, 1.0)).rgb;
+}
+
+highp vec3 lightEmission(highp vec3 light)
+{
+    highp float intensity = peak(light);
+    return light * smoothstep(0.54, 2.45, intensity) / max(1.0, intensity);
+}
+
+highp vec3 compactBloom(highp vec2 uv)
+{
+    highp vec3 sampleColor = zTextureSpec(SCREEN_TEXTURE, clamp(uv, 0.0, 1.0)).rgb;
+    return sampleColor * smoothstep(0.60, 1.10, peak(sampleColor));
+}
+
+highp vec3 rollOffHighlights(highp vec3 color)
+{
+    highp float maximum = peak(color);
+    highp float excess = max(0.0, maximum - 0.73);
+    highp float mapped = min(maximum, 0.73) + 0.27 * excess / (excess + 0.27);
+    return color * (mapped / max(maximum, 0.0001));
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec4 original = zTextureSpec(SCREEN_TEXTURE, uv);
+    highp vec3 lightHere = readLight(uv);
+    highp float illumination = peak(lightHere);
+    highp vec3 nearGlow = vec3(0.0, 0.0, 0.0);
+    highp vec3 farGlow = vec3(0.0, 0.0, 0.0);
+    highp float lightAround = 0.0;
+    highp float emissionReached = 0.0;
+
+    // Separate the crisp highlight from the light that scatters through the nearby room.
+    for (lowp int index = 0; index < 6; index++)
+    {
+        highp float angle = (float(index) + 0.17) * 1.04719755;
+        highp vec2 direction = vec2(cos(angle), sin(angle));
+        highp vec2 offset = direction * BloomScale;
+        nearGlow += compactBloom(uv + offset * 0.25);
+
+        highp vec3 middle = readLight(uv + offset * 0.45);
+        highp vec3 farther = readLight(uv + offset);
+        highp float middleIntensity = peak(middle);
+        lightAround += middleIntensity;
+
+        // A dark gap between the receiving pixel and the emitter blocks most of the halo.
+        highp float bridge = smoothstep(0.065, 0.34, middleIntensity);
+        highp float similarity = 1.0 - 0.68 * smoothstep(0.15, 0.64, middleIntensity - illumination);
+        farGlow += lightEmission(farther) * bridge * similarity;
+        emissionReached += bridge;
+    }
+
+    nearGlow *= 0.16666667;
+    farGlow /= max(4.0, emissionReached);
+    lightAround *= 0.16666667;
+
+    highp float contact = smoothstep(0.025, 0.40, lightAround - illumination);
+    highp float shadow = 1.0 - smoothstep(0.06, 0.40, illumination);
+    highp vec3 scene = original.rgb * (1.0 - 0.16 * contact * shadow);
+
+    // Keep shadow texture readable and preserve the hue of both colored lamps and emissive sprites.
+    highp float lum = luminance(scene);
+    highp float saturation = 1.11 - 0.24 * shadow;
+    scene = max(vec3(0.0, 0.0, 0.0), mix(vec3(lum, lum, lum), scene, saturation));
+    scene *= mix(vec3(1.0, 0.999, 0.993), vec3(0.93, 1.012, 1.07), shadow * 0.72);
+    scene += original.rgb * (0.055 * shadow);
+
+    highp float receiver = smoothstep(0.028, 0.27, illumination);
+    highp vec3 localEmission = lightEmission(lightHere);
+    highp vec2 dx = vec2(max(LightPixelSize.x, BloomScale.x * 0.50), 0.0);
+    highp vec3 streak = lightEmission(readLight(uv - dx)) + lightEmission(readLight(uv + dx));
+    highp vec3 color = scene + nearGlow * mix(0.028, 0.15, receiver);
+    color += (localEmission * 0.055 + farGlow * 0.34 + streak * 0.035) * receiver;
+    color = rollOffHighlights(color);
+
+    highp vec2 lens = (uv - 0.5) * vec2(Aspect, 1.0);
+    highp float vignette = smoothstep(0.38, 1.20, length(lens));
+    color *= 1.0 - vignette * mix(0.075, 0.18, shadow);
+    highp float noise = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))));
+    color += (noise - 0.5) * 0.0038 * smoothstep(0.005, 0.042, peak(color));
+    COLOR = vec4(clamp(color, 0.0, 1.0), original.a);
+}
+

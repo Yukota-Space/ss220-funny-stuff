@@ -20,7 +20,6 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
 {
     [Dependency] private IUserInterfaceManager _ui = default!;
     [Dependency] private IInputManager _input = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
 
     private readonly TtsSystem _tts;
 
@@ -90,7 +89,9 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
             StopDragEntry();
         };
 
+        OpenCatalogButton.OnPressed += _ => OpenSelectorWindow(null);
         _tts.OnTtsProviderStateChanged += OnProviderStateChanged;
+        _tts.VoiceCatalogChanged += OnVoiceCatalogChanged;
 
         Refresh();
     }
@@ -119,16 +120,24 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
 
         CloseSelecotorWindow();
         _tts.OnTtsProviderStateChanged -= OnProviderStateChanged;
+        _tts.VoiceCatalogChanged -= OnVoiceCatalogChanged;
     }
 
     private void OnProviderStateChanged(TtsProvider provider, bool enabled)
     {
-        RefreshActiveEntry();
+        Refresh();
+    }
 
-        if (!_entriesDict.TryGetValue(provider, out var entry))
+    private void OnVoiceCatalogChanged()
+    {
+        if (_selectorWindow == null)
+        {
+            Refresh();
             return;
+        }
 
-        RefreshEntryState(entry);
+        _selectorWindow.Refresh();
+        RefreshActiveEntry();
     }
 
     public void Refresh()
@@ -139,11 +148,11 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
         var first = true;
         foreach (var (provider, protoId) in VoicePreferences)
         {
-            if (!_proto.TryIndex(protoId, out var proto))
-            {
-                DebugTools.Assert($"Failed to index voice prototype with id {protoId}");
+            if (!SharedTtsSystem.IsProviderSelectable(provider))
                 continue;
-            }
+
+            if (!_tts.TryGetVoice(protoId, out var proto))
+                continue;
 
             DebugTools.Assert(provider == proto.Provider, $"Prototype {protoId} does not use provider {provider.ToString()}");
 
@@ -197,15 +206,18 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
     /// </summary>
     private void RefreshActiveEntry()
     {
-        var found = false;
+        _tts.TryGetAvailableVoice(VoicePreferences, out var selected);
+        PreferredVoiceLabel.Text = selected == null
+            ? Loc.GetString("ss220-tts-catalog-no-selection")
+            : Loc.GetString("ss220-tts-catalog-voice-name", ("name", selected.Name), ("model", selected.Provider.ToString()));
+        PreferredVoicePreview.SetVoice(selected);
+        OpenCatalogButton.Disabled = !_tts.IsAnyProviderEnabled();
         foreach (var child in EntriesContainer.Children)
         {
             if (child is not TtsVoicePreferencesTableEntry entry)
                 continue;
 
-            var active = !found && _tts.IsProviderEnabled(entry.Prototype.Provider);
-            entry.SetActive(active);
-            found |= active;
+            entry.SetActive(entry.Prototype.ID == selected?.ID);
         }
     }
 
@@ -252,30 +264,37 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
         }
     }
 
-    private void OpenSelectorWindow(TtsProvider provider)
+    private void OpenSelectorWindow(TtsProvider? provider)
     {
-        if (_selectorWindow != null)
-            CloseSelecotorWindow();
+        CloseSelecotorWindow();
+        _tts.StopVoicePreview();
 
-        if (!_entriesDict.TryGetValue(provider, out var entry))
-            return;
+        TtsVoicePreferencesTableEntry? entry = null;
+        if (provider is { } model)
+        {
+            if (!_tts.IsProviderEnabled(model) || !_entriesDict.TryGetValue(model, out entry))
+                return;
 
-        entry.VoiceSelectorButton.Pressed = true;
+            entry.VoiceSelectorButton.Pressed = true;
+        }
 
         var window = new TtsProviderVoiceSelectorWindow(provider, _requirementsCheckData);
+        _selectorWindow = window;
+        _editingEntry = entry;
         window.OnClose += CloseSelecotorWindow;
         window.OnVoiceSelected += voice =>
         {
-            VoicePreferences[provider] = voice;
+            _tts.StopVoicePreview();
+            VoicePreferences[voice.Provider] = voice.ID;
+            if (provider == null)
+                VoicePreferences.SetIndex(voice.Provider, 0);
+
             CloseSelecotorWindow();
             Refresh();
-
             OnPreferencesChanged?.Invoke();
         };
 
         window.OpenCentered();
-        _selectorWindow = window;
-        _editingEntry = entry;
     }
 
     private void CloseSelecotorWindow()
@@ -283,8 +302,10 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
         if (_selectorWindow == null)
             return;
 
-        _selectorWindow.Close();
+        var window = _selectorWindow;
         _selectorWindow = null;
+        _tts.StopVoicePreview();
+        window.Close();
 
         _editingEntry?.VoiceSelectorButton.Pressed = false;
         _editingEntry = null;
@@ -316,7 +337,7 @@ public sealed partial class TtsVoicePreferencesTable : BoxContainer
         if (newPos != _draggedEntryStartPos)
         {
             VoicePreferences.Remove(entry.Prototype.Provider);
-            VoicePreferences.Insert(newPos, entry.Prototype.Provider, entry.Prototype);
+            VoicePreferences.Insert(newPos, entry.Prototype.Provider, entry.Prototype.ID);
             Refresh();
 
             OnPreferencesChanged?.Invoke();

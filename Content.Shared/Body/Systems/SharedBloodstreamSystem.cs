@@ -18,6 +18,7 @@ using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Rejuvenate;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.SS220.Blood; // SS220-blood
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -205,7 +206,7 @@ public abstract class SharedBloodstreamSystem : EntitySystem
         var prob = Math.Clamp(totalFloat / 25, 0, 1);
         if (totalFloat > 0 && SharedRandomExtensions.PredictedProb(_timing, prob, GetNetEntity(ent), GetNetEntity(args.Origin)))
         {
-            TryBleedOut(ent.AsNullable(), total / 5);
+            TryBleedOut(ent.AsNullable(), total / 5, args.Origin); // SS220-blood
             _audio.PlayPredicted(ent.Comp.InstantBloodSound, ent, args.Origin);
         }
 
@@ -450,7 +451,7 @@ public abstract class SharedBloodstreamSystem : EntitySystem
     /// <summary>
     /// Removes blood by spilling out the bloodstream.
     /// </summary>
-    public bool TryBleedOut(Entity<BloodstreamComponent?> ent, FixedPoint2 amount)
+    public bool TryBleedOut(Entity<BloodstreamComponent?> ent, FixedPoint2 amount, EntityUid? impactOrigin = null) // SS220-blood
     {
         if (!Resolve(ent, ref ent.Comp, logMissing: false)
             || !SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution)
@@ -464,6 +465,13 @@ public abstract class SharedBloodstreamSystem : EntitySystem
         if (!SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodTemporarySolutionName, ref ent.Comp.TemporarySolution, out var tempSolution))
             return true;
 
+        // SS220-blood-begin
+        if (leakedBlood.Volume > 0)
+        {
+            var bloodLost = new WoundBloodLostEvent(leakedBlood, impactOrigin);
+            RaiseLocalEvent(ent.Owner, ref bloodLost);
+        }
+        // SS220-blood-end
         tempSolution.AddSolution(leakedBlood, PrototypeManager);
 
         if (tempSolution.Volume > ent.Comp.BleedPuddleThreshold)

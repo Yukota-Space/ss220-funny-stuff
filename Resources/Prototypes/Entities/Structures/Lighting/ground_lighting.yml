@@ -5,6 +5,14 @@
   suffix: Always Powered
   parent: BaseStructure
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
+    lightMasks:
+    - sprite: "SS220/BloomLight/Masks/lightmask_lamp_soft.png"
+      modulate: "#FFFFFF90"
+    - sprite: "SS220/BloomLight/Masks/bulb_short.png"
+      modulate: "#FFFFFF80"
+      useShader: false
   - type: Sprite
     sprite: Structures/Lighting/LightPosts/small_light_post.rsi
     snapCardinals: true

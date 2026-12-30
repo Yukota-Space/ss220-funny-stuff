@@ -20,11 +20,15 @@ public partial class TtsSystem
 
     private sealed class TtsNTTSHandler : TtsProviderHandler
     {
+        private const string CacheVersion = "v2";
+
         private string _apiUrl = string.Empty;
 
         private readonly HttpClient _httpClient = CreateHttpClient();
 
         private readonly ConcurrentDictionary<TtsCacheKey, TtsResponse> _responsesInProgress = new();
+        private readonly object _inProgressLock = new();
+        private readonly TtsDiskCache _diskCache;
 
         protected override string SawmillName => "ntts_handler";
 
@@ -32,6 +36,7 @@ public partial class TtsSystem
 
         public TtsNTTSHandler(TtsSystem ttsSystem, IConfigurationManager cfg) : base(ttsSystem, cfg)
         {
+            _diskCache = new TtsDiskCache(ttsSystem._resources, cfg, Log);
             ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSApiUrl, v => _apiUrl = v, true);
             ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSApiToken, v =>
             {
@@ -48,12 +53,10 @@ public partial class TtsSystem
 
         public override async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, string speaker, TtsKind kind)
         {
-            if (string.IsNullOrEmpty(_apiUrl))
-                return null;
-
             ObserveWanted();
 
-            var cacheKey = new TtsCacheKey(TtsCacheKey.DefaultDivider, text, speaker, kind.ToString());
+            var processingMode = TtsSystem._useFFMpegProcessing ? "ff1" : "ff0";
+            var cacheKey = new TtsCacheKey(string.Join('\u001F', CacheVersion, processingMode, ((int) kind).ToString(), speaker, text));
 
             if (Cache.TryGet(cacheKey, out var data))
             {
@@ -62,33 +65,71 @@ public partial class TtsSystem
                 return data.Value.GetReference();
             }
 
-            try
+            TtsResponse response;
+            bool isOwner;
+            lock (_inProgressLock)
             {
-                if (!_responsesInProgress.TryGetValue(cacheKey, out var response) || response.Task is null)
+                if (!_responsesInProgress.TryGetValue(cacheKey, out response!))
                 {
                     response = TtsResponseManager.Rent();
-                    var task = StartRequest(text, speaker, kind, response);
-                    response.Task = task;
+                    response.Task = LoadOrGenerateAsync(cacheKey, text, speaker, kind, response);
                     _responsesInProgress[cacheKey] = response;
-                }
-
-                using var pendingReference = response.GetReference();
-                var isSuccess = await response.Task;
-
-                if (isSuccess)
-                {
-                    Cache.Cache(cacheKey, response);
-                    return response.GetReference();
+                    isOwner = true;
                 }
                 else
                 {
-                    return null;
+                    isOwner = false;
                 }
             }
-            finally
+
+            bool isSuccess;
+            using (var pendingReference = response.GetReference())
             {
-                _responsesInProgress.TryRemove(cacheKey, out _);
+                try
+                {
+                    isSuccess = await response.Task!;
+                    if (isSuccess)
+                        Cache.Cache(cacheKey, response);
+                }
+                finally
+                {
+                    if (isOwner)
+                    {
+                        lock (_inProgressLock)
+                        {
+                            if (_responsesInProgress.TryGetValue(cacheKey, out var current) && ReferenceEquals(current, response))
+                                _responsesInProgress.TryRemove(cacheKey, out _);
+                        }
+                    }
+                }
             }
+
+            return isSuccess ? response.GetReference() : null;
+        }
+
+        private async Task<bool> LoadOrGenerateAsync(TtsCacheKey cacheKey, string text, string speaker, TtsKind kind, TtsResponse response)
+        {
+            if (_diskCache.TryLoad(cacheKey, response))
+            {
+                ObserveReused();
+                Log.Debug($"Use disk cached sound for '{text}' speech by '{speaker}' speaker");
+                return true;
+            }
+
+            if (string.IsNullOrEmpty(_apiUrl))
+                return false;
+
+            var isSuccess = await StartRequest(text, speaker, kind, response);
+            if (isSuccess)
+                _diskCache.Save(cacheKey, response.Value.Buffer, response.Value.Length);
+
+            return isSuccess;
+        }
+
+        public override void ClearCache()
+        {
+            base.ClearCache();
+            _diskCache.Clear();
         }
 
         private async Task<bool> StartRequest(string text, string speaker, TtsKind kind, TtsResponse response)

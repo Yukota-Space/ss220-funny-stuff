@@ -7,6 +7,12 @@ using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
+using Content.Shared.ActionBlocker;
+using Content.Shared.DoAfter;
+using Content.Shared.Interaction;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.UserInterface;
+using Robust.Shared.Player;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Construction;
@@ -41,6 +47,90 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
     [Dependency] private readonly ThrowingSystem _throwing = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+
+    //SS220-autonomous-raid begin
+    [Dependency] private readonly ActionBlockerSystem _raidConsoleBlocker = default!;
+    [Dependency] private readonly SharedInteractionSystem _raidConsoleInteraction = default!;
+    [Dependency] private readonly SharedPowerReceiverSystem _raidConsolePower = default!;
+
+    internal bool IsRaidIdConsoleAvailable(EntityUid console)
+    {
+        return TryComp(console, out IdCardConsoleComponent? component) && component.Initialized
+            && Transform(console).Anchored && _raidConsolePower.IsPowered(console)
+            && _userInterface.HasUi(console, IdCardConsoleUiKey.Key)
+            && !_userInterface.IsUiOpen(console, IdCardConsoleUiKey.Key);
+    }
+
+    internal int GetRaidAccessGain(EntityUid console, EntityUid target, EntityUid donor)
+    {
+        if (!TryComp(console, out IdCardConsoleComponent? component)
+            || !TryBuildRaidAccessList(console, component, target, donor, out var tags, out var oldCount))
+            return 0;
+
+        return tags.Count - oldCount;
+    }
+
+    private bool TryBuildRaidAccessList(EntityUid console, IdCardConsoleComponent component, EntityUid target,
+        EntityUid donor, out List<ProtoId<AccessLevelPrototype>> tags, out int oldCount)
+    {
+        tags = new();
+        oldCount = 0;
+        if (target == donor || !HasComp<IdCardComponent>(target) || !HasComp<AccessComponent>(target)
+            || !HasComp<IdCardComponent>(donor) || !HasComp<AccessComponent>(donor)
+            || TryComp(console, out AccessReaderComponent? reader) && !_accessReader.IsAllowed(donor, console, reader))
+            return false;
+
+        tags = _access.TryGetTags(target)?.Distinct().ToList() ?? new List<ProtoId<AccessLevelPrototype>>();
+        oldCount = tags.Count;
+        if (!tags.TrueForAll(component.AccessLevels.Contains))
+            return false;
+
+        var donorTags = _accessReader.FindAccessTags(donor);
+        foreach (var tag in component.AccessLevels)
+        {
+            if (donorTags.Contains(tag) && !tags.Contains(tag))
+                tags.Add(tag);
+        }
+
+        return tags.Count > oldCount;
+    }
+
+    internal bool TryExtendRaidTargetAccess(EntityUid console, EntityUid actor, EntityUid expectedTarget, EntityUid expectedDonor)
+    {
+        if (!HasComp<Content.Server.SS220.AutonomousRaid.AutonomousRaiderComponent>(actor) || HasComp<ActorComponent>(actor)
+            || !IsRaidIdConsoleAvailable(console) || !TryComp(console, out IdCardConsoleComponent? component)
+            || component.TargetIdSlot.Item != expectedTarget || component.PrivilegedIdSlot.Item != expectedDonor
+            || !PrivilegedIdIsAuthorized(console, component, out var privileged) || privileged != expectedDonor
+            || !_raidConsoleBlocker.CanInteract(actor, console) || !_raidConsoleBlocker.CanComplexInteract(actor)
+            || !_raidConsoleInteraction.CanAccess(actor, console) || !_raidConsoleInteraction.InRangeUnobstructed(actor, console)
+            || TryComp(actor, out DoAfterComponent? doing) && doing.DoAfters.Count > 0
+            || !TryComp(console, out ActivatableUIComponent? ui) || !Equals(ui.Key, IdCardConsoleUiKey.Key)
+            || ui.AdminOnly || ui.InHandsOnly || ui.RequiredItems != null
+            || ui.SingleUser && ui.CurrentSingleUser != null && ui.CurrentSingleUser != actor
+            || !TryComp(expectedTarget, out IdCardComponent? id))
+            return false;
+
+        var userAttempt = new UserOpenActivatableUIAttemptEvent(actor, console, false);
+        RaiseLocalEvent(actor, userAttempt);
+        if (userAttempt.Cancelled)
+            return false;
+
+        var consoleAttempt = new ActivatableUIOpenAttemptEvent(actor, false);
+        RaiseLocalEvent(console, consoleAttempt);
+        if (consoleAttempt.Cancelled)
+            return false;
+
+        if (!TryBuildRaidAccessList(console, component, expectedTarget, expectedDonor, out var tags, out var oldCount))
+            return false;
+
+        var fullName = id.FullName ?? string.Empty;
+        var jobTitle = id.LocalizedJobTitle ?? string.Empty;
+        TryWriteToTargetId(console, fullName, jobTitle, tags, null, actor, component);
+        UpdateUserInterface(console, component, new WriteToTargetIdMessage(fullName, jobTitle, tags, null));
+        return (_access.TryGetTags(expectedTarget)?.Distinct().Count() ?? 0) > oldCount;
+    }
+
+    //SS220-autonomous-raid end
 
     public override void Initialize()
     {

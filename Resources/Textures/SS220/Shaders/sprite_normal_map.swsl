@@ -1,0 +1,39 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+#include "/Textures/SS220/Shaders/normal_map_common.swsl"
+
+uniform sampler2D NormalSheet;
+uniform highp vec4 NormalRect;
+uniform bool NormalSrgb;
+
+void fragment()
+{
+    highp vec4 albedo = zTexture(UV);
+#ifdef HAS_DFDX
+    // Clyde batches transformed sprite positions. Recover the real screen basis from the diffuse texels.
+    highp vec2 tx = dFdx(UV) / TEXTURE_PIXEL_SIZE;
+    highp vec2 ty = dFdy(UV) / TEXTURE_PIXEL_SIZE;
+    highp float determinant = tx.x * ty.y - tx.y * ty.x;
+    if (abs(determinant) > 0.000001 && NormalRect.z > NormalRect.x && NormalRect.w > NormalRect.y)
+    {
+        highp vec2 nUv = mix(NormalRect.xy, NormalRect.zw, UV2);
+        highp vec4 texel = texture2D(NormalSheet, nUv);
+#ifdef HAS_SRGB
+        if (NormalSrgb)
+            texel = zToSrgb(texel);
+#endif
+        highp vec3 n = decodeNormal(texel.rgb);
+        if (texel.a > 0.0 && dot(n.xy, n.xy) > 0.00001)
+        {
+            highp vec2 tangent = vec2(ty.y, -tx.y) / determinant;
+            highp vec2 bitangent = vec2(-ty.x, tx.x) / determinant;
+            highp float pixels = 32.0 * min(length(tangent), length(bitangent));
+            highp float detail = clamp((pixels - 6.0) / 10.0, 0.0, 1.0);
+            highp vec2 stepSize = 20.8 * SCREEN_PIXEL_SIZE;
+            highp vec2 pos = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+            albedo.rgb *= 1.0 + normalResponse(lightMap, pos, tangent * stepSize, bitangent * stepSize, n) * (texel.a * detail);
+        }
+    }
+#endif
+    COLOR = albedo;
+}

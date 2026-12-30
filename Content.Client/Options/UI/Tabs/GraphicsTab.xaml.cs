@@ -22,6 +22,9 @@ public sealed partial class GraphicsTab : Control
 
         Control.AddOptionCheckBox(CVars.DisplayVSync, VSyncCheckBox);
         Control.AddOptionCheckBox(CCVars220.BloomLightingEnabled, BloomLightingCheckBox); // SS220 Grafon-Lighting
+        Control.AddOptionCheckBox(CCVars220.LightingPostProcessEnabled, LightingPostProcessCheckBox); // SS220 lighting-overhaul
+        Control.AddOptionCheckBox(CCVars220.NormalMapsEnabled, NormalMapsCheckBox); // SS220-normal-maps
+        Control.AddOptionCheckBox(CCVars220.VisibilityMemoryEnabled, VisibilityMemoryCheckBox); // SS220-visibility-memory
         Control.AddOptionCheckBox(CCVars.AmbientOcclusion, AmbientOcclusionCheckBox);
         Control.AddOption(new OptionFullscreen(Control, _cfg, FullscreenCheckBox));
         Control.AddOption(new OptionLightingQuality(Control, _cfg, DropDownLightingQuality));

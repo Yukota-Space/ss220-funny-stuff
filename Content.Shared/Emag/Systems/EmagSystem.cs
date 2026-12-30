@@ -53,6 +53,13 @@ public sealed class EmagSystem : EntitySystem
     /// <summary>
     /// Does the emag effect on a specified entity with a specified EmagType. The optional field customEmagType can be used to override the emag type defined in the component.
     /// </summary>
+    //SS220-autonomous-raid
+    public bool CanApplyEmagType(Entity<EmagComponent?> ent, EntityUid target, EmagType type)
+    {
+        return Resolve(ent, ref ent.Comp, false) && CompareFlag(ent.Comp.EmagType, type)
+            && !_tag.HasTag(target, ent.Comp.EmagImmuneTag) && !_sharedCharges.IsEmpty(ent.Owner);
+    }
+
     public bool TryEmagEffect(Entity<EmagComponent?> ent, EntityUid user, EntityUid target, EmagType? customEmagType = null)
     {
         if (!Resolve(ent, ref ent.Comp, false))

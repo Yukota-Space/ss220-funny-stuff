@@ -1,5 +1,6 @@
 <PanelContainer xmlns="https://spacestation14.io"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+                xmlns:tts="clr-namespace:Content.Client.SS220.TTS.UI"
                 HorizontalExpand="True"
                 MouseFilter="Stop">
     <PanelContainer Name="ContentPanel">
@@ -16,7 +17,7 @@
                         </BoxContainer>
                     </PanelContainer>
                 </PanelContainer>
-                <Button Name="PlayButton" StyleClasses="OpenLeft" Text="{Loc 'ui-humanoid-profile-editor-voice-play'}" HorizontalAlignment="Right"/>
+                <tts:TtsVoicePreviewButton Name="PlayButton" StyleClasses="OpenLeft" HorizontalAlignment="Right"/>
             </BoxContainer>
             <controls:HLine Name="DividerLine" Thickness="2" Margin="0 3" HorizontalExpand="True" Access="Public"/>
         </BoxContainer>

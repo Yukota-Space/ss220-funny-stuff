@@ -6,8 +6,15 @@ namespace Content.Server.NPC.Pathfinding;
 
 public sealed partial class PathfindingSystem
 {
+    private const int RaidNodesPerSlice = 128;
+    private const int RaidMaxNodes = 4096;
+
     private PathResult UpdateAStarPath(AStarPathRequest request)
     {
+        var raidRoute = request.RaidDoorCosts != null;
+        if (raidRoute && request.Cancellation.IsCancellationRequested)
+            return PathResult.NoPath;
+
         if (request.Start.Equals(request.End))
         {
             return PathResult.Path;
@@ -62,12 +69,16 @@ public sealed partial class PathfindingSystem
         }
 
         currentNode = startNode;
-        request.Frontier.Add((0.0f, startNode));
-        request.CostSoFar[startNode] = 0.0f;
+        if (!raidRoute || request.CostSoFar.Count == 0)
+        {
+            request.Frontier.Add((0.0f, startNode));
+            request.CostSoFar[startNode] = 0.0f;
+        }
         var count = 0;
         var arrived = false;
 
-        while (request.Frontier.Count > 0 && count < NodeLimit)
+        var slice = raidRoute ? Math.Min(RaidNodesPerSlice, RaidMaxNodes - request.RaidNodesExpanded) : NodeLimit;
+        while (request.Frontier.Count > 0 && count < slice)
         {
             // Handle whether we need to pause if we've taken too long
             if (count % 20 == 0 && count > 0 && request.Stopwatch.Elapsed > PathTime)
@@ -78,6 +89,8 @@ public sealed partial class PathfindingSystem
             }
 
             count++;
+            if (raidRoute)
+                request.RaidNodesExpanded++;
 
             // Actual pathfinding here
             (_, currentNode) = request.Frontier.Take();
@@ -126,7 +139,8 @@ public sealed partial class PathfindingSystem
 
         if (!arrived)
         {
-            return PathResult.NoPath;
+            return raidRoute && request.Frontier.Count > 0 && request.RaidNodesExpanded < RaidMaxNodes
+                ? PathResult.Continuing : PathResult.NoPath;
         }
 
         var route = ReconstructPath(request.CameFrom, currentNode);

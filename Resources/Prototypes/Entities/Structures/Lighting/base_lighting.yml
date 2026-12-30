@@ -177,6 +177,8 @@
   suffix: LED
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LedLightTube
   - type: PointLight
@@ -195,6 +197,8 @@
   id: AlwaysPoweredLightLED
   suffix: Always Powered, LED
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 10
     energy: 2.5
@@ -228,6 +232,8 @@
   id: AlwaysPoweredLightExterior
   suffix: Always Powered, Exterior
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 12
     energy: 4.5
@@ -261,6 +267,8 @@
   id: AlwaysPoweredLightSodium
   suffix: Always Powered, Sodium
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 10
     energy: 4
@@ -471,8 +479,12 @@
   parent: AlwaysPoweredWallLight
   suffix: ""
   components:
-  - type: BloomLightMask # SS220 Grafon-Light
-    enabled: false
+  - type: BloomLightMask # SS220 Grafon-Light, SS220 lighting-overhaul
+    enabled: true
+    useLightColor: true
+    lightMasks:
+    - sprite: "SS220/BloomLight/Masks/bulb_short.png"
+      modulate: "#FFFFFFFF"
   - type: PointLight
     enabled: false
     radius: 5
@@ -550,6 +562,8 @@
   suffix: Cyan
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalCyan
   - type: PointLight
@@ -568,6 +582,8 @@
   suffix: Always Powered, Cyan
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -579,6 +595,8 @@
   suffix: Blue
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalBlue
   - type: PointLight
@@ -597,6 +615,8 @@
   suffix: Always Powered, Blue
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -608,6 +628,8 @@
   suffix: Yellow
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalYellow
   - type: PointLight
@@ -626,6 +648,8 @@
   suffix: Always Powered, Yellow
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -637,6 +661,8 @@
   suffix: Pink
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalPink
   - type: PointLight
@@ -655,6 +681,8 @@
   suffix: Always Powered, Pink
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -666,6 +694,8 @@
   suffix: Orange
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalOrange
   - type: PointLight
@@ -684,6 +714,8 @@
   suffix: Always Powered, Orange
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -725,6 +757,8 @@
   suffix: Red
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalRed
   - type: PointLight
@@ -743,6 +777,8 @@
   suffix: Always Powered, Red
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -754,6 +790,8 @@
   suffix: Green
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalGreen
   - type: PointLight
@@ -772,6 +810,8 @@
   suffix: Always Powered, Green
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3
@@ -784,6 +824,8 @@
   suffix: Purple
   parent: Poweredlight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PoweredLight
     hasLampOnSpawn: LightTubeCrystalPurple
   - type: PointLight
@@ -802,6 +844,8 @@
   suffix: Always Powered, Purple
   parent: AlwaysPoweredWallLight
   components:
+  - type: BloomLightMask # SS220 lighting-overhaul
+    useLightColor: true
   - type: PointLight
     radius: 8
     energy: 3

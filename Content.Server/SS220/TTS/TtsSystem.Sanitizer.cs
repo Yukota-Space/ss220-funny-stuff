@@ -1,6 +1,7 @@
 using Content.Shared.Dataset;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using System.Collections.Concurrent;
 using System.Collections.Frozen;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -32,6 +33,9 @@ public sealed partial class TtsSystem
     private static readonly ProtoId<LocalizedDatasetPrototype> TranslitReplacementValuesDatasetId = "TtsSanitizerTranslitReplacementValues";
     private FrozenDictionary<string, string> _translitReplacement = default!;
 
+    private const int SanitizeCacheLimit = 4096;
+    private readonly ConcurrentDictionary<string, string> _sanitizeCache = new();
+
     private void InitializeSanitizer()
     {
         BuildWordReplacementCache();
@@ -40,6 +44,10 @@ public sealed partial class TtsSystem
 
     private string Sanitize(string text)
     {
+        if (_sanitizeCache.TryGetValue(text, out var cached))
+            return cached;
+
+        var original = text;
         text = text.Trim();
         text = WordRegex().Replace(text, ReplaceMatchedWord);
         text = CleanCharsRegex().Replace(text, "");
@@ -49,7 +57,10 @@ public sealed partial class TtsSystem
 
         text = text.Trim();
 
+        if (_sanitizeCache.Count >= SanitizeCacheLimit)
+            _sanitizeCache.Clear();
 
+        _sanitizeCache.TryAdd(original, text);
         return text;
     }
 

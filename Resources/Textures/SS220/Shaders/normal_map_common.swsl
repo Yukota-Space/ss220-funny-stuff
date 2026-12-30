@@ -1,0 +1,26 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+highp vec3 readRadiance(sampler2D field, highp vec2 uv)
+{
+    return texture2D(field, clamp(uv, 0.0, 1.0)).rgb;
+}
+
+highp vec3 decodeNormal(highp vec3 texel)
+{
+    highp vec2 slope = (texel.rg * 255.0 - 128.0) / 127.0;
+    return normalize(vec3(slope, max(0.001, texel.b * 2.0 - 1.0)));
+}
+
+highp vec3 normalResponse(sampler2D field, highp vec2 pos, highp vec2 sx, highp vec2 sy, highp vec3 n)
+{
+    highp vec3 left = readRadiance(field, pos - sx);
+    highp vec3 right = readRadiance(field, pos + sx);
+    highp vec3 down = readRadiance(field, pos - sy);
+    highp vec3 up = readRadiance(field, pos + sy);
+    highp vec3 radiance = (left + right + down + up) * 0.25;
+    highp vec3 weight = 1.0 / max(vec3(0.12), radiance);
+    highp vec3 dx = clamp((right - left) * weight, -1.0, 1.0);
+    highp vec3 dy = clamp((up - down) * weight, -1.0, 1.0);
+    highp vec3 direct = min(abs(dx) + abs(dy), vec3(1.0));
+    return clamp(n.x * dx + n.y * dy + (n.z - 1.0) * direct, -0.45, 0.55);
+}

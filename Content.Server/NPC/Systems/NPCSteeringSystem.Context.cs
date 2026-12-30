@@ -191,7 +191,12 @@ public sealed partial class NPCSteeringSystem
         // This is to avoid popping it too early
         else if (steering.CurrentPath.TryPeek(out var node) && IsFreeSpace(uid, steering, node))
         {
-            arrived = node.Box.Contains(ourCoordinates.Position);
+            // SS220-autonomous-raid: a dock links two grids with different local coordinate systems.
+            var nodePosition = ourCoordinates.EntityId != node.GraphUid &&
+                HasComp<Content.Server.SS220.AutonomousRaid.AutonomousRaiderComponent>(uid)
+                ? _transform.WithEntityId(ourCoordinates, node.GraphUid).Position
+                : ourCoordinates.Position;
+            arrived = node.Box.Contains(nodePosition);
         }
         // Try getting into blocked range I guess?
         // TODO: Consider melee range or the likes.

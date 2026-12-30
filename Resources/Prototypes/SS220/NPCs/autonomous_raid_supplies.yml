@@ -1,0 +1,60 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: AutonomousRaidSupplyCrate
+  parent: CrateSyndicate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MagazinePistolHighCapacity
+          amount: 4
+        - id: MagazinePistolSubMachineGun
+          amount: 4
+        - id: MagazineRifle
+          amount: 4
+        - id: ExtendedEmergencyOxygenTankFilled
+          amount: 3
+        - id: JetpackMiniFilled
+        - id: Crowbar
+        - id: WeaponPistolViper
+
+- type: entity
+  id: AutonomousRaidMedicalCrate
+  parent: CrateSyndicate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: Gauze
+          amount: 3
+        - id: Brutepack
+          amount: 3
+        - id: Ointment
+          amount: 2
+        - id: AutonomousRaidCombatMedipen
+          amount: 3
+        - id: DefibrillatorCompact
+
+- type: entity
+  id: AutonomousRaidEngineeringCrate
+  parent: CrateSyndicate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ToolboxSyndicateFilled
+        - id: Crowbar
+        - id: Welder
+        - id: Emag
+        - id: CableApcStack
+        - id: FloorTileItemSteel
+
+- type: entity
+  id: AutonomousRaidCombatMedipen
+  parent: CombatMedipen
+  components:
+  - type: RaidMedicalSupply

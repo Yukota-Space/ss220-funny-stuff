@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using Content.Server.Popups;
+using Content.Server.SS220.Blood; // SS220-blood
 using Content.Shared.UserInterface;
 using Content.Shared.DoAfter;
 using Content.Shared.Fluids.Components;
@@ -99,6 +100,17 @@ namespace Content.Server.Forensics
                 {
                     scanner.SolutionDNAs = new();
                 }
+
+                // SS220-blood-begin
+                if (TryComp(args.Args.Target, out BloodStainEvidenceComponent? stain))
+                {
+                    foreach (var donor in stain.Donors)
+                    {
+                        if (!scanner.SolutionDNAs.Contains(donor))
+                            scanner.SolutionDNAs.Add(donor);
+                    }
+                }
+                // SS220-blood-end
 
                 scanner.LastScannedName = MetaData(args.Args.Target.Value).EntityName;
             }

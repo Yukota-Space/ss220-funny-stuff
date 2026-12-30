@@ -1,0 +1,384 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+autonomous-raid-command-description = Запускает ядерную или штурмовую миссию автономного отряда Синдиката во время раунда
+autonomous-raid-command-help = autonomous_raid <0..1> [nuclear|assault|bloodline] [120+ | 0 | infinite]
+    nuclear (1) — ядерная миссия; assault (2) — штурм.
+    Без второго аргумента миссия выбирается автоматически.
+    Для Bloodline укажи секунды от 120. 0 или infinite — без таймера.
+autonomous-raid-recall-help = autonomous_raid_recall [ID рейда из autonomous_raid_status]
+autonomous-raid-recall-success = Отряд Bloodline { $id } переходит к эвакуации.
+autonomous-raid-recall-no-match = Подходящий активный рейд Bloodline не найден.
+autonomous-raid-recall-ambiguous = Активно несколько рейдов Bloodline. Укажи ID нужного из autonomous_raid_status.
+autonomous-raid-command-success = Создан отряд из { $count } оперативников
+autonomous-raid-error-round = Для рейда нужен активный раунд и сложность от 0 до 1
+autonomous-raid-error-station = Не найдена станция, доступная через навигацию шаттла
+autonomous-raid-error-shuttle = Не удалось подготовить шаттл, консоль или снаряжение для рейда
+autonomous-raid-name-repeat = { $name } «{ $number }»
+autonomous-raid-location-unknown = неизвестный участок
+autonomous-raid-absent-comrade = наш товарищ
+autonomous-raid-acknowledge = Понял тебя
+autonomous-raid-briefing-say = Задача на этот вылет: { $mission }.
+autonomous-raid-flight-inbound = Мы в переходе. Следующая остановка у станции.
+autonomous-raid-flight-outbound = Уходим. Следующая остановка дома.
+autonomous-raid-extraction-call = Пора возвращаться к шаттлу.
+autonomous-raid-disk-recovered = Диск у меня.
+autonomous-raid-treat-self = Минуту, я займусь своей раной.
+autonomous-raid-repair-complete = Готово, здесь починил.
+autonomous-raid-rescue-started = { $contact } со мной. Помогите встретить нас.
+autonomous-raid-rescue-delivered = { $contact } здесь, встречайте.
+autonomous-raid-reply-mission-again = Мы уже говорили о контракте, теперь мне пора к отряду
+autonomous-raid-brief-disk = Диск
+autonomous-raid-brief-research = Научный отдел
+autonomous-raid-brief-medical = Медицинский отдел
+autonomous-raid-brief-power = Электроснабжение
+autonomous-raid-brief-nuclear = Ядерная миссия
+autonomous-raid-brief-assault = Штурмовая миссия
+autonomous-raid-brief-bloodline = Bloodline
+autonomous-raid-report-success = Рейд Синдиката завершён. Потери — { $casualties }
+autonomous-raid-report-failure = Рейд Синдиката сорван. Потери — { $casualties }
+autonomous-raid-landmark-bridge = Мостик
+autonomous-raid-landmark-medical = Медицинский отдел
+autonomous-raid-landmark-science = Научный отдел
+autonomous-raid-landmark-engineering = Инженерный отдел
+ent-AutonomousRaidSupplyCrate = ящик с припасами Синдиката
+ent-AutonomousRaidMedicalCrate = медицинский ящик Синдиката
+ent-AutonomousRaidEngineeringCrate = ящик инструментов Синдиката
+ent-AutonomousRaidCombatMedipen = боевой медипен
+autonomous-raid-past-1 = Мой первый шаттл разбирали на запчасти прямо в ангаре, пока экипаж спал
+autonomous-raid-past-2 = В детстве я жил у станции дозаправки, оттуда всегда было видно, кто возвращается домой
+autonomous-raid-past-3 = На предыдущем контракте мы три дня ждали буксир и делили один рацион на четверых
+autonomous-raid-past-4 = У меня дома лежит куртка товарища, который так и не вернулся за ней
+autonomous-raid-past-5 = Я начинал ночным техником и различал экипажи по шуму их шаттлов
+autonomous-raid-past-6 = Я вырос там, где работу искали у шлюза, пока не закрылись магазины
+autonomous-raid-past-7 = Когда меня впервые списали с рейса, мне выдали билет до места, которого уже не было
+autonomous-raid-past-8 = Когда-то я подбирал экипаж у покинутых станций, теперь сам учусь возвращаться
+autonomous-raid-past-9 = Я помню ремонтную смену, на которой мы не видели сменщика целую неделю
+autonomous-raid-motive-1 = Нанотрейзен решил, что дешевле уволить меня, чем признать свою ошибку
+autonomous-raid-motive-2 = Мне обещали вывезти сестру вместе с экипажем, а на борт пустили только нас
+autonomous-raid-motive-3 = За мой первый честный контракт так и не заплатили, а за этот дали аванс
+autonomous-raid-motive-4 = Мой бывший начальник записал аварию на меня, я больше не жду его рекомендаций
+autonomous-raid-motive-5 = Долги были вполне настоящими, пока все остальные обещания оставались на бумаге
+autonomous-raid-motive-6 = Когда старый экипаж попал в беду, на вызов ответили только они
+autonomous-raid-motive-7 = Я искал работу, где смогу выбирать, за кого отвечаю
+autonomous-raid-motive-8 = После закрытия верфи я отправил двадцать заявок и получил один ответ
+autonomous-raid-motive-9 = Сначала мне нужен был билет в другую систему, потом появились причины остаться
+autonomous-raid-future-1 = Куплю небольшой дом где-нибудь подальше отсюда
+autonomous-raid-future-2 = Сниму комнату, где по ночам слышно дождь
+autonomous-raid-future-3 = Починю семейный буксир, пока он окончательно не прирос к верфи
+autonomous-raid-future-4 = Проведаю брата, я обещал ему ещё до прошлого контракта
+autonomous-raid-future-5 = Хочу месяц прожить с человеком, который ни разу не попросит меня взять рацию
+autonomous-raid-future-6 = Открою мастерскую и буду сам выбирать заказы
+autonomous-raid-future-7 = Дождусь следующего грузовика до дома и наконец на него сяду
+autonomous-raid-future-8 = Положу деньги отдельно и хотя бы раз их не потрачу
+autonomous-raid-future-9 = Сперва высплюсь, а утром решу, куда ехать дальше
+
+autonomous-raid-cue-radio-1 = На связи
+autonomous-raid-cue-radio-2 = Приём
+autonomous-raid-cue-radio-3 = Принято
+autonomous-raid-cue-radio-4 = Подтверждаю
+autonomous-raid-cue-radio-5 = Слышу тебя
+autonomous-raid-cue-radio-6 = Остаюсь на связи
+autonomous-raid-cue-radio-7 = Проверка канала, ответьте при случае
+autonomous-raid-cue-radio-8 = На этом канале связь чистая
+autonomous-raid-cue-radio-9 = Канал держу открытым
+autonomous-raid-cue-radio-10 = Слышу вас, продолжаем
+autonomous-raid-cue-radio-11 = Докладываю, работаю по плану
+autonomous-raid-cue-radio-12 = Связь есть, на связи до конца перехода
+
+autonomous-raid-cue-contact-1 = Я кого-то видел
+autonomous-raid-cue-contact-2 = Вижу движение
+autonomous-raid-cue-contact-3 = У нас контакт
+autonomous-raid-cue-contact-4 = Кто-то впереди
+autonomous-raid-cue-contact-5 = Вижу кого-то рядом
+autonomous-raid-cue-contact-6 = Есть движение
+autonomous-raid-cue-contact-7 = Есть движение: { $location }
+autonomous-raid-cue-contact-8 = Вижу кого-то: { $location }
+autonomous-raid-cue-contact-9 = Я здесь не один
+autonomous-raid-cue-contact-10 = На пути кто-то есть
+autonomous-raid-cue-contact-11 = Кто-то показался впереди
+autonomous-raid-cue-contact-12 = Ещё кто-то рядом
+
+autonomous-raid-cue-lost-contact-1 = Я потерял его из виду
+autonomous-raid-cue-lost-contact-2 = Контакт пропал
+autonomous-raid-cue-lost-contact-3 = Сейчас никого не вижу
+autonomous-raid-cue-lost-contact-4 = Куда он делся?
+autonomous-raid-cue-lost-contact-5 = Больше не вижу
+autonomous-raid-cue-lost-contact-6 = У меня пропал из виду
+autonomous-raid-cue-lost-contact-7 = Отсюда уже не видно
+autonomous-raid-cue-lost-contact-8 = Снова пропал из виду
+
+autonomous-raid-cue-moving-1 = Я уже на станции
+autonomous-raid-cue-moving-2 = Я добрался
+autonomous-raid-cue-moving-3 = Я на станции
+autonomous-raid-cue-moving-4 = Дошёл, осматриваюсь
+autonomous-raid-cue-moving-5 = Я перешёл на станцию
+autonomous-raid-cue-moving-6 = Я на другой стороне
+autonomous-raid-cue-moving-7 = Я уже здесь
+autonomous-raid-cue-moving-8 = Я на станции. А вы?
+
+autonomous-raid-cue-docked-1 = Стыковка завершена
+autonomous-raid-cue-docked-2 = Шаттл у станции
+autonomous-raid-cue-docked-3 = Мы пристыковались
+autonomous-raid-cue-docked-4 = Берём вещи и к выходу
+autonomous-raid-cue-docked-5 = Шлюз рядом, держимся вместе
+autonomous-raid-cue-docked-6 = На месте, проверьте баллоны перед выходом
+autonomous-raid-cue-docked-7 = Стыковка прошла, выходим по очереди
+autonomous-raid-cue-docked-8 = Двери рядом с портом, не толпитесь
+
+autonomous-raid-cue-blocked-1 = Тут не пройти
+autonomous-raid-cue-blocked-2 = Проход заблокирован
+autonomous-raid-cue-blocked-3 = Здесь не пройти
+autonomous-raid-cue-blocked-4 = Застрял у прохода
+autonomous-raid-cue-blocked-5 = Мне потребуется немного времени
+autonomous-raid-cue-blocked-6 = Проверьте, есть ли обход
+autonomous-raid-cue-blocked-7 = Этот путь не годится, ищу другой
+autonomous-raid-cue-blocked-8 = Если у кого-то есть инструмент, подходите
+autonomous-raid-cue-blocked-9 = Пока не вижу, как пройти дальше
+
+autonomous-raid-cue-equipment-1 = У меня не всё в порядке со снаряжением
+autonomous-raid-cue-equipment-2 = У кого-нибудь есть запас?
+autonomous-raid-cue-equipment-3 = Мне бы пополнить снаряжение
+autonomous-raid-cue-equipment-4 = Есть проблема со снаряжением
+autonomous-raid-cue-equipment-5 = Кто-нибудь может помочь со снаряжением?
+autonomous-raid-cue-equipment-6 = Мне нужна минута заняться экипировкой
+autonomous-raid-cue-equipment-7 = Проверьте свои баллоны, пока есть время
+autonomous-raid-cue-equipment-8 = Сейчас проверю, чем можно заменить снаряжение
+
+autonomous-raid-cue-wounded-1 = Меня задело
+autonomous-raid-cue-wounded-2 = Кажется, я ранен
+autonomous-raid-cue-wounded-3 = Мне нужен медик
+autonomous-raid-cue-wounded-4 = Я пока держусь
+autonomous-raid-cue-wounded-5 = Меня задело, но я ещё двигаюсь
+autonomous-raid-cue-wounded-6 = Не оставляйте меня здесь
+autonomous-raid-cue-wounded-7 = Мне нужна помощь, подойдите осторожно
+autonomous-raid-cue-wounded-8 = Я ранен, прикройте на следующем повороте
+autonomous-raid-cue-wounded-9 = Мы можем сделать остановку? Меня задело
+autonomous-raid-cue-wounded-10 = Если медик свободен, пусть подойдёт ко мне
+
+autonomous-raid-cue-bleeding-1 = Я теряю кровь
+autonomous-raid-cue-bleeding-2 = Нужен бинт
+autonomous-raid-cue-bleeding-3 = У меня сильное кровотечение
+autonomous-raid-cue-bleeding-4 = Нужно остановить кровь
+autonomous-raid-cue-bleeding-5 = У кого есть перевязка?
+autonomous-raid-cue-bleeding-6 = Сдерживаю кровотечение, но нужна помощь
+autonomous-raid-cue-bleeding-7 = Мне нужна перевязка, пока я на ногах
+autonomous-raid-cue-bleeding-8 = Если есть бинт, не держите его про запас
+
+autonomous-raid-cue-breathing-1 = Мне тяжело дышать
+autonomous-raid-cue-breathing-2 = Нужно проверить воздух
+autonomous-raid-cue-breathing-3 = Проблема с воздухом
+autonomous-raid-cue-breathing-4 = Нужен полный баллон
+autonomous-raid-cue-breathing-5 = Я пытаюсь восстановить дыхание
+autonomous-raid-cue-breathing-6 = Проверьте запас кислорода перед выходом
+autonomous-raid-cue-breathing-7 = Мне нужно туда, где можно дышать
+autonomous-raid-cue-breathing-8 = С дыханием плохо, мне нужен безопасный участок
+
+autonomous-raid-cue-critical-1 = Мне нужна помощь
+autonomous-raid-cue-critical-2 = Я едва держусь
+autonomous-raid-cue-critical-3 = Позовите медика
+autonomous-raid-cue-critical-4 = Теряю сознание
+autonomous-raid-cue-critical-5 = Не оставляйте меня здесь
+autonomous-raid-cue-critical-6 = Я не уверен, что дойду сам
+autonomous-raid-cue-critical-7 = Побудь рядом, пока не подойдёт медик
+autonomous-raid-cue-critical-8 = Медик, ты меня слышишь?
+
+autonomous-raid-cue-treating-1 = Уже занимаюсь пациентом
+autonomous-raid-cue-treating-2 = Покажи повреждения
+autonomous-raid-cue-treating-3 = Не двигайся
+autonomous-raid-cue-treating-4 = Потерпи немного
+autonomous-raid-cue-treating-5 = Я рядом
+autonomous-raid-cue-treating-6 = Не закрывай глаза
+autonomous-raid-cue-treating-7 = Ты меня слышишь?
+autonomous-raid-cue-treating-8 = Подожди, я ещё не закончил
+autonomous-raid-cue-treating-9 = Не спеши вставать, я ещё не закончил
+autonomous-raid-cue-treating-10 = Смотри на меня и дыши ровнее
+
+autonomous-raid-cue-stabilized-1 = Мне уже лучше
+autonomous-raid-cue-stabilized-2 = Сейчас справлюсь
+autonomous-raid-cue-stabilized-3 = Уже легче
+autonomous-raid-cue-stabilized-4 = Кажется, пронесло
+autonomous-raid-cue-stabilized-5 = За меня пока не переживайте
+autonomous-raid-cue-stabilized-6 = Можно идти дальше
+autonomous-raid-cue-stabilized-7 = Я снова в порядке
+autonomous-raid-cue-stabilized-8 = Теперь полегче
+
+autonomous-raid-cue-supplies-1 = Расходники заканчиваются
+autonomous-raid-cue-supplies-2 = Нужны запасы
+autonomous-raid-cue-supplies-3 = У кого есть запас?
+autonomous-raid-cue-supplies-4 = Мне нужна замена
+autonomous-raid-cue-supplies-5 = Запасы почти закончились
+autonomous-raid-cue-supplies-6 = Посмотрите, что осталось в контейнерах
+autonomous-raid-cue-supplies-7 = Я проверю, можно ли пополнить запас
+autonomous-raid-cue-supplies-8 = Если можете поделиться расходниками, подойдите
+autonomous-raid-cue-supplies-9 = На том, что осталось, долго не продержимся
+
+autonomous-raid-cue-retreat-1 = Я отхожу
+autonomous-raid-cue-retreat-2 = Нужна передышка
+autonomous-raid-cue-retreat-3 = Не поспеваю, отойду
+autonomous-raid-cue-retreat-4 = Нужна минута в стороне
+autonomous-raid-cue-retreat-5 = Нужно восстановиться
+autonomous-raid-cue-retreat-6 = Мне нужно отойти
+autonomous-raid-cue-retreat-7 = Я пока отстану
+autonomous-raid-cue-retreat-8 = Отхожу, буду на связи
+autonomous-raid-cue-retreat-9 = Дайте мне передохнуть
+
+autonomous-raid-cue-surrender-1 = Я сдаюсь
+autonomous-raid-cue-surrender-2 = С меня достаточно
+autonomous-raid-cue-surrender-3 = Я больше не могу продолжать
+autonomous-raid-cue-surrender-4 = Оружие на полу
+autonomous-raid-cue-surrender-5 = Я сдаюсь, слышите?
+autonomous-raid-cue-surrender-6 = Контракт того не стоит
+autonomous-raid-cue-surrender-7 = Давайте спокойно, я отхожу от оружия
+autonomous-raid-cue-surrender-8 = Оружие оставляю здесь, подойду, когда скажете
+
+autonomous-raid-cue-fear-1 = Только не сейчас
+autonomous-raid-cue-fear-2 = Что происходит?
+autonomous-raid-cue-fear-3 = Мне страшно
+autonomous-raid-cue-fear-4 = Мне это не нравится
+autonomous-raid-cue-fear-5 = Нет, пожалуйста
+autonomous-raid-cue-fear-6 = Кто-нибудь, ответьте
+autonomous-raid-cue-fear-7 = Я не хочу здесь оставаться
+autonomous-raid-cue-fear-8 = Я не хочу умирать
+autonomous-raid-cue-fear-9 = Почему всё пошло не так?
+autonomous-raid-cue-fear-10 = Поговорите со мной хотя бы секунду
+
+autonomous-raid-cue-frustration-1 = Только этого не хватало
+autonomous-raid-cue-frustration-2 = Опять заело
+autonomous-raid-cue-frustration-3 = Замечательно, просто замечательно
+autonomous-raid-cue-frustration-4 = Ты сейчас серьёзно?
+autonomous-raid-cue-frustration-5 = Ну конечно
+autonomous-raid-cue-frustration-6 = Какой прекрасный день
+autonomous-raid-cue-frustration-7 = Всё опять пошло не по плану
+autonomous-raid-cue-frustration-8 = Мне за это недостаточно платят
+autonomous-raid-cue-frustration-9 = Я предупреждал
+autonomous-raid-cue-frustration-10 = Давайте без лишних разговоров
+
+autonomous-raid-cue-assured-1 = Я разберусь
+autonomous-raid-cue-assured-2 = Продолжаю работу
+autonomous-raid-cue-assured-3 = Сохраняйте спокойствие
+autonomous-raid-cue-assured-4 = Всё в порядке
+autonomous-raid-cue-assured-5 = Бывало и хуже
+autonomous-raid-cue-assured-6 = Не вижу причин для паники
+autonomous-raid-cue-assured-7 = Можете на меня рассчитывать
+autonomous-raid-cue-assured-8 = Я знаю, что делаю
+autonomous-raid-cue-assured-9 = Держимся плана, я проверю маршрут
+
+autonomous-raid-cue-loss-1 = Мы потеряли своего: { $casualty }
+autonomous-raid-cue-loss-2 = Я видел, что произошло
+autonomous-raid-cue-loss-3 = Потеря в отряде: { $casualty }
+autonomous-raid-cue-loss-4 = Его больше нет
+autonomous-raid-cue-loss-5 = Скажите командиру, что мы потеряли человека
+autonomous-raid-cue-loss-6 = Я видел. Одного не досчитаемся
+autonomous-raid-cue-loss-7 = Он был рядом, когда всё началось
+autonomous-raid-cue-loss-8 = Отметьте место, здесь остался наш человек
+autonomous-raid-cue-loss-9 = Я запомню, где это случилось
+
+autonomous-raid-cue-boarding-1 = Я на борту
+autonomous-raid-cue-boarding-2 = Я добрался
+autonomous-raid-cue-boarding-3 = Вернулся на шаттл
+autonomous-raid-cue-boarding-4 = Я снова на борту
+autonomous-raid-cue-boarding-5 = На борту, могу встретить остальных
+autonomous-raid-cue-boarding-6 = Я вернулся, сообщите, кто ещё на станции
+autonomous-raid-cue-boarding-7 = Я уже на шаттле
+autonomous-raid-cue-boarding-8 = Я добрался до шаттла
+
+autonomous-raid-cue-found-objective-1 = Нашёл то, за чем пришли
+autonomous-raid-cue-found-objective-2 = У меня новости по задаче
+autonomous-raid-cue-found-objective-3 = Цель обнаружена
+autonomous-raid-cue-found-objective-4 = Есть продвижение по контракту
+autonomous-raid-cue-found-objective-5 = Это то, что нам было нужно
+autonomous-raid-cue-found-objective-6 = Отмечаю место, подходите осторожно
+autonomous-raid-cue-found-objective-7 = По задаче есть результат, доложу командиру
+autonomous-raid-cue-found-objective-8 = Теперь можно двигаться к следующему шагу
+
+autonomous-raid-cue-mission-success-1 = Контракт завершён
+autonomous-raid-cue-mission-success-2 = На сегодня достаточно
+autonomous-raid-cue-mission-success-3 = Наконец-то
+autonomous-raid-cue-mission-success-4 = Хорошая работа
+autonomous-raid-cue-mission-success-5 = Хочу забыть этот день
+autonomous-raid-cue-mission-success-6 = Надеюсь, нам заплатят
+autonomous-raid-cue-mission-success-7 = Больше никаких контрактов
+autonomous-raid-cue-mission-success-8 = Увидимся на базе
+autonomous-raid-cue-mission-success-9 = Мне нужен отпуск
+autonomous-raid-cue-mission-success-10 = Рад, что ты вернулся
+
+autonomous-raid-cue-mission-failure-1 = Контракт сорван
+autonomous-raid-cue-mission-failure-2 = На сегодня хватит
+autonomous-raid-cue-mission-failure-3 = Задача не выполнена
+autonomous-raid-cue-mission-failure-4 = Уходим с тем, что есть
+autonomous-raid-cue-mission-failure-5 = С меня хватит этого дня
+autonomous-raid-cue-mission-failure-6 = Я доложу, где мы потеряли время
+autonomous-raid-cue-mission-failure-7 = Миссия сорвалась, проверьте, кто вернулся
+autonomous-raid-cue-mission-failure-8 = Хотелось бы привезти лучшие новости
+
+autonomous-raid-cue-thanks-1 = Спасибо
+autonomous-raid-cue-thanks-2 = Принял, спасибо
+autonomous-raid-cue-thanks-3 = Выручил
+autonomous-raid-cue-thanks-4 = Буду помнить
+autonomous-raid-cue-thanks-5 = Спасибо, приятель
+autonomous-raid-cue-thanks-6 = Верну, когда доберёмся до базы
+autonomous-raid-cue-thanks-7 = В следующий раз поделюсь я
+autonomous-raid-cue-thanks-8 = Это пригодится, спасибо
+
+autonomous-raid-cue-reply-status-1 = Пока держусь
+autonomous-raid-cue-reply-status-2 = Всё в порядке
+autonomous-raid-cue-reply-status-3 = Переведу дух и продолжу
+autonomous-raid-cue-reply-status-4 = Я на ногах
+autonomous-raid-cue-reply-status-5 = Спасибо, что спросил
+autonomous-raid-cue-reply-status-6 = Дай минуту, проверю снаряжение
+autonomous-raid-cue-reply-status-7 = Сейчас могу идти дальше
+autonomous-raid-cue-reply-status-8 = Я в порядке, как ты сам?
+
+autonomous-raid-cue-reply-identity-1 = Зови меня { $name }
+autonomous-raid-cue-reply-identity-2 = Имя у меня есть, { $name }
+autonomous-raid-cue-reply-identity-3 = Меня зовут { $name }
+autonomous-raid-cue-reply-identity-4 = Я из экипажа шаттла
+autonomous-raid-cue-reply-identity-5 = Если коротко, я здесь по контракту
+autonomous-raid-cue-reply-identity-6 = Можешь звать меня { $name }, мы ещё не встречались
+autonomous-raid-cue-reply-identity-7 = Мы знакомы? Я { $name }
+autonomous-raid-cue-reply-identity-8 = Для разговора имени хватит, { $name }
+
+autonomous-raid-cue-reply-wait-1 = Слышу тебя
+autonomous-raid-cue-reply-wait-2 = Я услышал
+autonomous-raid-cue-reply-wait-3 = Подожди секунду
+autonomous-raid-cue-reply-wait-4 = Принял
+autonomous-raid-cue-reply-wait-5 = Погоди, я осмотрюсь
+autonomous-raid-cue-reply-wait-6 = Дай мне проверить, что за дверью
+autonomous-raid-cue-reply-wait-7 = Я слышу, говори, пока есть время
+autonomous-raid-cue-reply-wait-8 = Хорошо, скажи, что произошло
+
+autonomous-raid-cue-reply-help-1 = Что случилось?
+autonomous-raid-cue-reply-help-2 = Ты ранен?
+autonomous-raid-cue-reply-help-3 = Где нужна помощь?
+autonomous-raid-cue-reply-help-4 = Покажи, кто пострадал
+autonomous-raid-cue-reply-help-5 = Опиши, что произошло
+autonomous-raid-cue-reply-help-6 = Кого нужно искать и где?
+autonomous-raid-cue-reply-help-7 = Скажи, что случилось, я постараюсь разобраться
+autonomous-raid-cue-reply-help-8 = Если нужен медик, скажи, кто ранен
+
+autonomous-raid-cue-reply-mission-1 = Это рабочий контракт
+autonomous-raid-cue-reply-mission-2 = Я здесь по делу
+autonomous-raid-cue-reply-mission-3 = Кто тебя прислал?
+autonomous-raid-cue-reply-mission-4 = Спроси у командира
+autonomous-raid-cue-reply-mission-5 = Детали у командира
+autonomous-raid-cue-reply-mission-6 = Нас ждут на шаттле, многое зависит от времени
+autonomous-raid-cue-reply-mission-7 = Я отвечаю за свою часть работы
+autonomous-raid-cue-reply-mission-8 = Нас наняли, остальное обсудим после контракта
+
+autonomous-raid-cue-reply-greeting-1 = Привет
+autonomous-raid-cue-reply-greeting-2 = Добрый день
+autonomous-raid-cue-reply-greeting-3 = На связи
+autonomous-raid-cue-reply-greeting-4 = Слушаю
+autonomous-raid-cue-reply-greeting-5 = Привет, есть что сказать?
+autonomous-raid-cue-reply-greeting-6 = Добрый день, давно ты здесь?
+autonomous-raid-cue-reply-greeting-7 = Привет, ты со станции?
+autonomous-raid-cue-reply-greeting-8 = Рад слышать спокойный голос
+
+autonomous-raid-cue-reply-unknown-1 = Повтори последнее
+autonomous-raid-cue-reply-unknown-2 = Что ты имеешь в виду?
+autonomous-raid-cue-reply-unknown-3 = Уточни, пожалуйста
+autonomous-raid-cue-reply-unknown-4 = Я тебя слушаю
+autonomous-raid-cue-reply-unknown-5 = Не совсем расслышал, повтори
+autonomous-raid-cue-reply-unknown-6 = Это про шаттл или про станцию?
+autonomous-raid-cue-reply-unknown-7 = Скажи чуть подробнее, я мог пропустить начало
+autonomous-raid-cue-reply-unknown-8 = Можешь сказать это иначе?

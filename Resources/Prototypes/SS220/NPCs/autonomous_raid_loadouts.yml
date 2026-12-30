@@ -1,0 +1,191 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: AutonomousRaidDuffel
+  parent: ClothingBackpackDuffelSyndicate
+  components:
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,8,4
+    - 0,6,8,10
+
+- type: startingGear
+  id: AutonomousRaidBaseGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitOperative
+    back: AutonomousRaidDuffel
+    mask: ClothingMaskGasSyndicate
+    ears: ClothingHeadsetAltSyndicate
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterHardsuitSyndie
+    shoes: ClothingShoesBootsMagSyndie
+    id: SyndicateIDCard
+    belt: ClothingBeltMilitaryWebbing
+    pocket1: ExtendedEmergencyOxygenTankFilled
+    suitstorage: JetpackMiniFilled
+  storage:
+    belt:
+    - Crowbar
+    - Gauze
+    - Brutepack
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+
+- type: startingGear
+  id: AutonomousRaidRegularGear
+  parent: AutonomousRaidBaseGear
+  equipment:
+    eyes: ClothingEyesHudSyndicate
+  storage:
+    belt:
+    - Crowbar
+    - Gauze
+    - AutonomousRaidCombatMedipen
+    - Brutepack
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+    - SmokeGrenade
+    - Emag
+
+- type: startingGear
+  id: AutonomousRaidEliteGear
+  parent: AutonomousRaidRegularGear
+  equipment:
+    outerClothing: ClothingOuterHardsuitSyndieElite
+    shoes: ClothingShoesBootsMagSyndie
+  storage:
+    belt:
+    - AutonomousRaidCombatMedipen
+    - Gauze
+    - Brutepack
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+    - Crowbar
+    - Emag
+    - ExGrenade
+
+- type: startingGear
+  id: AutonomousRaidMedicGear
+  parent: AutonomousRaidRegularGear
+  equipment:
+    outerClothing: ClothingOuterHardsuitSyndieMedic
+    eyes: ClothingEyesHudSyndicateAgent
+    belt: ClothingBeltMilitaryWebbingMedFilled
+  storage:
+    belt:
+    - AutonomousRaidCombatMedipen
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+    - Crowbar
+    - Gauze
+    - Ointment
+    - Brutepack
+    - MedkitCombatFilled
+    - DefibrillatorCompact
+
+- type: startingGear
+  id: AutonomousRaidEngineerGear
+  parent: AutonomousRaidRegularGear
+  storage:
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+    - Emag
+    - Welder
+    - Screwdriver
+    - Wirecutter
+    - Wrench
+    - FloorTileItemSteel
+    - CableApcStack
+
+- type: startingGear
+  id: AutonomousRaidCommanderGear
+  parent: AutonomousRaidEliteGear
+  equipment:
+    outerClothing: ClothingOuterHardsuitSyndieCommander
+    neck: ClothingNeckScarfStripedSyndieGreen
+
+- type: startingGear
+  id: AutonomousRaidScoutGear
+  parent: AutonomousRaidRegularGear
+  equipment:
+    neck: ClothingNeckScarfStripedSyndieRed
+    shoes: ClothingShoesBootsMagSyndie
+
+- type: startingGear
+  id: AutonomousRaidPilotGear
+  parent: AutonomousRaidBaseGear
+  equipment:
+    neck: ClothingNeckScarfStripedLightBlue
+  storage:
+    back:
+    - PinpointerSyndicateNuclear
+    - CombatKnife
+    - Welder
+    - Screwdriver
+
+- type: raidLoadout
+  id: AutonomousRaidRecruit
+  gear: AutonomousRaidBaseGear
+
+- type: raidLoadout
+  id: AutonomousRaidRegular
+  gear: AutonomousRaidRegularGear
+  minimumDifficulty: 0.3
+
+- type: raidLoadout
+  id: AutonomousRaidElite
+  gear: AutonomousRaidEliteGear
+  minimumDifficulty: 0.72
+
+- type: raidLoadout
+  id: AutonomousRaidPilot
+  gear: AutonomousRaidPilotGear
+  role: Pilot
+
+- type: raidLoadout
+  id: AutonomousRaidPilotExperienced
+  gear: AutonomousRaidPilotGear
+  role: Pilot
+  minimumDifficulty: 0.3
+
+- type: raidLoadout
+  id: AutonomousRaidMedic
+  gear: AutonomousRaidMedicGear
+  role: Medic
+  minimumDifficulty: 0.25
+
+- type: raidLoadout
+  id: AutonomousRaidMedicExperienced
+  gear: AutonomousRaidMedicGear
+  role: Medic
+  minimumDifficulty: 0.72
+
+- type: raidLoadout
+  id: AutonomousRaidEngineer
+  gear: AutonomousRaidEngineerGear
+  role: Engineer
+  minimumDifficulty: 0.33
+
+- type: raidLoadout
+  id: AutonomousRaidEngineerExperienced
+  gear: AutonomousRaidEngineerGear
+  role: Engineer
+  minimumDifficulty: 0.72
+
+- type: raidLoadout
+  id: AutonomousRaidScout
+  gear: AutonomousRaidScoutGear
+  role: Scout
+  minimumDifficulty: 0.38
+
+- type: raidLoadout
+  id: AutonomousRaidCommander
+  gear: AutonomousRaidCommanderGear
+  role: Commander
+  minimumDifficulty: 0.72

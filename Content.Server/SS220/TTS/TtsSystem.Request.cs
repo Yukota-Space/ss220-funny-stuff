@@ -83,7 +83,8 @@ public struct TtsTelepathyRequest : ITtsRequest
 
 public struct TtsVoiceTestRequest : ITtsRequest
 {
-    public required TtsVoicePrototype Voice;
+    public required uint RequestId;
+    public required TtsVoice Voice;
     public required string Text;
     public required HashSet<ICommonSession> Receivers;
 }

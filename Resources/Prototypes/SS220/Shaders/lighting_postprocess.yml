@@ -1,0 +1,4 @@
+- type: shader
+  id: LightingPostProcess
+  kind: source
+  path: "/Textures/SS220/Shaders/lighting_postprocess.swsl"

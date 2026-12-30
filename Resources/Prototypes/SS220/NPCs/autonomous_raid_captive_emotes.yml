@@ -1,0 +1,23 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: emote
+  id: RaidCaptiveNod
+  name: autonomous-raid-captive-nod-name
+  category: General
+  icon: Interface/Nano/checkbox_checked.svg.96dpi.png
+  whitelist:
+    components:
+    - RaidCaptiveGestures
+  chatMessages: [autonomous-raid-captive-nod-msg]
+  chatTriggers: ["кивает", "кивнул", "кивнула", "nod", "nods"]
+
+- type: emote
+  id: RaidCaptiveShakeHead
+  name: autonomous-raid-captive-no-name
+  category: General
+  icon: Interface/Nano/cross.svg.png
+  whitelist:
+    components:
+    - RaidCaptiveGestures
+  chatMessages: [autonomous-raid-captive-no-msg]
+  chatTriggers: ["качает головой", "отрицательно качает головой", "shakes head", "shakes their head"]

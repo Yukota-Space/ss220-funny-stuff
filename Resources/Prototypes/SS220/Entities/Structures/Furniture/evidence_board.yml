@@ -14,7 +14,18 @@
     sprite: SS220/Structures/Furniture/evidence_board.rsi
     drawdepth: AboveFovOverlay #SS220 Perpective-wall-fov
     layers:
-      - state: icon
+    - texture: SS220/NormalMaps/evidence_board.png
+      copyToShaderParameters:
+        layerKey: baseRelief
+        parameterTexture: NormalSheet
+        parameterUV: NormalRect
+    - state: icon
+      map: [baseRelief]
+  - type: NormalMappedSprite
+    layers: [baseRelief]
+  - type: Icon
+    sprite: SS220/Structures/Furniture/evidence_board.rsi
+    state: icon
   - type: Transform
     anchored: true
   - type: Clickable

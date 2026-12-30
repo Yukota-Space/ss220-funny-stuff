@@ -63,11 +63,13 @@ public sealed partial class TtsSystem : SharedTtsSystem
         _ttsNetManager.PlayTtsReceived += OnPlayTtsMessage;
 
         InitializeCacheKeyGeneration();
+        InitializePreview();
     }
 
     // Process sound queues on frame update
     public override void FrameUpdate(float frameTime)
     {
+        UpdateVoicePreview();
         _queuesToRemoveBuffer.Clear();
         _playingStreamsToRemoveBuffer.Clear();
 
@@ -150,6 +152,12 @@ public sealed partial class TtsSystem : SharedTtsSystem
     {
         foreach (var data in args.Datas)
         {
+            if (data.TtsMetadata.Kind == TtsKind.VoiceTest)
+            {
+                PlayVoicePreview(data);
+                continue;
+            }
+
             var volume = GetVolume(data.TtsMetadata.Kind);
             var audioParams = AudioParams.Default.WithVolume(volume);
 
@@ -157,20 +165,9 @@ public sealed partial class TtsSystem : SharedTtsSystem
         }
     }
 
-    public void RequestVoiceTest(ProtoId<TtsVoicePrototype> voiceId)
-    {
-        if (_player.LocalSession is not { } session)
-            return;
-
-        if (IsVoiceTestCooldowned(session))
-            return;
-
-        RaiseNetworkEvent(new RequestTtsVoiceTestEvent(voiceId));
-        SetVoiceTestCooldown(session, DefaultVoiceTestRequestCooldown);
-    }
-
     public void ClearAllQueuesAndStreams()
     {
+        StopVoicePreview();
         foreach (var stream in _playingStreams.Values)
             _audio.Stop(stream);
 

@@ -7,7 +7,7 @@ namespace Content.Server.SS220.TTS;
 
 public partial class TtsSystem
 {
-    private static class TtsResponseManager
+    internal static class TtsResponseManager
     {
         private static readonly ConcurrentStack<TtsResponse> ResponsePool = new();
         private static readonly ArrayPool<byte> ArrayPool = ArrayPool<byte>.Shared;
@@ -41,7 +41,7 @@ public partial class TtsSystem
         }
     }
 
-    private sealed class TtsResponse() : ReferenceCounter<TtsAudioBufferData>(new([], 0))
+    internal sealed class TtsResponse() : ReferenceCounter<TtsAudioBufferData>(new([], 0))
     {
         public Task<bool>? Task;
 

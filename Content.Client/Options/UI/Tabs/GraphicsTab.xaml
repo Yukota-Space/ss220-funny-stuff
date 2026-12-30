@@ -13,6 +13,9 @@
                 <Label Text="{Loc 'ui-options-quality-label'}" StyleClasses="LabelKeyText"/>
                 <ui:OptionDropDown Name="DropDownLightingQuality" Title="{Loc 'ui-options-lighting-label'}" />
                 <CheckBox Name="BloomLightingCheckBox" Text="{Loc 'ui-options-bloom-lighting'}"/> <!-- SS220 Grafon-lighting -->
+                <CheckBox Name="LightingPostProcessCheckBox" Text="{Loc 'ui-options-lighting-postprocess'}"/> <!-- SS220 lighting-overhaul -->
+                <CheckBox Name="NormalMapsCheckBox" Text="{Loc 'ui-options-normal-maps'}" ToolTip="{Loc 'ui-options-normal-maps-tooltip'}" /> <!-- SS220-normal-maps -->
+                <CheckBox Name="VisibilityMemoryCheckBox" Text="{Loc 'ui-options-visibility-memory'}" ToolTip="{Loc 'ui-options-visibility-memory-tooltip'}" /> <!-- SS220-visibility-memory -->
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
                 <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />

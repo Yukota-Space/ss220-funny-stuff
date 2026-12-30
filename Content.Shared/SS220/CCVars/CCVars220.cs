@@ -12,6 +12,12 @@ public sealed partial class CCVars220
         CVarDef.Create("bloom_lighting.enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    ///     Whether the cinematic lighting post-processing (bloom, coloured light halo, film grade and vignette) is enabled.
+    /// </summary>
+    public static readonly CVarDef<bool> LightingPostProcessEnabled =
+        CVarDef.Create("lighting_postprocess.enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// How Round End Titles are shown for player
     /// </summary>
     public static readonly CVarDef<RoundEndTitlesMode> RoundEndTitlesOpenMode =

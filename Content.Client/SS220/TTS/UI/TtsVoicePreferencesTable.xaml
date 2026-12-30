@@ -1,11 +1,16 @@
 <BoxContainer xmlns="https://spacestation14.io"
               xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
-              xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+              xmlns:tts="clr-namespace:Content.Client.SS220.TTS.UI"
               Orientation="Horizontal"
               HorizontalExpand="True"
               MouseFilter="Stop">
     <cc:VSeparator/>
     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+        <BoxContainer Orientation="Horizontal" Margin="4 4 4 6" SeparationOverride="6">
+            <Button Name="OpenCatalogButton" Text="{Loc ss220-tts-catalog-open}"/>
+            <Label Name="PreferredVoiceLabel" HorizontalExpand="True" ClipText="True"/>
+            <tts:TtsVoicePreviewButton Name="PreferredVoicePreview"/>
+        </BoxContainer>
         <cc:HSeparator/>
         <PanelContainer Name="ProviderHeaderBackground">
             <BoxContainer Orientation="Horizontal">

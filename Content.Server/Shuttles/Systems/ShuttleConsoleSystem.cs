@@ -188,7 +188,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         UpdateState(uid, ref dockState);
     }
 
-    private bool TryPilot(EntityUid user, EntityUid uid)
+    internal bool TryPilot(EntityUid user, EntityUid uid) //SS220-autonomous-raid
     {
         if (!_tags.HasTag(user, CanPilotTag) ||
             !TryComp<ShuttleConsoleComponent>(uid, out var component) ||

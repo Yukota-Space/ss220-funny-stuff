@@ -1,0 +1,722 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: raidConversation
+  id: AutonomousRaidFirstContract
+  scene: Briefing
+  trustChange: 0.08
+  participants:
+  - veteran: true
+  - veteran: false
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-contract-1-1
+    - autonomous-raid-dialogue-first-contract-1-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-contract-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-contract-3-1
+    - autonomous-raid-dialogue-first-contract-3-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-contract-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-contract-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-contract-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-contract-7-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-contract-8-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-contract-9-1
+    - autonomous-raid-dialogue-first-contract-9-2
+
+- type: raidConversation
+  id: AutonomousRaidJoining
+  scene: Briefing
+  trustChange: 0.1
+  participants:
+  - role: Medic
+  - role: Engineer
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-joining-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-joining-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-joining-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-joining-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-joining-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-joining-6-1
+    - autonomous-raid-dialogue-joining-6-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-joining-7-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-joining-8-1
+
+- type: raidConversation
+  id: AutonomousRaidFuture
+  scene: Quiet
+  trustChange: 0.08
+  participants:
+  - role: Pilot
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-future-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-future-2-1
+    - autonomous-raid-dialogue-future-2-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-future-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-future-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-future-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-future-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-future-7-1
+    - autonomous-raid-dialogue-future-7-2
+
+- type: raidConversation
+  id: AutonomousRaidPromises
+  scene: Briefing
+  trustChange: 0.04
+  participants:
+  - {}
+  - role: Commander
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-promises-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-promises-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-promises-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-promises-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-promises-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-promises-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-promises-7-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-promises-8-1
+    - autonomous-raid-dialogue-promises-8-2
+
+- type: raidConversation
+  id: AutonomousRaidDisagreement
+  scene: Briefing
+  trustChange: -0.08
+  participants:
+  - {}
+  - role: Commander
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-disagreement-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-disagreement-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-disagreement-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-disagreement-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-disagreement-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-disagreement-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-disagreement-7-1
+
+- type: raidConversation
+  id: AutonomousRaidRegularPatient
+  scene: Treatment
+  trustChange: 0.08
+  participants:
+  - role: Medic
+  - minDamage: 14
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-regular-patient-1-1
+    - autonomous-raid-dialogue-regular-patient-1-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-regular-patient-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-regular-patient-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-regular-patient-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-regular-patient-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-regular-patient-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-regular-patient-7-1
+
+- type: raidConversation
+  id: AutonomousRaidHeavyInjury
+  scene: Critical
+  trustChange: 0.12
+  participants:
+  - minDamage: 43
+  - role: Medic
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-7-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-8-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-heavy-injury-9-1
+    - autonomous-raid-dialogue-heavy-injury-9-2
+
+- type: raidConversation
+  id: AutonomousRaidLoss
+  scene: Casualty
+  trustChange: 0.17
+  participants:
+  - veteran: false
+  - veteran: true
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-loss-1-1
+    - autonomous-raid-dialogue-loss-1-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-loss-2-1
+    - autonomous-raid-dialogue-loss-2-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-loss-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-loss-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-loss-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-loss-6-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-loss-7-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-loss-8-1
+    - autonomous-raid-dialogue-loss-8-2
+
+- type: raidConversation
+  id: AutonomousRaidInsurance
+  scene: Quiet
+  trustChange: 0.08
+  participants:
+  - role: Engineer
+  - role: Medic
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-insurance-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-insurance-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-insurance-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-insurance-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-insurance-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-insurance-6-1
+    - autonomous-raid-dialogue-insurance-6-2
+
+- type: raidConversation
+  id: AutonomousRaidReturn
+  scene: Debrief
+  trustChange: 0.04
+  participants:
+  - role: Pilot
+  - role: Commander
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-return-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-return-2-1
+    - autonomous-raid-dialogue-return-2-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-return-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-return-4-1
+    - autonomous-raid-dialogue-return-4-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-return-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-return-6-1
+    - autonomous-raid-dialogue-return-6-2
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-return-7-1
+
+- type: raidConversation
+  id: AutonomousRaidLastFlight
+  scene: Quiet
+  trustChange: 0.08
+  participants:
+  - veteran: true
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-last-flight-1-1
+    - autonomous-raid-dialogue-last-flight-1-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-last-flight-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-last-flight-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-last-flight-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-last-flight-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-last-flight-6-1
+
+- type: raidConversation
+  id: AutonomousRaidPilotAndScout
+  scene: Briefing
+  trustChange: 0.05
+  participants:
+  - role: Pilot
+  - role: Scout
+  - role: Engineer
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-2-1
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-3-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-4-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-5-1
+    - autonomous-raid-dialogue-pilot-and-scout-5-2
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-pilot-and-scout-6-1
+
+- type: raidConversation
+  id: AutonomousRaidBill
+  scene: Quiet
+  trustChange: 0.03
+  participants:
+  - {}
+  - {}
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-bill-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-bill-2-1
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-bill-3-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-bill-4-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-bill-5-1
+    - autonomous-raid-dialogue-bill-5-2
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-bill-6-1
+
+- type: raidConversation
+  id: AutonomousRaidPatch
+  scene: Treatment
+  trustChange: 0.07
+  participants:
+  - minDamage: 18
+  - role: Medic
+  - role: Scout
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-patch-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-patch-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-patch-3-1
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-patch-4-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-patch-5-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-patch-6-1
+
+- type: raidConversation
+  id: AutonomousRaidBunk
+  scene: Quiet
+  trustChange: 0.06
+  participants:
+  - {}
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-bunk-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-bunk-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-bunk-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-bunk-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-bunk-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-bunk-6-1
+
+- type: raidConversation
+  id: AutonomousRaidOneMoreMinute
+  scene: Extraction
+  trustChange: 0.07
+  participants:
+  - role: Pilot
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-5-1
+    - autonomous-raid-dialogue-one-more-minute-5-2
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-one-more-minute-6-1
+
+- type: raidConversation
+  id: AutonomousRaidToolbox
+  scene: Briefing
+  trustChange: 0.08
+  participants:
+  - role: Engineer
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-toolbox-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-toolbox-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-toolbox-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-toolbox-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-toolbox-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-toolbox-6-1
+
+- type: raidConversation
+  id: AutonomousRaidOutside
+  scene: Quiet
+  trustChange: 0.06
+  participants:
+  - role: Scout
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-outside-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-outside-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-outside-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-outside-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-outside-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-outside-6-1
+
+- type: raidConversation
+  id: AutonomousRaidNames
+  scene: Casualty
+  trustChange: 0.12
+  participants:
+  - {}
+  - {}
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-names-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-names-2-1
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-names-3-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-names-4-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-names-5-1
+  - speaker: 2
+    lines:
+    - autonomous-raid-dialogue-names-6-1
+
+- type: raidConversation
+  id: AutonomousRaidAftershift
+  scene: Debrief
+  trustChange: 0.07
+  participants:
+  - {}
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-aftershift-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-aftershift-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-aftershift-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-aftershift-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-aftershift-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-aftershift-6-1
+
+- type: raidConversation
+  id: AutonomousRaidNoOrders
+  scene: Briefing
+  trustChange: 0.04
+  participants:
+  - role: Commander
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-no-orders-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-no-orders-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-no-orders-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-no-orders-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-no-orders-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-no-orders-6-1
+
+- type: raidConversation
+  id: AutonomousRaidRunningCost
+  scene: Quiet
+  trustChange: 0.03
+  participants:
+  - role: Pilot
+  - role: Engineer
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-running-cost-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-running-cost-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-running-cost-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-running-cost-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-running-cost-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-running-cost-6-1
+    - autonomous-raid-dialogue-running-cost-6-2
+
+- type: raidConversation
+  id: AutonomousRaidFirstAid
+  scene: Treatment
+  trustChange: 0.08
+  participants:
+  - role: Medic
+  - minDamage: 17
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-aid-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-aid-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-aid-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-aid-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-first-aid-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-first-aid-6-1
+
+- type: raidConversation
+  id: AutonomousRaidOwed
+  scene: Quiet
+  trustChange: -0.04
+  participants:
+  - {}
+  - {}
+  turns:
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-owed-1-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-owed-2-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-owed-3-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-owed-4-1
+  - speaker: 0
+    lines:
+    - autonomous-raid-dialogue-owed-5-1
+  - speaker: 1
+    lines:
+    - autonomous-raid-dialogue-owed-6-1

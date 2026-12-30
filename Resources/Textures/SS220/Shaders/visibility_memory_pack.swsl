@@ -1,0 +1,16 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D OriginalFrame;
+uniform sampler2D StencilDigits;
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 digits = floor(texture2D(StencilDigits, uv).rgb * 8.0 + vec3(0.5));
+    highp float stencil = dot(digits, vec3(1.0, 8.0, 64.0));
+    // The alpha byte is stencil, not opacity. Blending is disabled.
+    COLOR = vec4(zTextureSpec(OriginalFrame, uv).rgb, stencil / 255.0);
+}

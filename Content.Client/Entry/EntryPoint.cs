@@ -129,6 +129,12 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("holiday");
             _prototypeManager.RegisterIgnore("htnCompound");
             _prototypeManager.RegisterIgnore("htnPrimitive");
+            //SS220-autonomous-raid begin
+            _prototypeManager.RegisterIgnore("raidMission");
+            _prototypeManager.RegisterIgnore("raidLoadout");
+            _prototypeManager.RegisterIgnore("raidArmament");
+            _prototypeManager.RegisterIgnore("raidConversation");
+            //SS220-autonomous-raid end
             _prototypeManager.RegisterIgnore("gameMap");
             _prototypeManager.RegisterIgnore("gameMapPool");
             _prototypeManager.RegisterIgnore("gamePreset");

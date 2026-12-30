@@ -81,6 +81,24 @@ public sealed partial class NPCSteeringSystem
             var isAccessRequired = (poly.Data.Flags & PathfindingBreadcrumbFlag.Access) != 0x0;
             var isClimbable = (poly.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0;
 
+            //SS220-autonomous-raid
+            if (isDoor && HasComp<Content.Server.SS220.AutonomousRaid.AutonomousRaiderComponent>(uid))
+            {
+                foreach (var ent in obstacleEnts)
+                {
+                    if (!TryComp(ent, out DoorComponent? door) || door.State == DoorState.Open)
+                        continue;
+
+                    var ev = new Content.Server.SS220.AutonomousRaid.RaidDoorObstacleEvent(ent, door);
+                    RaiseLocalEvent(uid, ref ev);
+                    if (ev.Handled)
+                        return ev.Passable ? SteeringObstacleStatus.Continuing : SteeringObstacleStatus.Failed;
+                }
+
+                if (obstacleEnts.Count == 0)
+                    return SteeringObstacleStatus.Completed;
+            }
+
             // Just walk into it stupid
             if (isDoor && !isAccessRequired)
             {

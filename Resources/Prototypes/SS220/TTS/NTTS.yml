@@ -3395,14 +3395,6 @@
   categories: [ Misc ]
 
 - type: ttsVoice
-  id: engineer
-  name: "Инжинер"
-  description: "Инжинер из нишевой игры ТФ2"
-  speaker: engineer
-  provider: NTTS
-  categories: [ Misc ]
-
-- type: ttsVoice
   id: franklin
   name: "Франклин"
   description: "Это даня"
@@ -3451,7 +3443,7 @@
   categories: [ Misc ]
 
 - type: ttsVoice
-  id: zeus_dota_2
+  id: zeus_alt
   name: "Зевс"
   description: "Ну типо молнии из глаз как у старого"
   speaker: zeus

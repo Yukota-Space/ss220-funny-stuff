@@ -1,0 +1,37 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+- type: decal
+  id: BloodTraceBootL
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: boot_l }
+
+- type: decal
+  id: BloodTraceBootR
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: boot_r }
+
+- type: decal
+  id: BloodTraceBareL
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: bare_l }
+
+- type: decal
+  id: BloodTraceBareR
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: bare_r }
+
+- type: decal
+  id: BloodTraceDrops0
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: drops_0 }
+
+- type: decal
+  id: BloodTraceDrops1
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: drops_1 }
+
+- type: decal
+  id: BloodTraceDrops2
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: drops_2 }
+
+- type: decal
+  id: BloodTraceSplash
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: splash }
+
+- type: decal
+  id: BloodTraceSmear
+  sprite: { sprite: SS220/Decals/blood_traces.rsi, state: smear }
+

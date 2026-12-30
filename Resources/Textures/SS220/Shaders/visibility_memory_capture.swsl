@@ -1,0 +1,44 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+
+uniform sampler2D PackedFrame;
+uniform highp vec2 ViewSize;
+uniform highp vec2 FootprintRadius;
+
+bool canObserve(highp vec2 pixel)
+{
+    highp vec4 observation = zTextureSpec(PackedFrame, pixel);
+    highp float stencil = floor(observation.a * 255.0 + 0.5);
+    // Clyde clears the visible stencil to 0 or 255; hard FOV writes 1.
+    // The final scene supplies visibility and light only, never color.
+    return (stencil == 0.0 || stencil == 255.0) &&
+        dot(observation.rgb, vec3(0.2126, 0.7152, 0.0722)) >= 0.002 &&
+        zTexture(pixel).a >= 0.99;
+}
+
+void fragment()
+{
+    // Every native pixel covered by one atlas texel must be visible. This also
+    // excludes actor bounds, wall corners and partially classified frames.
+    highp vec2 first = floor(UV * ViewSize - FootprintRadius + vec2(0.0001));
+    highp vec2 last = floor(UV * ViewSize + FootprintRadius - vec2(0.0001));
+    if (first.x < 0.0 || first.y < 0.0 || last.x >= ViewSize.x || last.y >= ViewSize.y)
+        discard;
+    for (int j = 0; j < 7; j++)
+    {
+        if (first.y + float(j) > last.y) break;
+        for (int i = 0; i < 7; i++)
+        {
+            if (first.x + float(i) > last.x) break;
+            highp vec2 pixel = (first + vec2(float(i), float(j)) + vec2(0.5)) / ViewSize;
+            if (!canObserve(pixel))
+                discard;
+        }
+    }
+
+    highp vec2 center = (floor(UV * ViewSize) + vec2(0.5)) / ViewSize;
+    if (!canObserve(center))
+        discard;
+    COLOR = vec4(zTexture(center).rgb, 1.0);
+}
