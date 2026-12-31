@@ -200,3 +200,7 @@
 - type: ttsVoiceCategory
   id: BlackBook
   name: tts-voice-category-black-book-name
+
+- type: ttsVoiceCategory
+  id: Custom
+  name: tts-voice-category-custom
