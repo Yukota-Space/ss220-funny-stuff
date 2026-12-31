@@ -2,7 +2,7 @@
 param(
     [ValidatePattern('^[A-Za-z0-9_]+$')][string]$Map = 'Saltern',
     [ValidatePattern('^[A-Za-z0-9_]+$')][string]$Preset = 'Extended',
-    [switch]$CinematicLighting
+    [switch]$DirectIP, [switch]$ServerOnly, [switch]$CinematicLighting
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,8 +32,13 @@ try {
         throw "UDP port $port is already in use. No processes were started."
     }
 
+    if ($DirectIP -and ([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object Port -EQ $port)) {
+        throw "TCP port $port is already in use. Direct IP requires both TCP and UDP."
+    }
+
     $local = Join-Path $env:LOCALAPPDATA 'SS220-LocalRelease'
-    $data = Join-Path $local 'data'
+    $dataName = if ($DirectIP) { 'direct-ip-data' } else { 'data' }
+    $data = Join-Path $local $dataName
     $run = Join-Path $local ("logs\{0}-{1}" -f (Get-Date -Format 'yyyyMMdd-HHmmss'), $PID)
     New-Item -ItemType Directory -Path $data,$run -Force | Out-Null
     $serverLog = Join-Path $run 'server.log'
@@ -41,18 +46,23 @@ try {
     $clientLog = Join-Path $run 'client.log'
     $clientErr = Join-Path $run 'client.err.log'
 
+    $bindAddress = if ($DirectIP) { '0.0.0.0' } else { '127.0.0.1' }
+    $statusEnabled = if ($DirectIP) { 'true' } else { 'false' }
+    $authMode = if ($DirectIP) { 1 } else { 2 }
+    $localAdmin = if ($DirectIP) { 'false' } else { 'true' }
+
     $serverArgs = @(
         '--data-dir', ('"{0}"' -f $data),
         '--cvar', 'config.presets=',
         '--cvar', 'config.preset_development=false',
         '--cvar', 'config.preset_debug=false',
-        '--cvar', 'net.bindto=127.0.0.1',
+        '--cvar', "net.bindto=$bindAddress",
         '--cvar', 'net.port=1212',
         '--cvar', 'net.upnp=false',
-        '--cvar', 'status.enabled=false',
+        '--cvar', "status.enabled=$statusEnabled",
         '--cvar', 'hub.advertise=false',
-        '--cvar', 'auth.mode=2',
-        '--cvar', 'console.loginlocal=true',
+        '--cvar', "auth.mode=$authMode",
+        '--cvar', "console.loginlocal=$localAdmin",
         '--cvar', 'database.engine=sqlite',
         '--cvar', 'game.hostname=SS220-Local',
         '--cvar', 'game.dummyticker=false',
@@ -63,6 +73,11 @@ try {
         '--cvar', 'procgen.preload=false',
         '--cvar', 'shuttle.preload_grids=false'
     )
+
+    if ($DirectIP) {
+        $serverArgs += @('--cvar', 'status.bind=*:1212', '--cvar', 'status.connectaddress=', '--cvar', 'build.fork_id=ss220-funny-stuff-experimental-cla', '--cvar', 'acz.blob_compress_level=3', '--cvar', 'acz.manifest_compress_level=3')
+        Write-Host 'Direct IP enabled: TCP/UDP 1212; hub advertisement disabled; authentication required.'
+    }
 
     $serverProcess = Start-Process -FilePath $server -WorkingDirectory (Split-Path $server) -ArgumentList $serverArgs -WindowStyle Hidden -RedirectStandardOutput $serverLog -RedirectStandardError $serverErr -PassThru
     Write-Host "Local server PID $($serverProcess.Id). Waiting for readiness..."
@@ -82,6 +97,22 @@ try {
 
     if (!$ready) {
         throw "Server PID $($serverProcess.Id) is still running, but readiness was not confirmed. See $serverLog."
+    }
+
+    if ($DirectIP) {
+        $status = Invoke-RestMethod -Uri 'http://127.0.0.1:1212/status' -TimeoutSec 15
+        if (!$status.name) { throw 'Direct IP status did not return a server name.' }
+        Write-Host 'Direct IP HTTP status is available. Preparing launcher client manifest...'
+        $info = Invoke-RestMethod -Uri 'http://127.0.0.1:1212/info' -TimeoutSec 600
+        if (!$info.build -or !$info.build.acz -or !$info.build.engine_version -or !$info.build.manifest_hash) {
+            throw "The server is running, but its ACZ client manifest is unavailable. See $serverLog."
+        }
+        Write-Host "Direct IP ready: engine $($info.build.engine_version), manifest $($info.build.manifest_hash)"
+    }
+
+    if ($ServerOnly) {
+        Write-Host "Server PID $($serverProcess.Id); logs: $run"
+        return
     }
 
     $lightingEnabled = if ($CinematicLighting) { 'true' } else { 'false' }
