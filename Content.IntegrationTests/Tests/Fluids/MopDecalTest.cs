@@ -47,7 +47,7 @@ public sealed class MopDecalTest : GameTest
                 target = puddle;
             }
 
-            Assert.That(solutions.TryGetSolution(mop, component.SolutionName, out var solution), Is.True);
+            Assert.That(solutions.TryGetSolution(mop, component.SolutionName, out var solution, out var mopSolution), Is.True); // SS220-build-fix: fetch solution via system API
             SEntMan.EventBus.RaiseLocalEvent(mop, new AfterInteractEvent(user, mop, target, center, true));
             Assert.That(decals.HasDecal(grid, footprint), Is.True);
             Assert.That(solutions.TryAddReagent(solution.Value, "Water", 5), Is.True);
@@ -59,7 +59,7 @@ public sealed class MopDecalTest : GameTest
             Assert.That(decals.HasDecal(grid, footprint), Is.False);
             Assert.That(decals.HasDecal(grid, smear), Is.False);
             Assert.That(decals.HasDecal(grid, permanent), Is.True);
-            Assert.That(solution.Value.Comp.Solution.GetTotalPrototypeQuantity("Water"), Is.EqualTo(FixedPoint2.New(4)));
+            Assert.That(mopSolution.GetTotalPrototypeQuantity("Water"), Is.EqualTo(FixedPoint2.New(4))); // SS220-build-fix: avoid direct solution component access
         });
     }
 }

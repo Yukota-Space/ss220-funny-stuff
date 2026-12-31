@@ -1,4 +1,5 @@
 ## TTS Server
+ToolsSS220/XTTS_Server/.venv/
 ToolsSS220/ttsServer/model.pt
 ToolsSS220/ttsServer/result.ogg
 ToolsSS220/ttsServer/result.wav

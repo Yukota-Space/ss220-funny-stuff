@@ -3368,7 +3368,7 @@
   description: "Администратор из ТФ2"
   speaker: admin_tf2
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: default
@@ -3376,7 +3376,7 @@
   description: "Это реально он, это реально он!"
   speaker: default
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: dio
@@ -3384,7 +3384,7 @@
   description: "Погоди, это чё вова что-ли записывал?"
   speaker: dio
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: dva_tanka
@@ -3392,7 +3392,7 @@
   description: "Мы просили два танка, всего два танка и мы бы не отправляли 12 гробов сейчас!"
   speaker: dva_tanka
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: engineer
@@ -3400,7 +3400,7 @@
   description: "Инжинер из нишевой игры ТФ2"
   speaker: engineer
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: franklin
@@ -3408,7 +3408,7 @@
   description: "Это даня"
   speaker: franklin
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: jotaro
@@ -3416,7 +3416,7 @@
   description: "Заклятый враг дио"
   speaker: jotaro
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: medic_tf2
@@ -3424,7 +3424,7 @@
   description: "Не самый лучший медик, но что имеем то и имеем"
   speaker: medic_tf2
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: motherfucker
@@ -3432,7 +3432,7 @@
   description: "Даже я не знаю кто это"
   speaker: motherfucker
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: petr_2
@@ -3440,7 +3440,7 @@
   description: "Кто это? не знаю. Зачем он тут? тоже не знаю."
   speaker: petr_2
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: pudge
@@ -3448,7 +3448,7 @@
   description: "Это он, он самый, самый любимый... Брунчик"
   speaker: pudge
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
 
 - type: ttsVoice
   id: zeus_dota_2
@@ -3456,4 +3456,20 @@
   description: "Ну типо молнии из глаз как у старого"
   speaker: zeus
   provider: NTTS
-  categories: [ Misc ]
+  categories: [ Custom ]
+
+- type: ttsVoice
+  id: spokoynich
+  name: "Спокойнич"
+  description: "Это кто?"
+  speaker: spokoynich
+  provider: NTTS
+  categories: [ Custom ]
+
+- type: ttsVoice
+  id: sasaot
+  name: "Сасаот"
+  description: "Сасалеле"
+  speaker: sasaot
+  provider: NTTS
+  categories: [ Custom ]

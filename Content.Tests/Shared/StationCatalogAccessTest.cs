@@ -2,6 +2,8 @@ using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.Shlepovend;
 using NUnit.Framework;
 
+#pragma warning disable RA0039 // SS220-build-fix: unit tests use synthetic prototype data directly
+
 namespace Content.Tests.Shared;
 
 [TestFixture]

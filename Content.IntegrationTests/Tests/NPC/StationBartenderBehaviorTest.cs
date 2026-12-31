@@ -10,12 +10,15 @@ using Content.Shared.FixedPoint;
 using Content.Shared.SS220.Bartender;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes; // SS220-build-fix: ProtoId for prototype lookup
 
 namespace Content.IntegrationTests.Tests.NPC;
 
 [TestFixture]
 public sealed class StationBartenderBehaviorTest : GameTest
 {
+    private static readonly ProtoId<DamageTypePrototype> BluntDamageType = "Blunt"; // SS220-build-fix: avoid literal id in Index
+
     [Test]
     public async Task IdleWalkStaysNearSpawnAndDoesNotStartAnOrder()
     {
@@ -49,7 +52,7 @@ public sealed class StationBartenderBehaviorTest : GameTest
             var bartender = SEntMan.SpawnEntity("MobStationBartenderAI", at);
             var attacker = SEntMan.SpawnEntity("MobHuman", at.Offset(new Vector2(.2f, 0)));
             var bar = SEntMan.GetComponent<StationBartenderComponent>(bartender);
-            var damage = new DamageSpecifier(SProtoMan.Index<DamageTypePrototype>("Blunt"), FixedPoint2.New(1));
+            var damage = new DamageSpecifier(SProtoMan.Index(BluntDamageType), FixedPoint2.New(1));
             var health = Server.System<DamageableSystem>();
 
             Assert.That(health.TryChangeDamage(bartender, damage, true, origin: attacker), Is.True);
