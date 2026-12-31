@@ -9,12 +9,15 @@ using Content.Shared.SS220.CCVars;
 using Robust.Client.Audio;
 using Robust.Client.Player;
 using Robust.Shared;
+using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
+using Robust.Shared.Audio.Effects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.SS220.Acoustics;
 
@@ -25,6 +28,8 @@ public sealed class StationAcousticsSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly IPlayerManager _players = default!;
     [Dependency] private readonly IConfigurationManager _config = default!;
+
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
 
     private const float ProbeRange = 18f;
     private const int SurfaceMask = (int) (CollisionGroup.Impassable | CollisionGroup.InteractImpassable);
@@ -40,6 +45,9 @@ public sealed class StationAcousticsSystem : EntitySystem
     private bool _pvsEnabled;
     private int _nativeMixRan;
     private EntityUid? _lastAuxiliary;
+    private EntityUid? _configuredEffect;
+    private float _echoMultiplier = 1f;
+    private float _configuredMultiplier;
     private EntityQuery<StationSpeakerStreamComponent> _speakers;
     private float _air = 1f;
     private MapId _map;
@@ -61,6 +69,8 @@ public sealed class StationAcousticsSystem : EntitySystem
             _audioRemaining = MathF.Min(_audioRemaining, _audioInterval);
         }, true);
         Subs.CVar(_config, CCVars220.StationAcoustics, enabled => _enabled = enabled, true);
+        Subs.CVar(_config, CCVars220.StationEchoMultiplier, value =>
+            _echoMultiplier = float.IsFinite(value) ? Math.Clamp(value, 0f, 2f) : 1f, true);
         Subs.CVar(_config, CVars.AudioRaycastLength, range => _rayLength = range, true);
         SubscribeNetworkEvent<AcousticPressureEvent>(OnPressure);
         SubscribeLocalEvent<AudioComponent, EntityTerminatingEvent>(OnAudioTerminating);
@@ -131,14 +141,68 @@ public sealed class StationAcousticsSystem : EntitySystem
         }
 
         EntityUid? auxiliary = null;
-        if (_air >= 0.2f && _room != null && _audio.Auxiliaries.TryGetValue(_room, out var slot))
-            auxiliary = slot;
+        if (_air >= 0.2f && _room != null && _echoMultiplier > 0f)
+            auxiliary = GetRoomAuxiliary(_room);
 
         if (mixUpdated || auxiliary != _lastAuxiliary)
             MixAudio(listener, auxiliary, true);
 
         _lastAuxiliary = auxiliary;
     }
+
+    private EntityUid? GetRoomAuxiliary(string room)
+    {
+        if (!_audio.Auxiliaries.TryGetValue(room, out var slot) ||
+            !TryComp<AudioAuxiliaryComponent>(slot, out var aux) ||
+            aux.Effect is not { } effectUid)
+            return null;
+
+        if (slot == _lastAuxiliary && effectUid == _configuredEffect && _echoMultiplier == _configuredMultiplier)
+            return slot;
+
+        if (!TryComp<AudioEffectComponent>(effectUid, out var effect) ||
+            !_prototypes.TryIndex<AudioPresetPrototype>(room, out var preset))
+            return null;
+
+        var gain = Math.Clamp(preset.Gain * _echoMultiplier, 0f, 1f);
+        if (MathF.Abs(effect.Gain - gain) > 0.00001f)
+        {
+            _audio.SetEffectPreset(effectUid, effect, ScaledReverb(preset, gain));
+            // OpenAL snapshots effect parameters when the effect is attached to a slot.
+            _audio.SetEffect(slot, aux, effectUid);
+        }
+
+        _configuredEffect = effectUid;
+        _configuredMultiplier = _echoMultiplier;
+        return slot;
+    }
+
+    private static ReverbProperties ScaledReverb(AudioPresetPrototype preset, float gain) => new()
+    {
+        Density = preset.Density,
+        Diffusion = preset.Diffusion,
+        Gain = gain,
+        GainHF = preset.GainHF,
+        GainLF = preset.GainLF,
+        DecayTime = preset.DecayTime,
+        DecayHFRatio = preset.DecayHFRatio,
+        DecayLFRatio = preset.DecayLFRatio,
+        ReflectionsGain = preset.ReflectionsGain,
+        ReflectionsDelay = preset.ReflectionsDelay,
+        ReflectionsPan = preset.ReflectionsPan,
+        LateReverbGain = preset.LateReverbGain,
+        LateReverbDelay = preset.LateReverbDelay,
+        LateReverbPan = preset.LateReverbPan,
+        EchoTime = preset.EchoTime,
+        EchoDepth = preset.EchoDepth,
+        ModulationTime = preset.ModulationTime,
+        ModulationDepth = preset.ModulationDepth,
+        AirAbsorptionGainHF = preset.AirAbsorptionGainHF,
+        HFReference = preset.HFReference,
+        LFReference = preset.LFReference,
+        RoomRolloffFactor = preset.RoomRolloffFactor,
+        DecayHFLimit = preset.DecayHFLimit,
+    };
 
     private void OnPressure(AcousticPressureEvent message)
     {

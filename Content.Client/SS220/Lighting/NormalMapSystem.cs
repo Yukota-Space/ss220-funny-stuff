@@ -15,6 +15,7 @@ public sealed partial class NormalMapSystem : EntitySystem
     [Dependency] private readonly IOverlayManager _overlays = default!;
 
     private TileNormalMapOverlay? _overlay;
+    private StationPropNormalOverlay? _propOverlay;
 
     public override void Initialize()
     {
@@ -37,6 +38,9 @@ public sealed partial class NormalMapSystem : EntitySystem
             args.WasModified<ShaderPrototype>())
             _overlay?.Invalidate();
 
+        if (args.WasModified<SpriteNormalAtlasPrototype>() || args.WasModified<ShaderPrototype>())
+            _propOverlay?.Invalidate();
+
         if (_spritesEnabled && args.WasModified<ShaderPrototype>())
         {
             SetSpritesEnabled(false);
@@ -51,12 +55,20 @@ public sealed partial class NormalMapSystem : EntitySystem
         {
             _overlay = new TileNormalMapOverlay();
             _overlays.AddOverlay(_overlay);
+            _propOverlay = new StationPropNormalOverlay();
+            _overlays.AddOverlay(_propOverlay);
         }
         else if (!enabled && _overlay != null)
         {
             _overlays.RemoveOverlay(_overlay);
             _overlay.Dispose();
             _overlay = null;
+            if (_propOverlay != null)
+            {
+                _overlays.RemoveOverlay(_propOverlay);
+                _propOverlay.Dispose();
+                _propOverlay = null;
+            }
         }
     }
 }

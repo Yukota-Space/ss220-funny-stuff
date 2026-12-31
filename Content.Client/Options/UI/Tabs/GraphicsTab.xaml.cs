@@ -28,6 +28,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(CCVars220.FloorReflections, FloorReflectionsCheckBox);
         Control.AddOptionPercentSlider(CCVars220.FloorReflectionIntensity, FloorReflectionIntensitySlider, 0f, 2f);
         Control.AddOptionCheckBox(CCVars220.HairPhysics, HairPhysicsCheckBox); // SS220-hair-physics
+        Control.AddOptionCheckBox(CCVars220.BloodVisuals, BloodVisualsCheckBox);
         Control.AddOptionCheckBox(CCVars220.VisibilityMemoryEnabled, VisibilityMemoryCheckBox); // SS220-visibility-memory
         Control.AddOptionCheckBox(CCVars.AmbientOcclusion, AmbientOcclusionCheckBox);
         Control.AddOption(new OptionFullscreen(Control, _cfg, FullscreenCheckBox));

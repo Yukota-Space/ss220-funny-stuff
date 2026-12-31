@@ -44,6 +44,7 @@ public sealed partial class StationBartenderSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<StationBartenderComponent, ListenEvent>(OnSpeech);
+        SubscribeLocalEvent<StationBartenderComponent, Content.Shared.Damage.Systems.DamageChangedEvent>(OnDamage);
         SubscribeLocalEvent<BarConversationComponent, EmoteEvent>(OnEmote);
         _prototypes.PrototypesReloaded += OnReload;
     }
@@ -67,13 +68,16 @@ public sealed partial class StationBartenderSystem : EntitySystem
             bar.NextWork = now + TimeSpan.FromSeconds(.65);
             if (HasComp<ActorComponent>(uid) || !_mobs.IsAlive(uid) || !_blocker.CanInteract(uid, null))
             {
+                if (bar.AlarmStarted != null)
+                    EndAlarm(uid, bar, now);
                 if (bar.Customer != null || HasComp<NPCSteeringComponent>(uid))
                     Finish(uid, bar);
                 continue;
             }
 
             bar.Home ??= Transform(uid).Coordinates;
-            Work(uid, bar, now);
+            if (!HandleAlarm(uid, bar, now))
+                Work(uid, bar, now);
         }
 
         if (now >= _nextConversationCheck)

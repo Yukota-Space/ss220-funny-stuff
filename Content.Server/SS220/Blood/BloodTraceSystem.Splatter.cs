@@ -28,7 +28,10 @@ public sealed partial class BloodTraceSystem
             _inventory.TryGetSlotEntity(wearer, "jumpsuit", out item))
         {
             Stain(item.Value, color, coverage, now, sample);
+            coverage *= 0.25f;
         }
+
+        Stain(wearer, color, coverage, now, sample);
     }
 
     private void AddWetWound(EntityUid uid, Color blood, float volume, TimeSpan now)

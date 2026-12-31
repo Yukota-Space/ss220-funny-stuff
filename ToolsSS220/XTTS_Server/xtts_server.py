@@ -5,15 +5,16 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request
 
-from xtts_runtime import PhraseScheduler, QueueFull, VoiceCatalog
+from xtts_runtime import PhraseScheduler, QueueFull, VoiceCatalog, split_speech
 
 MODEL = "tts_models/multilingual/multi-dataset/xtts_v2"
 LANGUAGE = "ru"
-PROFILE = f"{MODEL}|{LANGUAGE}|24000|vorbis64k|1|" + os.getenv("SS220_XTTS_MODEL_REVISION", "")
+PROFILE = f"{MODEL}|{LANGUAGE}|24000|vorbis64k|2|" + os.getenv("SS220_XTTS_MODEL_REVISION", "")
 
 
 def create_app(render, voices_dir=None):
     app = Flask(__name__)
+    app.config['MAX_CONTENT_LENGTH'] = 64 * 1024
     voices = VoiceCatalog(voices_dir or Path(__file__).with_name("voices"), PROFILE)
     phrases = PhraseScheduler()
 
@@ -22,13 +23,16 @@ def create_app(render, voices_dir=None):
         available, revision = voices.snapshot()
         return jsonify(voices=sorted(available), revision=revision)
 
-    @app.get("/tts/")
+    @app.route("/tts/", methods=["GET", "POST"])
     def synthesize():
-        text = (request.args.get("text") or "").strip()
-        speaker = request.args.get("speaker", "default")
-        ext = request.args.get("ext", "wav")
-        if not text or len(text) > 2000 or ext not in ("wav", "ogg"):
-            return "Expected text (1-2000 characters) and ext=wav or ogg", 400
+        if len(request.query_string) > app.config["MAX_CONTENT_LENGTH"]:
+            return "Request too large", 413
+        values = request.form if request.method == "POST" else request.args
+        text = (values.get("text") or "").strip()
+        speaker = values.get("speaker", "default")
+        ext = values.get("ext", "wav")
+        if not text or ext not in ("wav", "ogg"):
+            return "Expected text and ext=wav or ogg", 400
         available, _ = voices.snapshot()
         voice = available.get(speaker)
         if voice is None:
@@ -47,11 +51,35 @@ def create_app(render, voices_dir=None):
     return app
 
 
+def render_speech(text, path, ext, synthesize):
+    import numpy as np
+    import soundfile as sf
+    from pydub import AudioSegment
+
+    with io.BytesIO() as buffer:
+        with sf.SoundFile(buffer, mode="w", samplerate=24000, channels=1, format="WAV") as output_wav:
+            first = True
+            for chunk in split_speech(text):
+                if not first:
+                    output_wav.write(np.zeros(1920, dtype=np.float32))
+                waveform = synthesize(chunk, path)
+                if len(waveform) == 0:
+                    raise ValueError("Empty synthesis segment")
+                output_wav.write(waveform)
+                first = False
+
+        if ext == "wav":
+            return buffer.getvalue()
+        buffer.seek(0)
+        with io.BytesIO() as output:
+            AudioSegment.from_wav(buffer).export(output, format="ogg", bitrate="64k")
+            return output.getvalue()
+
+
 def load_renderer():
     import soundfile as sf
     import torch
     import torchaudio
-    from pydub import AudioSegment
 
     # Coqui 0.22 loads its installed model as a full checkpoint.
     original_load = torch.load
@@ -72,16 +100,11 @@ def load_renderer():
     finally:
         torch.load = original_load
 
+    def synthesize_chunk(text, path):
+        return model.tts(text=text, speaker_wav=str(path), language=LANGUAGE)
+
     def render(text, path, ext):
-        wav = model.tts(text=text, speaker_wav=str(path), language=LANGUAGE)
-        with io.BytesIO() as buffer:
-            sf.write(buffer, wav, 24000, format="WAV")
-            if ext == "wav":
-                return buffer.getvalue()
-            buffer.seek(0)
-            with io.BytesIO() as output:
-                AudioSegment.from_wav(buffer).export(output, format="ogg", bitrate="64k")
-                return output.getvalue()
+        return render_speech(text, path, ext, synthesize_chunk)
 
     return render
 

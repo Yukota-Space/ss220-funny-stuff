@@ -47,7 +47,8 @@ public sealed partial class BloodTraceSystem : EntitySystem
     private const int MaxMarks = 4096;
     private const int MaxStainDonors = 8;
     private static readonly string[] DropletMarks = ["BloodTraceDrops0", "BloodTraceDrops1", "BloodTraceDrops2"];
-    private static readonly string[] ExposedSlots = ["outerClothing", "jumpsuit", "gloves", "shoes", "mask", "head"];
+    private static readonly string[] ExposedSlots =
+        ["outerClothing", "jumpsuit", "gloves", "shoes", "mask", "head", "eyes", "ears", "neck", "back", "belt"];
     private static readonly HashSet<string> PoolBlood =
         ["Blood", "InsectBlood", "CopperBlood", "AmmoniaBlood", "SulfurBlood", "ZombieBlood", "Slime", "Ichor", "Sap"];
 
@@ -79,6 +80,7 @@ public sealed partial class BloodTraceSystem : EntitySystem
         SubscribeLocalEvent<BloodstreamComponent, WoundBloodLostEvent>(OnBloodLost);
         SubscribeLocalEvent<BloodStainComponent, ReactionEntityEvent>(OnStainReaction);
         SubscribeLocalEvent<HumanoidProfileComponent, ReactionEntityEvent>(OnWearerReaction);
+        InitializeRinsing();
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _marks.Clear());
     }
 
@@ -239,6 +241,12 @@ public sealed partial class BloodTraceSystem : EntitySystem
     {
         var key = (tile.GridUid, tile.GridIndices, kind);
         _marks.TryGetValue(key, out var old);
+        if (old != null && !_decals.HasDecal(tile.GridUid, old.Id))
+        {
+            _marks.Remove(key);
+            old = null;
+        }
+
         if (old != null && now - old.Updated < TimeSpan.FromSeconds(6) && opacity < old.Tint.A + 0.18f)
             return;
         if (old == null && _marks.Count >= MaxMarks)
@@ -266,7 +274,9 @@ public sealed partial class BloodTraceSystem : EntitySystem
             : color;
         stain.Coverage = MathF.Min(1f, original + amount * (1f - original * 0.55f));
         stain.Dried = false;
-        EnsureComp<BloodStainDryingComponent>(item).DryAt = now + TimeSpan.FromSeconds(50);
+        var timer = EnsureComp<BloodStainDryingComponent>(item);
+        timer.DryAt = now + TimeSpan.FromSeconds(50);
+        timer.LastFade = timer.DryAt;
         Dirty(item, stain);
 
         TryComp(item, out BloodStainEvidenceComponent? evidence);
@@ -298,41 +308,30 @@ public sealed partial class BloodTraceSystem : EntitySystem
 
     public void Clean(EntityUid item, float amount = 1f)
     {
+        amount = Math.Clamp(amount, 0f, 1f);
+        if (amount <= 0f)
+            return;
+
         if (TryComp(item, out WetBloodResidueComponent? residue))
             residue.Amount *= 1f - amount;
-        if (TryComp(item, out WetWoundBloodComponent? wound))
-            wound.Amount *= 1f - amount;
 
-        if (!TryComp(item, out BloodStainComponent? stain))
-            return;
+        if (TryComp(item, out BloodStainComponent? stain) && stain.Coverage > 0f)
+        {
+            ReduceStain(item, stain, amount);
+            if (stain.Coverage == 0f)
+                RemComp<BloodStainDryingComponent>(item);
+        }
+    }
 
+    private void ReduceStain(EntityUid uid, BloodStainComponent stain, float amount)
+    {
         stain.Coverage = MathF.Max(0f, stain.Coverage - amount);
-        Dirty(item, stain);
         if (stain.Coverage == 0f)
         {
-            RemComp<BloodStainDryingComponent>(item);
-            RemComp<BloodStainEvidenceComponent>(item);
+            stain.Dried = false;
+            RemComp<BloodStainEvidenceComponent>(uid);
         }
-    }
-
-    private void OnStainReaction(Entity<BloodStainComponent> item, ref ReactionEntityEvent args)
-    {
-        if (args.Method == ReactionMethod.Touch && args.Reagent.ID == "SpaceCleaner")
-            Clean(item, MathF.Min(1f, (float) args.ReagentQuantity.Quantity * 0.55f));
-    }
-
-    private void OnWearerReaction(Entity<HumanoidProfileComponent> wearer, ref ReactionEntityEvent args)
-    {
-        if (args.Method != ReactionMethod.Touch || args.Reagent.ID != "SpaceCleaner")
-            return;
-
-        var strength = MathF.Min(1f, (float) args.ReagentQuantity.Quantity * 0.42f);
-        Clean(wearer, strength);
-        foreach (var slot in ExposedSlots)
-        {
-            if (_inventory.TryGetSlotEntity(wearer.Owner, slot, out var item))
-                Clean(item.Value, strength);
-        }
+        Dirty(uid, stain);
     }
 
     public override void Update(float frameTime)
@@ -348,15 +347,26 @@ public sealed partial class BloodTraceSystem : EntitySystem
             if (now < timer.DryAt)
                 continue;
 
-            stain.Dried = true;
-            Dirty(uid, stain);
-            RemCompDeferred<BloodStainDryingComponent>(uid);
+            if (!stain.Dried)
+            {
+                stain.Dried = true;
+                Dirty(uid, stain);
+            }
+
+            var elapsed = now - timer.LastFade;
+            if (elapsed < TimeSpan.FromSeconds(12))
+                continue;
+
+            timer.LastFade = now;
+            ReduceStain(uid, stain, (float) elapsed.TotalSeconds / 360f);
+            if (stain.Coverage == 0f)
+                RemCompDeferred<BloodStainDryingComponent>(uid);
         }
 
         _expiredMarks.Clear();
         foreach (var (key, mark) in _marks)
         {
-            if (TerminatingOrDeleted(key.Grid))
+            if (TerminatingOrDeleted(key.Grid) || !_decals.HasDecal(key.Grid, mark.Id))
             {
                 _expiredMarks.Add(key);
                 continue;

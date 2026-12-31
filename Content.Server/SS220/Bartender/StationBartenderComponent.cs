@@ -30,7 +30,15 @@ public sealed partial class StationBartenderComponent : Component
     public EntityUid? ApproachTarget;
     public int ApproachIndex;
     public TimeSpan NextApproach;
-    public TimeSpan NextReturnRetry;
+    [DataField] public float IdleRadius = 2.5f;
+    public EntityCoordinates? LeisureTarget;
+    public TimeSpan MoveDeadline;
+    public TimeSpan NextLeisureMove;
+    public TimeSpan? AlarmStarted;
+    public TimeSpan CalmAt;
+    public TimeSpan NextWarning;
+    public EntityUid? Aggressor;
+    public bool OwnsDefense;
 }
 
 [RegisterComponent]

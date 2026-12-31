@@ -15,7 +15,7 @@ public sealed partial class StationBartenderSystem
 {
     private void OnSpeech(EntityUid uid, StationBartenderComponent bar, ListenEvent ev)
     {
-        if (ev.Obfuscated || !HasComp<ActorComponent>(ev.Source) || HasComp<ActorComponent>(uid)
+        if (bar.AlarmStarted != null || ev.Obfuscated || !HasComp<ActorComponent>(ev.Source) || HasComp<ActorComponent>(uid)
             || !_mobs.IsAlive(uid) || ev.Message.Length > 256 || CounterFor(uid, bar, ev.Source) == null)
             return;
         if (ev.LanguageMessage is {} language)
@@ -63,8 +63,13 @@ public sealed partial class StationBartenderSystem
 
         if (drink != null)
             Order(uid, bar, ev.Source, drink);
-        else if (words is "меню" or "бармен" or "menu" or "bartender")
+        else if (words is "меню" or "menu")
             Say(uid, bar, Loc.GetString("ss220-bar-title"));
+        else if (words is "бармен" or "bartender" or "привет бармен" or "hey bartender")
+        {
+            if (!HasComp<BarConversationComponent>(ev.Source) && Say(uid, bar, Loc.GetString("ss220-bar-hello")))
+                OpenPrompt(uid, ev.Source, false);
+        }
     }
 
     private bool ClosestBartender(EntityUid uid, StationBartenderComponent bar, EntityUid customer)
@@ -73,7 +78,7 @@ public sealed partial class StationBartenderSystem
         var query = EntityQueryEnumerator<StationBartenderComponent>();
         while (query.MoveNext(out var other, out var candidate))
         {
-            if (other == uid || HasComp<ActorComponent>(other) || !_mobs.IsAlive(other)
+            if (other == uid || candidate.AlarmStarted != null || HasComp<ActorComponent>(other) || !_mobs.IsAlive(other)
                 || !CustomerAtBar(other, candidate, customer))
                 continue;
             var alt = Distance(Transform(customer).Coordinates, other);
@@ -130,7 +135,7 @@ public sealed partial class StationBartenderSystem
         while (prompts.MoveNext(out var customer, out var talk))
         {
             if (talk.Expires <= now || !TryComp(talk.Bartender, out StationBartenderComponent? bar)
-                || !CustomerAtBar(talk.Bartender.Value, bar, customer))
+                || bar.AlarmStarted != null || !CustomerAtBar(talk.Bartender.Value, bar, customer))
                 RemCompDeferred<BarConversationComponent>(customer);
         }
 
@@ -152,7 +157,7 @@ public sealed partial class StationBartenderSystem
 
                 if (visit.AwaySince is {} away && now - away >= bar.ReturnInterval)
                 {
-                    if (bar.Customer != null || bar.NextSpeech > now || HasComp<BarConversationComponent>(player)
+                    if (bar.AlarmStarted != null || bar.Customer != null || bar.NextSpeech > now || HasComp<BarConversationComponent>(player)
                         || CounterFor(uid, bar, player) == null || !ClosestBartender(uid, bar, player))
                         continue;
                     if (_prototypes.TryIndex<ReagentPrototype>(visit.LastDrink, out var drink))
@@ -180,13 +185,36 @@ public sealed partial class StationBartenderSystem
             Reply(player, talk, true);
         else if (ev.Emote.ID == "StationBartenderShake")
             Reply(player, talk, false);
+        else if (!talk.Repeat && CanReply(player, talk, out var uid, out var bar))
+        {
+            var line = ev.Emote.ID switch
+            {
+                "Sigh" or "Crying" => "ss220-bar-comfort",
+                "Laugh" or "Giggle" => "ss220-bar-cheer",
+                "Clap" or "Salute" => "ss220-bar-thanks",
+                _ => null
+            };
+            if (line != null)
+            {
+                RemComp<BarConversationComponent>(player);
+                Say(uid, bar, Loc.GetString(line), true);
+            }
+        }
+    }
+
+    private bool CanReply(EntityUid player, BarConversationComponent talk, out EntityUid uid,
+        [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out StationBartenderComponent? bar)
+    {
+        uid = talk.Bartender.GetValueOrDefault();
+        bar = null;
+        return talk.Expires > _time.CurTime && talk.Bartender != null && TryComp(uid, out bar)
+            && bar.AlarmStarted == null && !HasComp<ActorComponent>(uid) && _mobs.IsAlive(uid)
+            && CounterFor(uid, bar, player) != null;
     }
 
     private void Reply(EntityUid player, BarConversationComponent talk, bool yes)
     {
-        if (talk.Expires < _time.CurTime || talk.Bartender is not {} uid
-            || !TryComp(uid, out StationBartenderComponent? bar) || !_mobs.IsAlive(uid)
-            || CounterFor(uid, bar, player) == null)
+        if (!CanReply(player, talk, out var uid, out var bar))
             return;
         var repeat = talk.Repeat;
         RemComp<BarConversationComponent>(player);

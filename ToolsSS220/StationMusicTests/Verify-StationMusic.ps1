@@ -39,7 +39,7 @@ if (!$EncoderOnly) {
     if ($LASTEXITCODE -ne 0) { throw "Feature compilation failed." }
 }
 $fixture = Join-Path $temp "silence.mp3"
-& ffmpeg -v error -f lavfi -i anullsrc=r=32000:cl=stereo -t 1.25 -threads 1 -c:a libmp3lame $fixture
+& ffmpeg -v error -f lavfi -i anullsrc=r=32000:cl=stereo -t 12.25 -threads 1 -c:a libmp3lame -b:a 320k $fixture
 if ($LASTEXITCODE -ne 0) { throw "Could not generate silent fixture." }
 $stub = Join-Path $temp "TestGlobals.cs"
 @"
@@ -49,7 +49,7 @@ namespace Robust.Shared.Map { public readonly record struct NetCoordinates; }
 namespace Content.Shared.SS220.StationMusic { public abstract class EntityEventArgs {} public readonly record struct NetEntity; }
 "@ | Set-Content -Encoding utf8 $stub
 $test = Join-Path $temp "StationMusicEncoderTest.dll"
-& $DotNet $csc /nologo /nullable:enable /warnaserror+ /target:exe "/out:$test" @bcl $stub (Join-Path $root "Content.Shared\SS220\StationMusic\StationMusicProtocol.cs") (Join-Path $root "Content.Shared\SS220\StationMusic\StationMusicFile.cs") (Join-Path $root "Content.Server\SS220\StationMusic\StationMusicEncoder.cs") (Join-Path $PSScriptRoot "Program.cs")
+& $DotNet $csc /nologo /nullable:enable /warnaserror+ /target:exe "/out:$test" @bcl $stub (Join-Path $root "Content.Shared\SS220\StationMusic\StationMusicBuffer.cs") (Join-Path $root "Content.Shared\SS220\StationMusic\StationMusicProtocol.cs") (Join-Path $root "Content.Shared\SS220\StationMusic\StationMusicFile.cs") (Join-Path $root "Content.Server\SS220\StationMusic\StationMusicEncoder.cs") (Join-Path $PSScriptRoot "Program.cs")
 if ($LASTEXITCODE -ne 0) { throw "Could not compile encoder test." }
 '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}' | Set-Content -Encoding utf8 (Join-Path $temp "StationMusicEncoderTest.runtimeconfig.json")
 $tooLong = Join-Path $temp "long-silence.mp3"

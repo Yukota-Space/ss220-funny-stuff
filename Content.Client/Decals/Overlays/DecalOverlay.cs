@@ -15,9 +15,11 @@ namespace Content.Client.Decals.Overlays
         private readonly IEntityManager _entManager;
         private readonly IPrototypeManager _prototypeManager;
 
-        private readonly Dictionary<string, (Texture Texture, bool SnapCardinals)> _cachedTextures = new(64);
+        private readonly Dictionary<string, (Texture Texture, bool SnapCardinals, bool BloodTrace)> _cachedTextures = new(64);
 
         private readonly List<(uint Id, Decal Decal)> _decals = new();
+
+        public bool ShowBloodTraces { get; set; } = true;
 
         public DecalOverlay(
             SpriteSystem sprites,
@@ -94,9 +96,12 @@ namespace Content.Client.Decals.Overlays
                         continue;
                     }
 
-                    cache = (_sprites.Frame0(decalProto.Sprite), decalProto.SnapCardinals);
+                    cache = (_sprites.Frame0(decalProto.Sprite), decalProto.SnapCardinals, decalProto.Tags.Contains("blood-trace"));
                     _cachedTextures[decal.Id] = cache;
                 }
+
+                if (!ShowBloodTraces && cache.BloodTrace)
+                    continue;
 
                 var cardinal = Angle.Zero;
 

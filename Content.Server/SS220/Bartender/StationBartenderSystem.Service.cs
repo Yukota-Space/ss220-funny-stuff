@@ -33,6 +33,7 @@ public sealed partial class StationBartenderSystem
                 Finish(uid, bar);
             if (bar.Orders.TryDequeue(out var order))
             {
+                StopLeisure(uid, bar);
                 var counter = CounterFor(uid, bar, order.Customer);
                 if (counter == null || !_prototypes.TryIndex<ReagentPrototype>(order.Drink, out var drink))
                     return;
@@ -50,18 +51,7 @@ public sealed partial class StationBartenderSystem
             }
             else
             {
-                if (bar.Home is {} home && Distance(home, uid) > .55f)
-                {
-                    if (TryComp<NPCSteeringComponent>(uid, out var route) && route.Status == SteeringStatus.NoPath
-                        && now >= bar.NextReturnRetry)
-                    {
-                        _steering.Unregister(uid, route);
-                        bar.NextReturnRetry = now + TimeSpan.FromSeconds(8);
-                    }
-                    _steering.Register(uid, home).Range = .45f;
-                }
-                else
-                    Stop(uid, bar);
+                Idle(uid, bar, now);
                 return;
             }
         }

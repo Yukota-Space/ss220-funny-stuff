@@ -1,7 +1,9 @@
 using Content.Client.Decals.Overlays;
 using Content.Shared.Decals;
+using Content.Shared.SS220.CCVars;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 using Robust.Shared.GameStates;
 using Robust.Shared.Utility;
 using static Content.Shared.Decals.DecalGridComponent;
@@ -10,6 +12,7 @@ namespace Content.Client.Decals
 {
     public sealed class DecalSystem : SharedDecalSystem
     {
+        [Dependency] private readonly IConfigurationManager _config = default!;
         [Dependency] private readonly IOverlayManager _overlayManager = default!;
         [Dependency] private readonly SpriteSystem _sprites = default!;
 
@@ -24,9 +27,16 @@ namespace Content.Client.Decals
 
             _overlay = new DecalOverlay(_sprites, EntityManager, PrototypeManager);
             _overlayManager.AddOverlay(_overlay);
+            Subs.CVar(_config, CCVars220.BloodVisuals, SetBloodVisuals, true);
 
             SubscribeLocalEvent<DecalGridComponent, ComponentHandleState>(OnHandleState);
             SubscribeNetworkEvent<DecalChunkUpdateEvent>(OnChunkUpdate);
+        }
+
+        private void SetBloodVisuals(bool enabled)
+        {
+            if (_overlay != null)
+                _overlay.ShowBloodTraces = enabled;
         }
 
         public void ToggleOverlay()

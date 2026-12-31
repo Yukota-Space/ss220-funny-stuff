@@ -25,6 +25,7 @@ using Content.Client.Replay;
 using Content.Client.Screenshot;
 using Content.Client.Singularity;
 using Content.Client.SS220.ChatBans;
+using Content.Client.SS220.Lighting;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface;
 using Content.Client.Viewport;
@@ -111,6 +112,8 @@ namespace Content.Client.Entry
         {
             Dependencies.BuildGraph();
             Dependencies.InjectDependencies(this);
+
+            TexturePreloadPolicy.Apply(_configManager);
 
             _contentLoc.Initialize();
             _componentFactory.DoAutoRegistrations();

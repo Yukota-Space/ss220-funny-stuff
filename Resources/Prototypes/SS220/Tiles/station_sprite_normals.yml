@@ -1,0 +1,1884 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: spriteNormalAtlas
+  id: StationPropNormals0
+  texture: /Textures/SS220/NormalMaps/StationProps/props_0.png
+  states:
+    "/Textures/Corvax/Structures/Storage/kvass.rsi": {"kvass": 168}
+    "/Textures/Objects/Consumable/Drinks/amasecglass.rsi": {"icon": 54}
+    "/Textures/Objects/Consumable/Drinks/blackrussianglass.rsi": {"icon": 98}
+    "/Textures/Objects/Consumable/Drinks/coffeeliqueurbottle.rsi": {"icon": 191}
+    "/Textures/Objects/Consumable/Drinks/iceglass.rsi": {"icon": 145}
+    "/Textures/Objects/Consumable/Drinks/kiraspecial.rsi": {"icon_empty": 235}
+    "/Textures/Objects/Consumable/Drinks/meadglass.rsi": {"icon": 252}
+    "/Textures/Objects/Consumable/Drinks/rumglass.rsi": {"icon": 160}
+    "/Textures/Objects/Consumable/Drinks/shamblersjuice.rsi": {"icon": 221}
+    "/Textures/Objects/Consumable/Drinks/xenobasher.rsi": {"icon": 12}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"alpha": 174}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"beige": 159}
+    "/Textures/Objects/Consumable/Food/Tins/peaches.rsi": {"icon": 84}
+    "/Textures/Objects/Consumable/Food/candy.rsi": {"apple": 190}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"alpha-filling": 206}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"badrecipe": 25}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"benedict": 234}
+    "/Textures/Objects/Consumable/Food/rorocore.rsi": {"icon": 53}
+    "/Textures/Objects/Consumable/Food/salami.rsi": {"salami": 220}
+    "/Textures/Objects/Decoration/Flora/flora_stalagmite.rsi": {"grey_stalagmite1": 34}
+    "/Textures/Objects/Decoration/mines.rsi": {"sign_left": 214}
+    "/Textures/Objects/Devices/ai_card.rsi": {"base": 50}
+    "/Textures/Objects/Devices/camera_bug.rsi": {"camera_bug": 232}
+    "/Textures/Objects/Devices/cartridge.rsi": {"cart": 81}
+    "/Textures/Objects/Devices/chameleon_projector.rsi": {"icon": 141}
+    "/Textures/Objects/Devices/communication.rsi": {"old-radio-ancestor": 22}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"ai_label": 217}
+    "/Textures/Objects/Devices/flatpack.rsi": {"base": 203}
+    "/Textures/Objects/Devices/gates.rsi": {"base": 126}
+    "/Textures/Objects/Devices/gps.rsi": {"icon": 66}
+    "/Textures/Objects/Devices/jammer.rsi": {"jammer": 37}
+    "/Textures/Objects/Devices/pinpointer.rsi": {"pinpointer": 171}
+    "/Textures/Objects/Devices/swapper.rsi": {"icon": 8}
+    "/Textures/Objects/Devices/travel_camera.rsi": {"icon": 110}
+    "/Textures/Objects/Fun/Instruments/banjo.rsi": {"icon": 130}
+    "/Textures/Objects/Materials/Mob/carptooth.rsi": {"tooth": 112}
+    "/Textures/Objects/Materials/Mob/sharktooth.rsi": {"tooth": 189}
+    "/Textures/Objects/Materials/Scrap/generator.rsi": {"generator_frame": 83}
+    "/Textures/Objects/Materials/Scrap/generic.rsi": {"glass-1": 10}
+    "/Textures/Objects/Materials/Shards/crystal.rsi": {"shard": 39}
+    "/Textures/Objects/Materials/Shards/shard.rsi": {"shard1": 158}
+    "/Textures/Objects/Materials/Sheets/glass.rsi": {"cglass": 205}
+    "/Textures/Objects/Materials/Sheets/meaterial.rsi": {"meat": 24, "meat_3": 250}
+    "/Textures/Objects/Materials/Sheets/metal.rsi": {"brass": 143}
+    "/Textures/Objects/Materials/Sheets/other.rsi": {"generic_materials": 52}
+    "/Textures/Objects/Materials/ingots.rsi": {"alpha": 173}
+    "/Textures/Objects/Materials/materials.rsi": {"ash": 219}
+    "/Textures/Objects/Materials/parts.rsi": {"rods": 128}
+    "/Textures/Objects/Materials/silk.rsi": {"icon": 96}
+    "/Textures/Objects/Misc/inflatable_wall.rsi": {"inflatable_wall": 85}
+    "/Textures/Objects/Power/AME/ame_jar.rsi": {"jar": 3}
+    "/Textures/Objects/Power/power_cages.rsi": {"high": 151}
+    "/Textures/Objects/Power/power_cells.rsi": {"antique": 121}
+    "/Textures/Objects/Specific/Hydroponics/wheat.rsi": {"dead": 26}
+    "/Textures/Objects/Specific/Medical/Surgery/cautery.rsi": {"cautery": 67}
+    "/Textures/Objects/Specific/Medical/Surgery/drill.rsi": {"drill": 38}
+    "/Textures/Objects/Specific/Medical/Surgery/saw.rsi": {"advanced": 23}
+    "/Textures/Objects/Specific/Medical/Surgery/scissors.rsi": {"hemostat": 111}
+    "/Textures/Objects/Specific/Medical/defibsmall.rsi": {"icon": 82}
+    "/Textures/Objects/Specific/Medical/firstaidkits.rsi": {"advkit": 95}
+    "/Textures/Objects/Specific/Medical/handheldcrewmonitor.rsi": {"icon": 142}
+    "/Textures/Objects/Specific/Medical/healing_toolbox.rsi": {"icon": 249}
+    "/Textures/Objects/Specific/Medical/healthanalyzer.rsi": {"icon": 172}
+    "/Textures/Objects/Specific/Medical/hypospray.rsi": {"borghypo": 233}
+    "/Textures/Objects/Specific/Medical/implanter.rsi": {"broken": 9}
+    "/Textures/Objects/Specific/Medical/syndi_implanter.rsi": {"broken": 204}
+    "/Textures/Objects/Specific/Research/anomalylocatorwide.rsi": {"icon": 114}
+    "/Textures/Objects/Specific/Service/vending_machine_restock.rsi": {"base": 175}
+    "/Textures/Objects/Storage/Briefcases/briefcase_brown.rsi": {"icon": 244}
+    "/Textures/Objects/Storage/Happyhonk/cluwne.rsi": {"box": 33}
+    "/Textures/Objects/Storage/Happyhonk/nukie.rsi": {"box": 199}
+    "/Textures/Objects/Storage/artifact_container.rsi": {"icon": 4}
+    "/Textures/Objects/Storage/penbox.rsi": {"e_dagger": 184}
+    "/Textures/Objects/Tools/Cowtools/cowbar.rsi": {"cowbar": 170}
+    "/Textures/Objects/Tools/Cowtools/haycutters.rsi": {"haycutters": 202}
+    "/Textures/Objects/Tools/Decoys/elite_decoy.rsi": {"folded": 247}
+    "/Textures/Objects/Tools/Hydroponics/hoe.rsi": {"icon": 65}
+    "/Textures/Objects/Tools/Hydroponics/spade.rsi": {"icon": 231}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_yellow.rsi": {"icon": 80}
+    "/Textures/Objects/Tools/bucket.rsi": {"icon": 7}
+    "/Textures/Objects/Tools/flashlight.rsi": {"flashlight": 93}
+    "/Textures/Objects/Tools/hand_labeler.rsi": {"hand_labeler": 49}
+    "/Textures/Objects/Tools/handheld_mass_scanner.rsi": {"icon": 216}
+    "/Textures/Objects/Tools/multitool.rsi": {"icon": 125}
+    "/Textures/Objects/Tools/screwdriver.rsi": {"screwdriver": 21}
+    "/Textures/Objects/Tools/t-ray.rsi": {"tray-off": 36}
+    "/Textures/Objects/Tools/welder_mini.rsi": {"icon": 186}
+    "/Textures/Objects/Tools/wirecutters.rsi": {"cutters": 155}
+    "/Textures/SS220/Objects/Consumable/Food/Baked/baked.rsi": {"rabbit_baked": 113}
+    "/Textures/SS220/Objects/Consumable/Food/Baked/misc.rsi": {"tray": 129}
+    "/Textures/SS220/Objects/Consumable/Food/bowl.rsi": {"borsch": 11}
+    "/Textures/SS220/Objects/Consumable/Food/cataria.rsi": {"cataria": 97}
+    "/Textures/SS220/Objects/Consumable/Food/cheburek.rsi": {"cheburek": 40}
+    "/Textures/SS220/Objects/Consumable/Food/shawarma.rsi": {"shawarma": 144}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"arachnid": 251}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/cola.rsi": {"icon": 69}
+    "/Textures/SS220/Objects/Devices/encryption_keys.rsi": {"crypt_pharm": 187}
+    "/Textures/SS220/Objects/Devices/igniter.rsi": {"icon": 248}
+    "/Textures/SS220/Objects/Devices/pinpointer.rsi": {"pinpointer-nuclear": 94}
+    "/Textures/SS220/Objects/Devices/timer.rsi": {"timer": 156}
+    "/Textures/SS220/Objects/Materials/hide.rsi": {"goliath_hide": 68}
+    "/Textures/SS220/Objects/Specific/Medical/BloodSalveEbent.rsi": {"BloodSalve": 188}
+    "/Textures/SS220/Objects/Specific/Medical/USSRhypo.rsi": {"hypo": 127}
+    "/Textures/SS220/Objects/Specific/Medical/mouth_swab.rsi": {"icon": 157}
+    "/Textures/SS220/Objects/Specific/Medical/surgery_tools.rsi": {"body-analyzer": 218}
+    "/Textures/SS220/Objects/Specific/Medical/syndihypo.rsi": {"hypo": 51}
+    "/Textures/SS220/Objects/Storage/surgery_medkit.rsi": {"icon": 137}
+    "/Textures/SS220/Objects/Tools/Lighters/waffleco.rsi": {"icon": 140}
+    "/Textures/SS220/Structures/Catwalks/catwalkbrown.rsi": {"catwalk_preview": 57}
+    "/Textures/SS220/Structures/Catwalks/catwalkcyan.rsi": {"catwalk_preview": 132}
+    "/Textures/SS220/Structures/Catwalks/catwalkgreen.rsi": {"catwalk_preview": 117}
+    "/Textures/SS220/Structures/Catwalks/catwalkorange.rsi": {"catwalk_preview": 6}
+    "/Textures/SS220/Structures/Catwalks/catwalksolid.rsi": {"catwalk": 20}
+    "/Textures/SS220/Structures/CultYogg/catwalk.rsi": {"catwalk_0": 178}
+    "/Textures/SS220/Structures/Furniture/PottedPlants/potted_plants.rsi": {"applebush": 73, "corvaxplant-0": 134, "corvaxplant-1": 225, "corvaxplant-2": 240}
+    "/Textures/SS220/Structures/Furniture/wooddesk_nt.rsi": {"full": 27}
+    "/Textures/SS220/Structures/Machines/food_processor.rsi": {"processor": 222}
+    "/Textures/SS220/Structures/Machines/grill_advanced.rsi": {"icon": 131}
+    "/Textures/SS220/Structures/Machines/pda_id_painter.rsi": {"default": 165}
+    "/Textures/SS220/Structures/Piping/Atmospherics/Portable/portable_sheater.rsi": {"sheaterOff": 92}
+    "/Textures/SS220/Structures/Piping/Atmospherics/condenser.rsi": {"display": 148}
+    "/Textures/SS220/Structures/Piping/Atmospherics/hellfirethermomachine.rsi": {"freezerOff": 215}
+    "/Textures/SS220/Structures/Piping/Atmospherics/thermomachine.rsi": {"freezerOff": 223}
+    "/Textures/SS220/Structures/Specific/cocoon.rsi": {"cocoon1": 230}
+    "/Textures/SS220/Structures/Storage/Crates/wood_crate.rsi": {"base": 152}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"black": 77}
+    "/Textures/Structures/Decoration/Curtains/cyan.rsi": {"closed": 63}
+    "/Textures/Structures/Decoration/Curtains/green.rsi": {"closed": 5}
+    "/Textures/Structures/Decoration/Curtains/orange.rsi": {"closed": 245}
+    "/Textures/Structures/Decoration/Curtains/pink.rsi": {"closed": 185}
+    "/Textures/Structures/Decoration/Curtains/purple.rsi": {"closed": 229}
+    "/Textures/Structures/Decoration/Curtains/red.rsi": {"closed": 138}
+    "/Textures/Structures/Decoration/Curtains/white.rsi": {"closed": 19}
+    "/Textures/Structures/Decoration/banner.rsi": {"banner": 200}
+    "/Textures/Structures/Decoration/crystal.rsi": {"crystal1": 153}
+    "/Textures/Structures/Decoration/flesh_decoration.rsi": {"closed": 108}
+    "/Textures/Structures/Decoration/ironsand_statue.rsi": {"small_pillar": 78}
+    "/Textures/Structures/Decoration/showcase.rsi": {"showcase_1": 169}
+    "/Textures/Structures/Doors/Airlocks/Glass/clockwork_pinion.rsi": {"assembly": 243}
+    "/Textures/Structures/Doors/Airlocks/Glass/xeno.rsi": {"assembly": 227}
+    "/Textures/Structures/Doors/Airlocks/Standard/hatch_syndicate.rsi": {"closed": 61}
+    "/Textures/Structures/Doors/Airlocks/Standard/shuttle_xenoborg.rsi": {"assembly": 198}
+    "/Textures/Structures/Doors/Airlocks/Standard/xeno.rsi": {"closed": 167}
+    "/Textures/Structures/Doors/Shutters/xenoborg_blastdoor.rsi": {"assembly": 212}
+    "/Textures/Structures/Doors/edge_door_hazard.rsi": {"panel_open": 76}
+    "/Textures/Structures/Doors/turnstile.rsi": {"turnstile": 122}
+    "/Textures/Structures/Doors/web_door.rsi": {"closed": 106, "open": 183}
+    "/Textures/Structures/Furniture/Altars/Cults/bananium.rsi": {"full": 99}
+    "/Textures/Structures/Furniture/Altars/Cults/fangs.rsi": {"blood": 176, "full": 88}
+    "/Textures/Structures/Furniture/Altars/Cults/heaven.rsi": {"full": 115}
+    "/Textures/Structures/Furniture/Altars/Gods/convertaltar.rsi": {"blue": 119, "convertaltar": 146, "festival": 210}
+    "/Textures/Structures/Furniture/Altars/Gods/nanotrasen.rsi": {"chaos": 41, "druid": 164, "nanotrasen": 207, "satana": 236}
+    "/Textures/Structures/Furniture/Carpets/card_carpet.rsi": {"full": 45}
+    "/Textures/Structures/Furniture/Carpets/chapel_carpet.rsi": {"chapel": 59}
+    "/Textures/Structures/Furniture/Tables/countermetal.rsi": {"full": 70}
+    "/Textures/Structures/Furniture/Tables/counterwood.rsi": {"full": 55}
+    "/Textures/Structures/Furniture/Tables/optable.rsi": {"operating_table": 13}
+    "/Textures/Structures/Furniture/Tables/wood.rsi": {"full": 103}
+    "/Textures/Structures/Furniture/folding_chair.rsi": {"folding_folded": 30}
+    "/Textures/Structures/Furniture/furniture.rsi": {"bed": 1, "bed-MED": 180, "dogbed": 196, "dresser": 253}
+    "/Textures/Structures/Furniture/rollerbeds.rsi": {"cheap_rollerbed": 86, "cheap_rollerbed_buckled": 149, "cheap_rollerbed_folded": 192}
+    "/Textures/Structures/Hydroponics/containers.rsi": {"hydrotray3": 154}
+    "/Textures/Structures/Hydroponics/misc.rsi": {"fungal_soil": 124}
+    "/Textures/Structures/Lighting/LightPosts/small_light_post.rsi": {"base": 139}
+    "/Textures/Structures/Machines/VendingMachines/cargodrobe.rsi": {"broken": 150}
+    "/Textures/Structures/Machines/VendingMachines/centdrobe.rsi": {"broken": 135}
+    "/Textures/Structures/Machines/VendingMachines/chefvend.rsi": {"broken": 60}
+    "/Textures/Structures/Machines/VendingMachines/chemvend.rsi": {"broken": 241}
+    "/Textures/Structures/Machines/VendingMachines/engidrobe.rsi": {"broken": 197}
+    "/Textures/Structures/Machines/VendingMachines/hydrobe.rsi": {"broken": 31}
+    "/Textures/Structures/Machines/VendingMachines/janidrobe.rsi": {"broken": 116}
+    "/Textures/Structures/Machines/VendingMachines/lawdrobe.rsi": {"broken": 104}
+    "/Textures/Structures/Machines/VendingMachines/magivend.rsi": {"broken": 211}
+    "/Textures/Structures/Machines/VendingMachines/medidrobe.rsi": {"broken": 193}
+    "/Textures/Structures/Machines/VendingMachines/mining.rsi": {"broken": 181}
+    "/Textures/Structures/Machines/VendingMachines/robodrobe.rsi": {"broken": 87}
+    "/Textures/Structures/Machines/VendingMachines/robotics.rsi": {"broken": 71}
+    "/Textures/Structures/Machines/VendingMachines/secdrobe.rsi": {"broken": 226}
+    "/Textures/Structures/Machines/VendingMachines/snack-green.rsi": {"broken": 14}
+    "/Textures/Structures/Machines/VendingMachines/snack-teal.rsi": {"broken": 177}
+    "/Textures/Structures/Machines/VendingMachines/soda.rsi": {"broken": 254}
+    "/Textures/Structures/Machines/VendingMachines/winterdrobe.rsi": {"broken": 161}
+    "/Textures/Structures/Machines/artifact_analyzer.rsi": {"icon": 237}
+    "/Textures/Structures/Machines/autolathe.rsi": {"icon": 46}
+    "/Textures/Structures/Machines/autolathe_hypercon.rsi": {"icon": 208}
+    "/Textures/Structures/Machines/circuit_imprinter_hypercon.rsi": {"icon": 100}
+    "/Textures/Structures/Machines/exosuit_fabricator.rsi": {"fab-idle": 16}
+    "/Textures/Structures/Machines/grinder.rsi": {"grinder_beaker_attached": 56}
+    "/Textures/Structures/Machines/hotplate.rsi": {"icon": 120}
+    "/Textures/Structures/Machines/ore_processor_industrial.rsi": {"icon": 42}
+    "/Textures/Structures/Machines/protolathe_hypercon.rsi": {"icon": 89}
+    "/Textures/Structures/Machines/server.rsi": {"server": 147}
+    "/Textures/Structures/Machines/sheetifier.rsi": {"base_machine": 2}
+    "/Textures/Structures/Machines/smartfridge.rsi": {"broken": 74}
+    "/Textures/Structures/Machines/vaccinator.rsi": {"icon": 28}
+    "/Textures/Structures/Magic/forcewall.rsi": {"forcewall": 109}
+    "/Textures/Structures/Power/Generation/PA/control_box.rsi": {"unwired": 105}
+    "/Textures/Structures/Power/Generation/Singularity/containment.rsi": {"icon": 166}
+    "/Textures/Structures/Power/Generation/Singularity/generator.rsi": {"icon": 90}
+    "/Textures/Structures/Power/Generation/Tesla/coil.rsi": {"coil": 75}
+    "/Textures/Structures/Power/Generation/portable_generator.rsi": {"portgen0": 136}
+    "/Textures/Structures/Power/Generation/rtg.rsi": {"rtg": 242}
+    "/Textures/Structures/Power/cell_recharger.rsi": {"full": 182}
+    "/Textures/Structures/Power/power.rsi": {"generator": 17}
+    "/Textures/Structures/Power/turbo_recharger.rsi": {"full": 32}
+    "/Textures/Structures/Shuttles/gyroscope.rsi": {"base": 238}
+    "/Textures/Structures/Specific/Anomalies/Cores/flesh_core.rsi": {"core": 15}
+    "/Textures/Structures/Specific/Anomalies/Cores/liquid_core.rsi": {"core": 35}
+    "/Textures/Structures/Specific/Anomalies/Cores/santa_core.rsi": {"core": 246}
+    "/Textures/Structures/Specific/anomaly.rsi": {"anom1": 209}
+    "/Textures/Structures/Storage/Crates/cage.rsi": {"base": 62}
+    "/Textures/Structures/Storage/Crates/stone_grave.rsi": {"base": 107}
+    "/Textures/Structures/Storage/Crates/toybox.rsi": {"bounty": 213}
+    "/Textures/Structures/Storage/Crates/web.rsi": {"base": 123}
+    "/Textures/Structures/Storage/Crates/wooden_grave.rsi": {"base": 228}
+    "/Textures/Structures/Storage/cabinets.rsi": {"chestdrawer": 47}
+    "/Textures/Structures/Storage/closet_labels.rsi": {"bounty": 91}
+    "/Textures/Structures/Storage/wall_locker.rsi": {"blue_door": 18}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"bagelmap": 201}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"ai": 29}
+    "/Textures/Structures/Wallmounts/turret_controls.rsi": {"base": 43}
+    "/Textures/Structures/Wallmounts/walldispenser.rsi": {"cleanerdispenser": 48}
+    "/Textures/Structures/Walls/clock.rsi": {"full": 163, "wall_gear": 239}
+    "/Textures/Structures/Walls/clockwork_grille.rsi": {"brokenratvargrille": 44}
+    "/Textures/Structures/Walls/debug.rsi": {"full": 58}
+    "/Textures/Structures/Walls/fence.rsi": {"icon_end": 0, "icon_straight": 224}
+    "/Textures/Structures/Walls/grille.rsi": {"grille": 102, "grille_broken": 255}
+    "/Textures/Structures/Walls/plastitanium.rsi": {"full": 179}
+    "/Textures/Structures/Walls/random.rsi": {"randomgrille": 118}
+    "/Textures/Structures/Walls/rock.rsi": {"gibtonite_inactive": 133}
+    "/Textures/Structures/Walls/vault.rsi": {"alienvault": 72, "rockvault": 195}
+    "/Textures/Structures/Web/bed.rsi": {"icon": 79}
+    "/Textures/Structures/cargo_pallets.rsi": {"cargo_pallet_buy": 162}
+    "/Textures/Structures/conveyor.rsi": {"conveyor_loose": 64}
+    "/Textures/Structures/dispensers.rsi": {"industrial": 194}
+    "/Textures/Structures/stairs.rsi": {"stairs_stage_dark": 101}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals1
+  texture: /Textures/SS220/NormalMaps/StationProps/props_1.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/alliescocktail.rsi": {"icon": 76}
+    "/Textures/Objects/Consumable/Drinks/b52glass.rsi": {"icon": 226}
+    "/Textures/Objects/Consumable/Drinks/bloodglass.rsi": {"icon": 92}
+    "/Textures/Objects/Consumable/Drinks/irishcreamglass.rsi": {"icon": 210}
+    "/Textures/Objects/Consumable/Drinks/pineapplejuice.rsi": {"icon": 153}
+    "/Textures/Objects/Consumable/Drinks/starkist.rsi": {"icon": 180}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"alpha": 26}
+    "/Textures/Objects/Consumable/Food/Baked/nuggets.rsi": {"box": 179}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"alpha-slice-filling": 75}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"alpha-filling": 107}
+    "/Textures/Objects/Consumable/Food/Tins/maint_peaches.rsi": {"icon": 240}
+    "/Textures/Objects/Consumable/Food/Tins/meat.rsi": {"icon": 59}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"aesir": 152}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"appendix": 91}
+    "/Textures/Objects/Consumable/Food/burger_sequence.rsi": {"bun_bottom": 136}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"bottle-alpha-6": 209}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"alpha": 193}
+    "/Textures/Objects/Consumable/Food/plates.rsi": {"muffin-tin": 121}
+    "/Textures/Objects/Consumable/Food/taco_sequence.rsi": {"cheese": 225}
+    "/Textures/Objects/Decoration/Flora/flora_rockssolid.rsi": {"rocksolid01": 21}
+    "/Textures/Objects/Decoration/Flora/flora_stalagmite.rsi": {"grey_stalagmite3": 203}
+    "/Textures/Objects/Decoration/ashtray.rsi": {"icon": 69}
+    "/Textures/Objects/Decoration/mines.rsi": {"sign_right": 174}
+    "/Textures/Objects/Decoration/present.rsi": {"present": 5}
+    "/Textures/Objects/Devices/cassette_tapes.rsi": {"tape_greyscale": 222}
+    "/Textures/Objects/Devices/door_remote.rsi": {"door_remotebase": 163}
+    "/Textures/Objects/Devices/nuke.rsi": {"nuclearbomb_base": 104}
+    "/Textures/Objects/Devices/payload.rsi": {"payload-chemical-left": 56, "payload-chemical-right": 253}
+    "/Textures/Objects/Devices/pda.rsi": {"pda": 39}
+    "/Textures/Objects/Devices/pinpointer.rsi": {"pinpointer-crew": 238}
+    "/Textures/Objects/Devices/station_beacon.rsi": {"icon": 191}
+    "/Textures/Objects/Devices/tablets.rsi": {"tablet": 88}
+    "/Textures/Objects/Devices/tape_recorder.rsi": {"taperecorder_empty": 24}
+    "/Textures/Objects/Devices/voicesensor.rsi": {"icon": 177}
+    "/Textures/Objects/Fun/Instruments/clarinet.rsi": {"icon": 27}
+    "/Textures/Objects/Materials/Scrap/generator.rsi": {"old_generator_plasma": 135, "old_generator_plasma_fuel_leak": 255}
+    "/Textures/Objects/Materials/Scrap/generic.rsi": {"junk-airlock-1": 106, "junk-airlock-3": 208}
+    "/Textures/Objects/Materials/Shards/shard.rsi": {"shard2": 41, "shard3": 178}
+    "/Textures/Objects/Materials/Sheets/glass.rsi": {"cglass_3": 74, "glass": 239}
+    "/Textures/Objects/Materials/Sheets/metal.rsi": {"brass_3": 58, "plasteel": 224}
+    "/Textures/Objects/Materials/Sheets/other.rsi": {"paper": 120, "paper_3": 192}
+    "/Textures/Objects/Materials/ingots.rsi": {"gold_3": 164}
+    "/Textures/Objects/Materials/materials.rsi": {"bananium": 10, "bananium_1": 151}
+    "/Textures/Objects/Materials/parts.rsi": {"rods_5": 90}
+    "/Textures/Objects/Power/light_bulb.rsi": {"broken": 114}
+    "/Textures/Objects/Power/light_tube.rsi": {"broken": 172, "normal": 248}
+    "/Textures/Objects/Specific/Chemistry/paper_centrifuge.rsi": {"icon": 241}
+    "/Textures/Objects/Specific/Hydroponics/eggplant.rsi": {"dead": 43}
+    "/Textures/Objects/Specific/Hydroponics/galaxythistle.rsi": {"dead": 122}
+    "/Textures/Objects/Specific/Hydroponics/spacemans_trumpet.rsi": {"dead": 194}
+    "/Textures/Objects/Specific/Hydroponics/tea_plant.rsi": {"dead": 166}
+    "/Textures/Objects/Specific/Medical/Morgue/bodybags.rsi": {"bag": 40}
+    "/Textures/Objects/Specific/Medical/Surgery/scalpel.rsi": {"advanced": 25}
+    "/Textures/Objects/Specific/Medical/advanced_jetinjector.rsi": {"jetinjector_base": 89}
+    "/Textures/Objects/Specific/Medical/defib.rsi": {"icon": 105}
+    "/Textures/Objects/Specific/Medical/defibsyndi.rsi": {"icon": 73}
+    "/Textures/Objects/Specific/Medical/jetinjector.rsi": {"jetinjector_base": 9}
+    "/Textures/Objects/Specific/Medical/medical.rsi": {"bloodpack": 57, "brutepack": 254}
+    "/Textures/Objects/Specific/Medical/syndi_implanter.rsi": {"implanter0": 223}
+    "/Textures/Objects/Storage/Happyhonk/clown.rsi": {"box": 187}
+    "/Textures/Objects/Storage/Happyhonk/mime.rsi": {"box": 84}
+    "/Textures/Objects/Storage/boxes.rsi": {"agrichemkit": 52}
+    "/Textures/Objects/Storage/petcarrier.rsi": {"icon": 145}
+    "/Textures/Objects/Tools/Cowtools/cow_toolbox.rsi": {"icon": 71}
+    "/Textures/Objects/Tools/Cowtools/cowelder.rsi": {"icon": 55}
+    "/Textures/Objects/Tools/Cowtools/moodriver.rsi": {"moodriver": 237}
+    "/Textures/Objects/Tools/Hydroponics/clippers.rsi": {"icon": 205}
+    "/Textures/Objects/Tools/Lighters/honkco.rsi": {"icon": 176}
+    "/Textures/Objects/Tools/Toolboxes/foolbox.rsi": {"icon": 103}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_green.rsi": {"icon": 148}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_syn.rsi": {"icon": 7}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_thief.rsi": {"icon": 221}
+    "/Textures/Objects/Tools/debug.rsi": {"icon": 252}
+    "/Textures/Objects/Tools/drill.rsi": {"drill_bolt": 38}
+    "/Textures/Objects/Tools/scissors.rsi": {"icon": 133}
+    "/Textures/Objects/Tools/shovel.rsi": {"icon": 190}
+    "/Textures/Objects/Tools/thief_beacon.rsi": {"folded_extraction": 23}
+    "/Textures/Objects/Tools/wrench.rsi": {"icon": 119}
+    "/Textures/SS220/Objects/Consumable/Food/burger.rsi": {"bnuuy": 42}
+    "/Textures/SS220/Objects/Consumable/Food/meals.rsi": {"sunny-side-up-egg": 11}
+    "/Textures/SS220/Objects/Consumable/Food/mushroom.rsi": {"mushroom-cooked": 165}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/red.rsi": {"closed": 137}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/robustnukie.rsi": {"icon": 60}
+    "/Textures/SS220/Objects/Devices/cartridge.rsi": {"cart-smobserver": 206}
+    "/Textures/SS220/Objects/Devices/field_generator.rsi": {"icon": 8}
+    "/Textures/SS220/Objects/Devices/radio_handheld.rsi": {"walkietalkie": 72}
+    "/Textures/SS220/Objects/Devices/signaltrigger.rsi": {"signaltrigger": 134}
+    "/Textures/SS220/Objects/Devices/voice.rsi": {"voice": 149}
+    "/Textures/SS220/Objects/Specific/Medical/fragments_extractors.rsi": {"improvised": 150}
+    "/Textures/SS220/Objects/Specific/Medical/surgery_tools.rsi": {"bone-gel": 207}
+    "/Textures/SS220/Objects/Storage/box.rsi": {"centcom": 20}
+    "/Textures/SS220/Objects/Tools/Lighters/syndielighter.rsi": {"icon": 87}
+    "/Textures/SS220/Shitspawn/FractWarEbent/Structures/Storage/Crates/ussp_crate.rsi": {"base": 116}
+    "/Textures/SS220/Structures/Catwalks/catwalkblue.rsi": {"catwalk_preview": 95}
+    "/Textures/SS220/Structures/Catwalks/catwalkpurple.rsi": {"catwalk_preview": 189}
+    "/Textures/SS220/Structures/Catwalks/catwalkred.rsi": {"catwalk_preview": 22}
+    "/Textures/SS220/Structures/Decorations/signs.rsi": {"bobross": 197}
+    "/Textures/SS220/Structures/Furniture/PottedPlants/potted_plants.rsi": {"corvaxplant-3": 32, "corvaxplant-4": 93, "plant-01": 123, "plant-02": 138, "plant-03": 156, "plant-04": 170, "plant-05": 181, "plant-06": 184, "plant-07": 195, "plant-08": 198, "plant-09": 211, "plant-10": 214, "plant-11": 227, "plant-12": 231, "plant-13": 242, "plant-14": 246}
+    "/Textures/SS220/Structures/Piping/Atmospherics/Portable/portable_scrubber.rsi": {"icon": 79}
+    "/Textures/SS220/Structures/Piping/Atmospherics/Portable/portable_sheater.rsi": {"sheaterPanelOpen": 236}
+    "/Textures/SS220/Structures/Piping/Atmospherics/hellfirethermomachine.rsi": {"freezerPanelOpen": 229}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"armory": 250}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"bounty": 4}
+    "/Textures/SS220/Structures/Storage/trash_bin.rsi": {"base": 100}
+    "/Textures/SS220/Structures/Wallmounts/department_signs.rsi": {"armory": 86}
+    "/Textures/SS220/Structures/Windows/directionals/O-shaped.rsi": {"clock_window": 213}
+    "/Textures/Structures/Decoration/Curtains/black.rsi": {"open": 131}
+    "/Textures/Structures/Decoration/Curtains/blue.rsi": {"closed": 53, "open": 117}
+    "/Textures/Structures/Decoration/Curtains/green.rsi": {"open": 101}
+    "/Textures/Structures/Decoration/Curtains/hospital.rsi": {"closed": 36, "open": 188}
+    "/Textures/Structures/Decoration/Curtains/orange.rsi": {"open": 235}
+    "/Textures/Structures/Decoration/Curtains/purple.rsi": {"open": 251}
+    "/Textures/Structures/Decoration/Curtains/red.rsi": {"open": 219}
+    "/Textures/Structures/Decoration/banner.rsi": {"banner-blue": 85}
+    "/Textures/Structures/Decoration/flesh_decoration.rsi": {"open": 146}
+    "/Textures/Structures/Decoration/ironsand_statue.rsi": {"small_pillar_2": 161}
+    "/Textures/Structures/Doors/Airlocks/Glass/xeno.rsi": {"welded": 249}
+    "/Textures/Structures/Doors/Airlocks/Standard/clockwork_pinion.rsi": {"assembly": 19}
+    "/Textures/Structures/Doors/Airlocks/Standard/hatch_syndicate.rsi": {"assembly": 67}
+    "/Textures/Structures/Doors/Airlocks/Standard/shuttle_xenoborg.rsi": {"open": 144, "panel_open": 217}
+    "/Textures/Structures/Doors/Airlocks/Standard/xeno.rsi": {"assembly": 3, "panel_open": 115}
+    "/Textures/Structures/Doors/Airlocks/Standard/xenoborg.rsi": {"assembly": 34, "welded": 159}
+    "/Textures/Structures/Doors/Shutters/xeno_blastdoor.rsi": {"assembly": 51, "open": 201}
+    "/Textures/Structures/Doors/Shutters/xenoborg_blastdoor.rsi": {"open": 186, "welded": 233}
+    "/Textures/Structures/Furniture/Altars/Gods/convertaltar.rsi": {"maint": 0, "orange": 16, "red": 81, "white": 112, "yellow": 141}
+    "/Textures/Structures/Furniture/Altars/Gods/nanotrasen.rsi": {"space-christian": 48, "technology": 61, "toolbox": 108}
+    "/Textures/Structures/Furniture/furniture.rsi": {"mattress": 28, "psychbed": 77, "rack": 127}
+    "/Textures/Structures/Furniture/rollerbeds.rsi": {"emergency_rollerbed": 12, "emergency_rollerbed_buckled": 44, "emergency_rollerbed_folded": 65, "rollerbed": 97, "rollerbed_buckled": 154, "rollerbed_folded": 167}
+    "/Textures/Structures/Machines/Medical/biomass_reclaimer.rsi": {"icon": 182}
+    "/Textures/Structures/Machines/Medical/centrifuge.rsi": {"base": 139}
+    "/Textures/Structures/Machines/VendingMachines/atmosdrobe.rsi": {"broken": 142}
+    "/Textures/Structures/Machines/VendingMachines/boozeomat.rsi": {"broken": 45}
+    "/Textures/Structures/Machines/VendingMachines/chefdrobe.rsi": {"broken": 33}
+    "/Textures/Structures/Machines/VendingMachines/chemdrobe.rsi": {"broken": 124}
+    "/Textures/Structures/Machines/VendingMachines/cigs.rsi": {"broken": 1}
+    "/Textures/Structures/Machines/VendingMachines/condiments.rsi": {"icon": 109}
+    "/Textures/Structures/Machines/VendingMachines/curadrobe.rsi": {"broken": 82}
+    "/Textures/Structures/Machines/VendingMachines/dinnerware.rsi": {"broken": 157}
+    "/Textures/Structures/Machines/VendingMachines/engivend.rsi": {"broken": 196}
+    "/Textures/Structures/Machines/VendingMachines/games.rsi": {"broken": 94}
+    "/Textures/Structures/Machines/VendingMachines/genedrobe.rsi": {"broken": 49}
+    "/Textures/Structures/Machines/VendingMachines/gib.rsi": {"broken": 168}
+    "/Textures/Structures/Machines/VendingMachines/pwrgame.rsi": {"broken": 232}
+    "/Textures/Structures/Machines/VendingMachines/smite.rsi": {"broken": 243}
+    "/Textures/Structures/Machines/VendingMachines/snack-orange.rsi": {"broken": 29}
+    "/Textures/Structures/Machines/VendingMachines/snack.rsi": {"broken": 13}
+    "/Textures/Structures/Machines/VendingMachines/sustenance.rsi": {"broken": 78}
+    "/Textures/Structures/Machines/VendingMachines/tankdispenser.rsi": {"dispenser": 66}
+    "/Textures/Structures/Machines/VendingMachines/youtool.rsi": {"broken": 212}
+    "/Textures/Structures/Machines/arcade.rsi": {"icon": 113}
+    "/Textures/Structures/Machines/bomb.rsi": {"syndicate-bomb": 171}
+    "/Textures/Structures/Machines/circuit_imprinter.rsi": {"icon": 98}
+    "/Textures/Structures/Machines/computers.rsi": {"avionics-systems": 199}
+    "/Textures/Structures/Machines/flatpacker.rsi": {"base": 128}
+    "/Textures/Structures/Machines/jukebox.rsi": {"off": 185}
+    "/Textures/Structures/Machines/recycling.rsi": {"grinder-b0": 215}
+    "/Textures/Structures/Machines/rndpointsource.rsi": {"rndpointsource-off": 62}
+    "/Textures/Structures/Machines/scanner.rsi": {"closed": 228}
+    "/Textures/Structures/Machines/seed_extractor.rsi": {"seedextractor-off": 17}
+    "/Textures/Structures/Machines/silo.rsi": {"silo": 247}
+    "/Textures/Structures/Machines/techfab.rsi": {"icon": 155}
+    "/Textures/Structures/Magic/Cult/rune.rsi": {"cult2": 110}
+    "/Textures/Structures/Magic/Cult/trap.rsi": {"trap": 63}
+    "/Textures/Structures/Piping/disposal.rsi": {"condisposal": 70}
+    "/Textures/Structures/Power/Generation/Singularity/emitter.rsi": {"projectile": 18}
+    "/Textures/Structures/Power/Generation/Tesla/generator.rsi": {"icon": 158}
+    "/Textures/Structures/Power/Generation/teg.rsi": {"static": 2}
+    "/Textures/Structures/Power/apc.rsi": {"static": 200}
+    "/Textures/Structures/Power/borg_charger.rsi": {"borgcharger-u0": 99}
+    "/Textures/Structures/Power/cage_recharger.rsi": {"empty": 216, "full": 50}
+    "/Textures/Structures/Power/recharger.rsi": {"full": 83}
+    "/Textures/Structures/Power/smes.rsi": {"advancedsmes": 129}
+    "/Textures/Structures/Power/xenoborg_charger.rsi": {"borgcharger-u0": 143}
+    "/Textures/Structures/Specific/Anomalies/Cores/flora_core.rsi": {"core": 183}
+    "/Textures/Structures/Specific/Anomalies/Cores/gravity_core.rsi": {"core": 14}
+    "/Textures/Structures/Specific/Anomalies/Cores/ice_core.rsi": {"core": 46}
+    "/Textures/Structures/Specific/Anomalies/Cores/pyro_core.rsi": {"core": 169}
+    "/Textures/Structures/Specific/Anomalies/Cores/rock_core.rsi": {"core": 30}
+    "/Textures/Structures/Specific/Anomalies/Cores/shadow_core.rsi": {"core": 204}
+    "/Textures/Structures/Specific/Anomalies/Cores/tech_core.rsi": {"core": 118}
+    "/Textures/Structures/Specific/Anomalies/ice_anom.rsi": {"anom": 37, "bullet": 244}
+    "/Textures/Structures/Specific/Atmospherics/sensor.rsi": {"gsensor0": 140}
+    "/Textures/Structures/Specific/carp_statue.rsi": {"icon": 102}
+    "/Textures/Structures/Specific/xeno_building.rsi": {"wardingtower": 175}
+    "/Textures/Structures/Storage/Crates/coffin.rsi": {"base": 234}
+    "/Textures/Structures/Storage/Crates/labels.rsi": {"bounty": 218}
+    "/Textures/Structures/Storage/Crates/livestock.rsi": {"base": 202}
+    "/Textures/Structures/Storage/Crates/lockbox.rsi": {"base": 130}
+    "/Textures/Structures/Storage/barrels.rsi": {"metalbarrel": 160}
+    "/Textures/Structures/Storage/closet.rsi": {"armory": 173}
+    "/Textures/Structures/Storage/suit_storage.rsi": {"base": 35}
+    "/Textures/Structures/Storage/tanks.rsi": {"fueltank": 68}
+    "/Textures/Structures/Wallmounts/camera.rsi": {"cameracase": 54}
+    "/Textures/Structures/Wallmounts/paintings.rsi": {"painting0": 162}
+    "/Textures/Structures/Walls/clockwork_grille.rsi": {"ratvargrille": 15, "ratvargrille_diagonal": 64}
+    "/Textures/Structures/Walls/grille.rsi": {"grille_diagonal": 80}
+    "/Textures/Structures/Walls/rock.rsi": {"ironrock_east": 31, "ironrock_north": 96, "ironrock_south": 111, "ironrock_west": 126, "rock_andesite": 230, "rock_andesite_east": 245}
+    "/Textures/Structures/Walls/vault.rsi": {"sandstonevault": 47}
+    "/Textures/Structures/Windows/plastitanium_window_diagonal.rsi": {"state0": 132}
+    "/Textures/Structures/cargo_pallets.rsi": {"cargo_pallet_sell": 220}
+    "/Textures/Structures/cargo_telepad.rsi": {"display": 147}
+    "/Textures/Structures/catwalk.rsi": {"catwalk_preview": 125}
+    "/Textures/Structures/mailbox.rsi": {"icon": 6}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals2
+  texture: /Textures/SS220/NormalMaps/StationProps/props_2.png
+  states:
+    "/Textures/Corvax/Objects/Consumable/Food/bowl.rsi": {"bowl": 121}
+    "/Textures/Corvax/Structures/Machines/VendingMachines/ammo.rsi": {"broken": 38}
+    "/Textures/Objects/Consumable/Drinks/arnoldpalmer.rsi": {"icon": 250}
+    "/Textures/Objects/Consumable/Drinks/cubalibreglass.rsi": {"icon": 1}
+    "/Textures/Objects/Consumable/Drinks/shake-blue.rsi": {"icon": 56}
+    "/Textures/Objects/Consumable/Drinks/space-up.rsi": {"icon": 17}
+    "/Textures/Objects/Consumable/Food/Baked/bagel.rsi": {"bagel": 69}
+    "/Textures/Objects/Consumable/Food/Baked/brownie.rsi": {"brownie-batch": 32}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"banana": 43}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"bun-honey": 167}
+    "/Textures/Objects/Consumable/Food/Tins/beans.rsi": {"icon": 55}
+    "/Textures/Objects/Consumable/Food/Tins/meat.rsi": {"icon-open": 199}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"alpha-filling": 226}
+    "/Textures/Objects/Consumable/Food/breakfast.rsi": {"fullamerican": 142, "fullenglish": 212}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"bacon": 176}
+    "/Textures/Objects/Consumable/Food/cottonburger.rsi": {"cottonbun": 16, "cottonbun_bottom": 188}
+    "/Textures/Objects/Consumable/Food/egg.rsi": {"blue": 239, "icon": 0}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"boritos": 81}
+    "/Textures/Objects/Consumable/Food/taco.rsi": {"beeftaco": 133}
+    "/Textures/Objects/Decoration/Flora/flora_stalagmite.rsi": {"stalagmite1": 103, "stalagmite2": 184}
+    "/Textures/Objects/Decoration/ashtray.rsi": {"ashtray10": 115}
+    "/Textures/Objects/Decoration/mines.rsi": {"support": 138, "support_beams": 161, "support_wall": 220, "support_wall_broken": 246}
+    "/Textures/Objects/Decoration/present.rsi": {"unwrapped": 11}
+    "/Textures/Objects/Devices/cartridge.rsi": {"cart-log": 131}
+    "/Textures/Objects/Devices/communication.rsi": {"old-radio-borg-assault": 66}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"cap_label": 106}
+    "/Textures/Objects/Devices/flatpack.rsi": {"ame-part": 151, "containment-field-generator": 223}
+    "/Textures/Objects/Devices/gates.rsi": {"and": 186}
+    "/Textures/Objects/Devices/pda.rsi": {"pda-atmos": 140}
+    "/Textures/Objects/Devices/station_beacon.rsi": {"assembly": 118}
+    "/Textures/Objects/Devices/tape_recorder.rsi": {"taperecorder_idle": 164}
+    "/Textures/Objects/Fun/Instruments/panflute.rsi": {"icon": 168}
+    "/Textures/Objects/Fun/caps.rsi": {"base": 82}
+    "/Textures/Objects/Materials/Scrap/generator.rsi": {"uranium_generator": 166, "uranium_generator_fuel_tank": 198}
+    "/Textures/Objects/Materials/Scrap/generic.rsi": {"junk-bucket": 54, "junk-camera": 153, "junk-canister-1": 249}
+    "/Textures/Objects/Materials/Sheets/glass.rsi": {"glass_3": 68, "pglass_3": 225}
+    "/Textures/Objects/Materials/Sheets/metal.rsi": {"plasteel_2": 15, "plasteel_3": 94, "steel": 211}
+    "/Textures/Objects/Materials/Sheets/other.rsi": {"plastic": 42, "plastic_3": 132, "uranium": 238}
+    "/Textures/Objects/Materials/ingots.rsi": {"iron": 80, "silver_3": 175}
+    "/Textures/Objects/Materials/materials.rsi": {"bearpelt": 31, "bones": 120, "cardboard": 187}
+    "/Textures/Objects/Misc/Handy_Flags/lgbtq_handy_flag.rsi": {"icon": 109}
+    "/Textures/Objects/Misc/fleshkudzu.rsi": {"kudzu_11": 122}
+    "/Textures/Objects/Misc/zipties.rsi": {"cuff": 177}
+    "/Textures/Objects/Power/light_bulb.rsi": {"normal": 232}
+    "/Textures/Objects/Power/power_cages.rsi": {"medium": 62}
+    "/Textures/Objects/Power/power_cells.rsi": {"high": 218}
+    "/Textures/Objects/Specific/Chapel/chaplainurn.rsi": {"icon": 240}
+    "/Textures/Objects/Specific/Chemistry/beaker_large.rsi": {"beakerlarge": 213}
+    "/Textures/Objects/Specific/Hydroponics/garlic.rsi": {"dead": 227}
+    "/Textures/Objects/Specific/Hydroponics/gatfruit.rsi": {"dead": 44}
+    "/Textures/Objects/Specific/Janitorial/plunger.rsi": {"plunger": 70}
+    "/Textures/Objects/Specific/Janitorial/soap.rsi": {"deluxe-4": 134}
+    "/Textures/Objects/Specific/Janitorial/spray_bottle.rsi": {"cleaner": 143}
+    "/Textures/Objects/Specific/Janitorial/wet_floor_sign.rsi": {"icon": 96}
+    "/Textures/Objects/Specific/Medical/Morgue/bodybags.rsi": {"bag_folded": 107}
+    "/Textures/Objects/Specific/Medical/Surgery/saw.rsi": {"electric": 79, "improv": 165}
+    "/Textures/Objects/Specific/Medical/Surgery/scalpel.rsi": {"scalpel": 141, "shiv": 152}
+    "/Textures/Objects/Specific/Medical/Surgery/scissors.rsi": {"retractor": 119}
+    "/Textures/Objects/Specific/Medical/firstaidkits.rsi": {"blackkit": 67}
+    "/Textures/Objects/Specific/Medical/hypospray.rsi": {"combat_hypo": 237}
+    "/Textures/Objects/Specific/Medical/implanter.rsi": {"implanter0": 53}
+    "/Textures/Objects/Specific/Security/target.rsi": {"target_c": 200}
+    "/Textures/Objects/Storage/artifact_container.rsi": {"bounty": 194}
+    "/Textures/Objects/Storage/boxes.rsi": {"beaker": 160}
+    "/Textures/Objects/Storage/medalcase.rsi": {"closed": 51}
+    "/Textures/Objects/Tanks/emergency.rsi": {"icon": 154}
+    "/Textures/Objects/Tools/Cowtools/milkalyzer.rsi": {"milkalyzer": 13}
+    "/Textures/Objects/Tools/Cowtools/wronch.rsi": {"wronch": 130}
+    "/Textures/Objects/Tools/Decoys/agent_decoy.rsi": {"folded": 78}
+    "/Textures/Objects/Tools/Hydroponics/hatchet.rsi": {"icon": 209}
+    "/Textures/Objects/Tools/Hydroponics/scythe.rsi": {"icon": 185}
+    "/Textures/Objects/Tools/Lighters/donkco.rsi": {"icon": 235}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_blue.rsi": {"icon": 150}
+    "/Textures/Objects/Tools/appraisal-tool.rsi": {"icon": 52}
+    "/Textures/Objects/Tools/blueprint.rsi": {"icon": 163}
+    "/Textures/Objects/Tools/jaws_of_life.rsi": {"jaws_cutter": 105}
+    "/Textures/Objects/Tools/rolling_pin.rsi": {"icon": 222}
+    "/Textures/Objects/Tools/seclite.rsi": {"seclite": 65}
+    "/Textures/Objects/Tools/spray_painter.rsi": {"ammo": 248}
+    "/Textures/Objects/Tools/welder_experimental.rsi": {"icon": 41}
+    "/Textures/Objects/Tools/welder_industrialadv.rsi": {"icon": 117}
+    "/Textures/SS220/Objects/Consumable/Food/meat.rsi": {"fish-cooked": 108}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"chocolatebarwhite": 95}
+    "/Textures/SS220/Objects/Devices/encryption_keys.rsi": {"crypt_silver": 92, "decrypt_advanced": 236}
+    "/Textures/SS220/Objects/Devices/pinpointer.rsi": {"pinpointer-redwings": 14}
+    "/Textures/SS220/Objects/Devices/radio_handheld.rsi": {"walkietalkie-sec": 210}
+    "/Textures/SS220/Objects/Specific/Medical/fragments_extractors.rsi": {"syndicate": 93}
+    "/Textures/SS220/Objects/Specific/Medical/minisyringeadvanced.rsi": {"syringeprojadvanced": 30}
+    "/Textures/SS220/Objects/Specific/Medical/surgery_tools.rsi": {"cautery": 224}
+    "/Textures/SS220/Objects/Tools/Lighters/centcomm.rsi": {"icon": 139}
+    "/Textures/SS220/Objects/Tools/Lighters/cybersun.rsi": {"icon": 197}
+    "/Textures/SS220/Objects/Tools/Lighters/lighters.rsi": {"basic_icon_top": 91}
+    "/Textures/SS220/Objects/Tools/Lighters/spiderclan.rsi": {"icon": 174}
+    "/Textures/SS220/Objects/Tools/Lighters/zippo_lighters.rsi": {"zippo_brass_icon_base": 29}
+    "/Textures/SS220/Shitspawn/Structures/Machines/slot_machine.rsi": {"apple": 217}
+    "/Textures/SS220/Structures/Catwalks/catwalksolid.rsi": {"catwalk_black": 149, "catwalk_white": 221}
+    "/Textures/SS220/Structures/Furniture/PottedPlants/potted_plants.rsi": {"plant-15": 2, "plant-16": 6, "plant-17": 18, "plant-18": 22, "plant-19": 33, "plant-20": 37, "plant-21": 45, "plant-22": 49, "plant-23": 57, "plant-24": 60, "plant-25": 71, "plant-27": 74, "plant-28": 83, "plant-29": 86, "plant-30": 97}
+    "/Textures/SS220/Structures/Machines/centCommVend.rsi": {"broken": 169}
+    "/Textures/SS220/Structures/Piping/Atmospherics/Portable/portable_sheater.rsi": {"sheaterStandby": 179}
+    "/Textures/SS220/Structures/Piping/Atmospherics/condenser.rsi": {"fill-2": 202}
+    "/Textures/SS220/Structures/Piping/Atmospherics/hellfirethermomachine.rsi": {"heaterOff": 252}
+    "/Textures/SS220/Structures/Piping/Atmospherics/thermomachine.rsi": {"freezerPanelOpen": 12, "heaterOff": 229}
+    "/Textures/SS220/Structures/Specific/cocoon.rsi": {"cocoon2": 116, "destroyed_cocoon1": 173}
+    "/Textures/SS220/Structures/Storage/Crates/plastic.rsi": {"closed": 10}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"captains_paper": 245}
+    "/Textures/SS220/Structures/Storage/tanks.rsi": {"generictank-1": 76}
+    "/Textures/SS220/Structures/Storage/trash_bin.rsi": {"closed": 183}
+    "/Textures/SS220/Structures/Wallmounts/department_signs.rsi": {"sec": 136}
+    "/Textures/SS220/Structures/Wallmounts/onair_sign.rsi": {"off": 72, "on": 196}
+    "/Textures/SS220/Structures/Windows/directionals/O-shaped.rsi": {"frosted_window": 124}
+    "/Textures/Structures/Decoration/Curtains/cyan.rsi": {"open": 40}
+    "/Textures/Structures/Decoration/Curtains/pink.rsi": {"open": 89}
+    "/Textures/Structures/Decoration/Curtains/skyblue.rsi": {"open": 64}
+    "/Textures/Structures/Decoration/banner.rsi": {"banner-green": 148, "banner-red": 195, "banner-yellow": 207}
+    "/Textures/Structures/Decoration/showcase.rsi": {"showcase_3": 27, "showcase_4": 128}
+    "/Textures/Structures/Doors/Airlocks/Standard/shuttle_xenoborg.rsi": {"welded": 25}
+    "/Textures/Structures/Doors/Airlocks/Standard/xeno.rsi": {"welded": 9}
+    "/Textures/Structures/Hydroponics/misc.rsi": {"soil": 90}
+    "/Textures/Structures/Lighting/LightPosts/small_light_post.rsi": {"broken": 77, "empty": 162}
+    "/Textures/Structures/Machines/Anomaly/anomaly_vessel.rsi": {"base": 50}
+    "/Textures/Structures/Machines/Medical/electrolysis.rsi": {"base": 146}
+    "/Textures/Structures/Machines/VendingMachines/cart.rsi": {"broken": 155}
+    "/Textures/Structures/Machines/VendingMachines/changs.rsi": {"broken": 3}
+    "/Textures/Structures/Machines/VendingMachines/clothing.rsi": {"broken": 34}
+    "/Textures/Structures/Machines/VendingMachines/coffee.rsi": {"broken": 178}
+    "/Textures/Structures/Machines/VendingMachines/cola-black.rsi": {"broken": 75}
+    "/Textures/Structures/Machines/VendingMachines/cola.rsi": {"broken": 171}
+    "/Textures/Structures/Machines/VendingMachines/detdrobe.rsi": {"broken": 244}
+    "/Textures/Structures/Machines/VendingMachines/donut.rsi": {"broken": 254}
+    "/Textures/Structures/Machines/VendingMachines/happyhonk.rsi": {"broken": 251}
+    "/Textures/Structures/Machines/VendingMachines/nutri.rsi": {"broken": 84}
+    "/Textures/Structures/Machines/VendingMachines/scidrobe.rsi": {"broken": 241}
+    "/Textures/Structures/Machines/VendingMachines/sec.rsi": {"broken": 98}
+    "/Textures/Structures/Machines/VendingMachines/shamblersjuice.rsi": {"broken": 189}
+    "/Textures/Structures/Machines/VendingMachines/snack-blue.rsi": {"broken": 135}
+    "/Textures/Structures/Machines/VendingMachines/sovietsoda.rsi": {"broken": 23}
+    "/Textures/Structures/Machines/VendingMachines/spaceup.rsi": {"broken": 228}
+    "/Textures/Structures/Machines/VendingMachines/starkist.rsi": {"broken": 101}
+    "/Textures/Structures/Machines/VendingMachines/syndiedrobe.rsi": {"broken": 87}
+    "/Textures/Structures/Machines/VendingMachines/vendomat.rsi": {"broken": 126}
+    "/Textures/Structures/Machines/VendingMachines/virodrobe.rsi": {"broken": 158}
+    "/Textures/Structures/Machines/biofabricator.rsi": {"icon": 110}
+    "/Textures/Structures/Machines/cloning.rsi": {"pod_0": 231}
+    "/Textures/Structures/Machines/cuttermachine.rsi": {"icon": 201}
+    "/Textures/Structures/Machines/electric_grill.rsi": {"icon": 181}
+    "/Textures/Structures/Machines/fat_sucker.rsi": {"display": 61}
+    "/Textures/Structures/Machines/fax_machine.rsi": {"icon": 214}
+    "/Textures/Structures/Machines/gasrecycler.rsi": {"icon": 204}
+    "/Textures/Structures/Machines/holopad.rsi": {"base": 46}
+    "/Textures/Structures/Machines/microwave.rsi": {"mw": 7}
+    "/Textures/Structures/Machines/microwave_syndie.rsi": {"mw": 58}
+    "/Textures/Structures/Machines/ore_processor.rsi": {"icon": 113}
+    "/Textures/Structures/Machines/parts.rsi": {"box_0": 137}
+    "/Textures/Structures/Machines/protolathe.rsi": {"icon": 192}
+    "/Textures/Structures/Machines/tech_disk_printer.rsi": {"icon": 123}
+    "/Textures/Structures/Machines/telecomms.rsi": {"telecom-nopower": 19}
+    "/Textures/Structures/Piping/disposal.rsi": {"conmailing": 59, "disposal": 190}
+    "/Textures/Structures/Power/Cables/mv_cable.rsi": {"mvcable_12": 182}
+    "/Textures/Structures/Power/Generation/Tesla/coil.rsi": {"grounding_rod": 147}
+    "/Textures/Structures/Power/Generation/portable_generator.rsi": {"portgen1": 193}
+    "/Textures/Structures/Power/borg_charger.rsi": {"borgcharger-u1": 205}
+    "/Textures/Structures/Power/cell_recharger.rsi": {"empty": 8}
+    "/Textures/Structures/Power/power.rsi": {"provider": 102, "storage": 255}
+    "/Textures/Structures/Power/smes.rsi": {"advancedsmes-open": 159}
+    "/Textures/Structures/Power/xenoborg_charger.rsi": {"borgcharger-u1": 24}
+    "/Textures/Structures/Specific/Atmospherics/sensor.rsi": {"gsensor1": 47}
+    "/Textures/Structures/Specific/anomaly.rsi": {"anom2": 35, "anom3": 234}
+    "/Textures/Structures/Specific/xeno_building.rsi": {"wardingtower-unshaded": 104}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"artifact_container": 39}
+    "/Textures/Structures/Storage/Crates/cage.rsi": {"closed": 114}
+    "/Textures/Structures/Storage/Crates/piratechest.rsi": {"crate": 63, "crate_door": 206}
+    "/Textures/Structures/Storage/Crates/toybox.rsi": {"captains_paper": 172}
+    "/Textures/Structures/Storage/closet_labels.rsi": {"captains_paper": 88}
+    "/Textures/Structures/Storage/glassbox.rsi": {"base": 26, "icon": 219}
+    "/Textures/Structures/Storage/suit_storage.rsi": {"door": 127}
+    "/Textures/Structures/Storage/tanks.rsi": {"fueltank-2": 233}
+    "/Textures/Structures/Wallmounts/paintings.rsi": {"painting1": 20, "painting10": 242}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"deltamap": 28, "lighthousemap": 156}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"ai_upload": 144, "anomaly": 208}
+    "/Textures/Structures/Wallmounts/turret_controls.rsi": {"wires": 129}
+    "/Textures/Structures/Wallmounts/walldispenser.rsi": {"fill-2": 215}
+    "/Textures/Structures/Walls/rock.rsi": {"rock_andesite_north": 5, "rock_andesite_south": 21, "rock_andesite_west": 36, "rock_artifact_fragment": 48, "rock_asteroid_east": 73, "rock_asteroid_north": 85, "rock_asteroid_south": 100, "rock_asteroid_west": 112, "rock_bananium": 125, "rock_chromite_east": 145, "rock_chromite_north": 157, "rock_chromite_south": 170, "rock_chromite_west": 180, "rock_coal": 191, "rock_east": 203, "rock_gold": 216, "rock_north": 230, "rock_phoron": 243, "rock_quartz": 253}
+    "/Textures/Structures/cargo_telepad.rsi": {"offline": 99}
+    "/Textures/Structures/conveyor.rsi": {"switch-fwd": 111}
+    "/Textures/Structures/stairs.rsi": {"stairs_stage_steel": 4, "stairs_stage_white": 247}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals3
+  texture: /Textures/SS220/NormalMaps/StationProps/props_3.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/cosmopolitan.rsi": {"icon": 142}
+    "/Textures/Objects/Consumable/Drinks/daiquiri.rsi": {"icon": 119}
+    "/Textures/Objects/Consumable/Drinks/detflask.rsi": {"icon": 31}
+    "/Textures/Objects/Consumable/Drinks/orangejuiceglass.rsi": {"icon": 247}
+    "/Textures/Objects/Consumable/Drinks/sol_dry_glass.rsi": {"icon": 255}
+    "/Textures/Objects/Consumable/Drinks/syndicatebomb.rsi": {"icon": 177}
+    "/Textures/Objects/Consumable/Food/Baked/bagel.rsi": {"bagel-cottondough": 141}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"alpha-filling": 154}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"banana-box": 218}
+    "/Textures/Objects/Consumable/Food/Baked/nuggets.rsi": {"box-open": 95}
+    "/Textures/Objects/Consumable/Food/Tins/beans.rsi": {"icon-open": 176}
+    "/Textures/Objects/Consumable/Food/Tins/maint_peaches.rsi": {"icon-open": 30}
+    "/Textures/Objects/Consumable/Food/Tins/peaches.rsi": {"icon-open": 209}
+    "/Textures/Objects/Consumable/Food/candy.rsi": {"orange": 236}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"bottle-coldsauce": 228}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"butter": 129}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"corn-in-butter": 118}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"anomalymeat": 246}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"boiled": 83}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"boritos-trash": 42}
+    "/Textures/Objects/Consumable/Food/taco.rsi": {"beeftacosupreme": 5}
+    "/Textures/Objects/Consumable/Food/taco_sequence.rsi": {"rat": 105}
+    "/Textures/Objects/Consumable/Smokeables/Cigars/case.rsi": {"closed": 6}
+    "/Textures/Objects/Consumable/Smokeables/Pipes/pipe.rsi": {"burnt-icon": 167}
+    "/Textures/Objects/Decoration/ashtray.rsi": {"ashtray9": 124}
+    "/Textures/Objects/Devices/cartridge.rsi": {"cart-med": 15, "cart-nav": 126, "cart-sec": 226}
+    "/Textures/Objects/Devices/communication.rsi": {"old-radio-nukeop": 27, "old-radio-syndicat": 165, "old-radio-urist": 215}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"common_label": 253}
+    "/Textures/Objects/Devices/flatpack.rsi": {"emitter": 116}
+    "/Textures/Objects/Devices/gates.rsi": {"edge_detector": 2, "logic": 138}
+    "/Textures/Objects/Devices/payload.rsi": {"payload-empty": 102}
+    "/Textures/Objects/Devices/pda.rsi": {"pda-bartender": 59}
+    "/Textures/Objects/Devices/pinpointer.rsi": {"pinpointer-station": 71, "pinpointer-syndicate": 174}
+    "/Textures/Objects/Fun/Instruments/bagpipes.rsi": {"icon": 130}
+    "/Textures/Objects/Materials/Scrap/generic.rsi": {"junk-canister-2": 17, "junk-closet": 82, "junk-fax": 94, "junk-fireextinguisher": 140, "junk-firelock-1": 166, "junk-firelock-2": 217, "junk-firelock-3": 227}
+    "/Textures/Objects/Materials/Sheets/glass.rsi": {"rglass": 50, "rglass_3": 73, "rpglass": 117, "rpglass_3": 128, "ruglass": 175, "ruglass_3": 199}
+    "/Textures/Objects/Materials/Sheets/metal.rsi": {"steel_3": 4}
+    "/Textures/Objects/Materials/Sheets/other.rsi": {"uranium_3": 29}
+    "/Textures/Objects/Materials/materials.rsi": {"cardboard_3": 41, "cloth": 61, "cloth_3": 104, "corgihide": 153, "cotton": 187, "cotton_3": 208, "diamond": 235, "durathread": 254}
+    "/Textures/Objects/Misc/modular_receiver.rsi": {"icon": 219}
+    "/Textures/Objects/Power/power_cells.rsi": {"medium": 241}
+    "/Textures/Objects/Specific/Chapel/necronomicon.rsi": {"icon": 106}
+    "/Textures/Objects/Specific/Chemistry/beaker.rsi": {"beaker": 63}
+    "/Textures/Objects/Specific/Hydroponics/towercap.rsi": {"dead": 229}
+    "/Textures/Objects/Specific/Janitorial/advmop.rsi": {"advmop": 96}
+    "/Textures/Objects/Specific/Medical/Surgery/saw.rsi": {"saw": 60}
+    "/Textures/Objects/Specific/Medical/firstaidkits.rsi": {"brutekit": 3, "burnkit": 81, "firstaid": 127, "o2kit": 152, "radkit": 198, "toxinkit": 216}
+    "/Textures/Objects/Specific/Medical/hypospray.rsi": {"hypo": 72}
+    "/Textures/Objects/Specific/Medical/medical.rsi": {"gauze": 16, "medicated-suture": 40, "ointment": 139, "regenerative-mesh": 186, "tourniquet": 207}
+    "/Textures/Objects/Storage/medalcase.rsi": {"open": 37}
+    "/Textures/Objects/Storage/petcarrier.rsi": {"pet_carrier_base": 56}
+    "/Textures/Objects/Tanks/Jetpacks/captain.rsi": {"icon": 189}
+    "/Textures/Objects/Tanks/emergency_double_red.rsi": {"icon": 75}
+    "/Textures/Objects/Tools/Cowtools/mooltitool.rsi": {"mooltitool": 150}
+    "/Textures/Objects/Tools/Decoys/commander_decoy.rsi": {"folded": 26}
+    "/Textures/Objects/Tools/Decoys/juggernaut_decoy.rsi": {"folded": 58}
+    "/Textures/Objects/Tools/Decoys/operative_decoy.rsi": {"folded": 173}
+    "/Textures/Objects/Tools/Hydroponics/sprays.rsi": {"pestspray": 244}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_red.rsi": {"icon": 225}
+    "/Textures/Objects/Tools/binoculars.rsi": {"icon": 234}
+    "/Textures/Objects/Tools/cable-coils.rsi": {"coil-30": 70}
+    "/Textures/Objects/Tools/crowbar.rsi": {"icon": 164}
+    "/Textures/Objects/Tools/fulton.rsi": {"extraction_pack": 92}
+    "/Textures/Objects/Tools/geiger.rsi": {"geiger_base": 1}
+    "/Textures/Objects/Tools/jaws_of_life.rsi": {"jaws_pry": 252}
+    "/Textures/Objects/Tools/lantern.rsi": {"burnt": 39}
+    "/Textures/Objects/Tools/rcd.rsi": {"icon": 80}
+    "/Textures/Objects/Tools/upgrade.rsi": {"base": 205}
+    "/Textures/Objects/Tools/welder.rsi": {"icon": 185}
+    "/Textures/Objects/Tools/welder_industrial.rsi": {"icon": 197}
+    "/Textures/SS220/Objects/Consumable/Food/Baked/misc.rsi": {"waffles": 74}
+    "/Textures/SS220/Objects/Consumable/Food/shawarma.rsi": {"shawarmaGrill": 188}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"chocolatebarwhite-open": 62}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"arachnid-cooked": 18}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Cartons/blue.rsi": {"icon": 155}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/rootbeer.rsi": {"icon": 51}
+    "/Textures/SS220/Objects/Devices/encryption_keys.rsi": {"decrypt_arahnid": 151, "decrypt_cat": 245}
+    "/Textures/SS220/Objects/Devices/signaller.rsi": {"advanced": 93, "signaller": 206}
+    "/Textures/SS220/Objects/Misc/centcommclipboard.rsi": {"clipboard": 19}
+    "/Textures/SS220/Objects/Misc/pen.rsi": {"pen_centcom": 84}
+    "/Textures/SS220/Objects/Specific/Medical/surgery_tools.rsi": {"direct-defibrillator": 28, "drape": 103}
+    "/Textures/SS220/Objects/Sponsor/Cigs/floppa-case.rsi": {"closed": 237}
+    "/Textures/SS220/Objects/Tools/CultYogg/cablecoils.rsi": {"coilhv-10": 101}
+    "/Textures/SS220/Objects/Tools/Lighters/interdyne.rsi": {"icon": 14}
+    "/Textures/SS220/Objects/Tools/Lighters/nanotrasen.rsi": {"icon": 49}
+    "/Textures/SS220/Objects/Tools/pirate_fulton.rsi": {"extraction_pack": 115}
+    "/Textures/SS220/Shitspawn/FractWarEbent/Structures/Storage/Crates/ussp_crate.rsi": {"closed": 123}
+    "/Textures/SS220/Structures/Machines/centCommVend.rsi": {"off": 181}
+    "/Textures/SS220/Structures/Machines/grill_advanced.rsi": {"high": 55}
+    "/Textures/SS220/Structures/Piping/Atmospherics/condenser.rsi": {"fill-3": 25, "fill-4": 91, "fill-5": 157, "fill-6": 179, "off": 220, "panel": 249}
+    "/Textures/SS220/Structures/Piping/Atmospherics/hellfirethermomachine.rsi": {"heaterPanelOpen": 69}
+    "/Textures/SS220/Structures/Piping/Atmospherics/thermomachine.rsi": {"heaterPanelOpen": 13}
+    "/Textures/SS220/Structures/Power/Cables/CultYogg/lv_cable.rsi": {"lvcable_4": 203}
+    "/Textures/SS220/Structures/Specific/cocoon.rsi": {"destroyed_cocoon2": 48}
+    "/Textures/SS220/Structures/Storage/Crates/plastic.rsi": {"icon": 183}
+    "/Textures/SS220/Structures/Storage/Crates/wood_crate.rsi": {"closed": 67}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"black-1": 147}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"atmos": 161}
+    "/Textures/SS220/Structures/Windows/directionals/O-shaped.rsi": {"plasma_window": 57}
+    "/Textures/Structures/Decoration/banner.rsi": {"banner_cargo": 12, "banner_clown": 24, "banner_engineering": 47, "banner_medical": 68, "banner_mime": 90, "banner_revolution": 113, "banner_science": 136, "banner_security": 148, "banner_syndicate": 162}
+    "/Textures/Structures/Machines/VendingMachines/atmosdrobe.rsi": {"off": 250}
+    "/Textures/Structures/Machines/VendingMachines/bardrobe.rsi": {"broken": 20}
+    "/Textures/Structures/Machines/VendingMachines/chapdrobe.rsi": {"broken": 10, "off": 143}
+    "/Textures/Structures/Machines/VendingMachines/cigs.rsi": {"normal-unshaded": 193}
+    "/Textures/Structures/Machines/VendingMachines/coffee.rsi": {"normal-unshaded": 248}
+    "/Textures/Structures/Machines/VendingMachines/cola-red.rsi": {"broken": 35}
+    "/Textures/Structures/Machines/VendingMachines/detdrobe.rsi": {"off": 133}
+    "/Textures/Structures/Machines/VendingMachines/donut.rsi": {"off": 222}
+    "/Textures/Structures/Machines/VendingMachines/engivend.rsi": {"off": 156}
+    "/Textures/Structures/Machines/VendingMachines/genedrobe.rsi": {"off": 200}
+    "/Textures/Structures/Machines/VendingMachines/lawdrobe.rsi": {"off": 178}
+    "/Textures/Structures/Machines/VendingMachines/medical.rsi": {"off": 52}
+    "/Textures/Structures/Machines/VendingMachines/mining.rsi": {"off": 78}
+    "/Textures/Structures/Machines/VendingMachines/random.rsi": {"any": 43}
+    "/Textures/Structures/Machines/VendingMachines/scidrobe.rsi": {"off": 88}
+    "/Textures/Structures/Machines/VendingMachines/sec.rsi": {"off": 85}
+    "/Textures/Structures/Machines/VendingMachines/secdrobe.rsi": {"off": 190}
+    "/Textures/Structures/Machines/VendingMachines/seeds.rsi": {"broken": 32, "off": 120}
+    "/Textures/Structures/Machines/VendingMachines/snack-green.rsi": {"off": 210}
+    "/Textures/Structures/Machines/VendingMachines/snack-orange.rsi": {"off": 122}
+    "/Textures/Structures/Machines/VendingMachines/soda.rsi": {"normal": 64}
+    "/Textures/Structures/Machines/VendingMachines/spaceup.rsi": {"normal": 97}
+    "/Textures/Structures/Machines/VendingMachines/starkist.rsi": {"normal": 202}
+    "/Textures/Structures/Machines/VendingMachines/syndiedrobe.rsi": {"off": 131}
+    "/Textures/Structures/Machines/VendingMachines/theater.rsi": {"broken": 7}
+    "/Textures/Structures/Machines/VendingMachines/vendomat.rsi": {"off": 168}
+    "/Textures/Structures/Machines/VendingMachines/virodrobe.rsi": {"off": 213}
+    "/Textures/Structures/Machines/artifact_analyzer.rsi": {"display": 110}
+    "/Textures/Structures/Machines/autolathe_hypercon.rsi": {"panel": 230}
+    "/Textures/Structures/Machines/circuit_imprinter_hypercon.rsi": {"panel": 171}
+    "/Textures/Structures/Machines/diagnoser.rsi": {"icon": 22}
+    "/Textures/Structures/Machines/electric_grill.rsi": {"high": 238}
+    "/Textures/Structures/Machines/grinder.rsi": {"grinder_empty": 232}
+    "/Textures/Structures/Machines/microwave.rsi": {"mw0": 159}
+    "/Textures/Structures/Machines/microwave_syndie.rsi": {"mw0": 146}
+    "/Textures/Structures/Machines/server.rsi": {"server-off": 240}
+    "/Textures/Structures/Machines/tech_disk_printer.rsi": {"display": 107}
+    "/Textures/Structures/Piping/disposal.rsi": {"dispover-handle": 21, "dispover-ready": 125, "mailing": 163}
+    "/Textures/Structures/Power/Cables/mv_cable.rsi": {"mvcable_3": 111}
+    "/Textures/Structures/Power/Generation/portable_generator.rsi": {"portgen3": 134}
+    "/Textures/Structures/Power/cell_recharger.rsi": {"open": 182}
+    "/Textures/Structures/Power/smes.rsi": {"advancedsmes-static": 36, "smes": 194}
+    "/Textures/Structures/Power/substation.rsi": {"substation": 160}
+    "/Textures/Structures/Specific/anomaly.rsi": {"anom5": 8, "anom6": 108}
+    "/Textures/Structures/Specific/carp_statue.rsi": {"statue": 76}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"artifact_container_door": 23}
+    "/Textures/Structures/Storage/Crates/labels.rsi": {"captains_paper": 172}
+    "/Textures/Structures/Storage/Crates/livestock.rsi": {"closed": 112}
+    "/Textures/Structures/Storage/Crates/lockbox.rsi": {"closed": 89}
+    "/Textures/Structures/Storage/Crates/piratechest.rsi": {"crate_icon": 223}
+    "/Textures/Structures/Storage/Crates/stone_grave.rsi": {"open": 204}
+    "/Textures/Structures/Storage/Crates/web.rsi": {"closed": 46, "icon": 233}
+    "/Textures/Structures/Storage/barrels.rsi": {"radbarrel": 195}
+    "/Textures/Structures/Storage/cabinets.rsi": {"chestdrawer-open": 135}
+    "/Textures/Structures/Storage/closet.rsi": {"atmos": 79}
+    "/Textures/Structures/Storage/closet_labels.rsi": {"invoice": 242}
+    "/Textures/Structures/Storage/wall_locker.rsi": {"eng": 11}
+    "/Textures/Structures/Wallmounts/paintings.rsi": {"painting11": 33, "painting12": 100, "painting13": 137, "painting14": 184, "painting15": 224, "painting16": 239}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"marathonmap": 44, "moosemap": 98, "originmap": 149, "packedmap": 191, "pillarmap": 214, "poster10_contraband": 243}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"arcade": 38, "armory": 114, "arrivals": 169, "ass": 196, "atmos_air": 251}
+    "/Textures/Structures/Wallmounts/walldispenser.rsi": {"fill-3": 53, "fill-4": 86, "fill-5": 144, "fueldispenser": 211}
+    "/Textures/Structures/Walls/rock.rsi": {"rock_salt": 9, "rock_sand_east": 34, "rock_sand_north": 45, "rock_sand_south": 54, "rock_sand_west": 66, "rock_silver": 77, "rock_snow": 87, "rock_snow_east": 99, "rock_snow_north": 109, "rock_snow_south": 121, "rock_snow_west": 132, "rock_south": 145, "rock_tin": 158, "rock_uranium": 170, "rock_wall": 180, "rock_wall_east": 192, "rock_wall_north": 201, "rock_wall_south": 212, "rock_wall_west": 221, "rock_west": 231}
+    "/Textures/Structures/conveyor.rsi": {"switch-off": 0, "switch-rev": 65}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals4
+  texture: /Textures/SS220/NormalMaps/StationProps/props_4.png
+  states:
+    "/Textures/Corvax/Objects/Consumable/Food/bowl.rsi": {"pelmeni": 39}
+    "/Textures/Corvax/Structures/Machines/VendingMachines/ammo.rsi": {"off": 194}
+    "/Textures/Objects/Consumable/Drinks/andalusia.rsi": {"icon": 82}
+    "/Textures/Objects/Consumable/Drinks/beepskysmashglass.rsi": {"icon_empty": 93}
+    "/Textures/Objects/Consumable/Drinks/bloodymaryglass.rsi": {"icon": 186}
+    "/Textures/Objects/Consumable/Drinks/caipirinha.rsi": {"icon": 147}
+    "/Textures/Objects/Consumable/Drinks/deathintheafternoon.rsi": {"icon": 202}
+    "/Textures/Objects/Consumable/Drinks/doctorsdelightglass.rsi": {"icon_empty": 209}
+    "/Textures/Objects/Consumable/Drinks/grogglass.rsi": {"icon": 40}
+    "/Textures/Objects/Consumable/Drinks/mimeosa.rsi": {"icon": 139}
+    "/Textures/Objects/Consumable/Drinks/nothing.rsi": {"icon": 130}
+    "/Textures/Objects/Consumable/Drinks/sdreamglass.rsi": {"icon": 50}
+    "/Textures/Objects/Consumable/Drinks/threemileislandglass.rsi": {"icon_empty": 111}
+    "/Textures/Objects/Consumable/Food/Baked/bagel.rsi": {"bagel-poppy": 192}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"alpha-filling": 49, "alpha-slice": 146}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"alpha-slice": 110}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"berry": 208}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"blue": 60}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"bun-hotcross": 81, "bun-meat": 185}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"amanita": 19, "apple": 201}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"arnold": 118}
+    "/Textures/Objects/Consumable/Food/Tins/beans.rsi": {"trash": 236}
+    "/Textures/Objects/Consumable/Food/Tins/meat.rsi": {"trash": 166}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"bisque": 254}
+    "/Textures/Objects/Consumable/Food/burger_sequence.rsi": {"cheese": 92}
+    "/Textures/Objects/Consumable/Food/candy.rsi": {"swirl_lollipop": 138}
+    "/Textures/Objects/Consumable/Food/egg.rsi": {"box-closed": 244}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"berry": 70, "clown": 175}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"cornedbeef": 226}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"anomalymeat-cooked": 217}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"butter": 101}
+    "/Textures/Objects/Consumable/Food/plates.rsi": {"plate": 9}
+    "/Textures/Objects/Devices/cartridge.rsi": {"cart-y": 108}
+    "/Textures/Objects/Devices/communication.rsi": {"signaller": 37, "walkietalkie": 136}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"crypt_blue": 68, "crypt_gold": 116, "crypt_gray": 191, "crypt_red": 253}
+    "/Textures/Objects/Devices/flatpack.rsi": {"fax-machine": 26, "grounding-rod": 90, "hydroponics-tray": 165, "icon-default": 200, "radiation-collector": 243}
+    "/Textures/Objects/Devices/gates.rsi": {"memory_cell": 207}
+    "/Textures/Objects/Devices/pda.rsi": {"pda-captain": 7, "pda-cargo": 79, "pda-ce": 174, "pda-chaplain": 235}
+    "/Textures/Objects/Devices/pinpointer.rsi": {"pinpointer-way": 17, "pinpointer-xenoborg": 58, "pinpointer-xenoborg-piece-1": 155, "pinpointer-xenoborg-repaired": 216}
+    "/Textures/Objects/Fun/Instruments/kalimba.rsi": {"icon": 237}
+    "/Textures/Objects/Fun/Instruments/structureinstruments.rsi": {"contrabass": 245}
+    "/Textures/Objects/Materials/Scrap/generic.rsi": {"junk-intercom-1": 8, "junk-jetpack": 27, "junk-medkit-1": 48, "junk-mop-bucket": 69, "junk-pai": 91, "junk-pai-gold": 117, "metal-1": 128, "tube": 145}
+    "/Textures/Objects/Materials/Sheets/glass.rsi": {"uglass_3": 18}
+    "/Textures/Objects/Materials/materials.rsi": {"durathread_3": 38, "peel": 59, "pyrotton": 80, "pyrotton_3": 100, "wood": 109, "wood_2": 137, "wood_3": 156}
+    "/Textures/Objects/Misc/Lights/lamp.rsi": {"christmaslamp": 61}
+    "/Textures/Objects/Misc/clipboard.rsi": {"clipboard": 119}
+    "/Textures/Objects/Misc/utensils.rsi": {"bar_spoon": 71}
+    "/Textures/Objects/Power/power_cages.rsi": {"o2": 23, "small": 104}
+    "/Textures/Objects/Power/power_cells.rsi": {"microreactor": 86}
+    "/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi": {"dead": 227}
+    "/Textures/Objects/Specific/Hydroponics/pyrotton.rsi": {"dead": 29}
+    "/Textures/Objects/Specific/Hydroponics/tomatokiller.rsi": {"dead": 10}
+    "/Textures/Objects/Specific/Janitorial/janitorial_cart.rsi": {"icon-cart": 255}
+    "/Textures/Objects/Specific/Research/anomalylocator.rsi": {"icon": 193}
+    "/Textures/Objects/Storage/artifact_container.rsi": {"captain": 76}
+    "/Textures/Objects/Storage/boxes.rsi": {"bodybags": 87}
+    "/Textures/Objects/Storage/petcarrier.rsi": {"pet_carrier_door": 97}
+    "/Textures/Objects/Tools/Hydroponics/hatchet.rsi": {"storage": 215}
+    "/Textures/Objects/Tools/Hydroponics/hoe.rsi": {"storage": 107}
+    "/Textures/Objects/Tools/Hydroponics/spade.rsi": {"storage": 234}
+    "/Textures/Objects/Tools/Hydroponics/sprays.rsi": {"plantbgone": 36}
+    "/Textures/Objects/Tools/Lighters/lighters.rsi": {"cheap_icon_base": 6}
+    "/Textures/Objects/Tools/Toolboxes/foolbox.rsi": {"icon-open": 199}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_blue.rsi": {"icon-open": 164}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_green.rsi": {"icon-open": 252}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_red.rsi": {"icon-open": 242}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_syn.rsi": {"icon-open": 173}
+    "/Textures/Objects/Tools/Toolboxes/toolbox_yellow.rsi": {"icon-open": 89}
+    "/Textures/Objects/Tools/blueprint.rsi": {"storage": 78}
+    "/Textures/Objects/Tools/bucket.rsi": {"fill-1": 115}
+    "/Textures/Objects/Tools/cable-coils.rsi": {"coilall-30": 46}
+    "/Textures/Objects/Tools/crowbar.rsi": {"cover-icon": 25}
+    "/Textures/Objects/Tools/fulton.rsi": {"folded_extraction": 225}
+    "/Textures/Objects/Tools/matches.rsi": {"matchbox": 183}
+    "/Textures/Objects/Tools/screwdriver.rsi": {"screwdriver-map": 99}
+    "/Textures/Objects/Tools/spray_painter.rsi": {"spray_painter": 67}
+    "/Textures/Objects/Tools/wirecutters.rsi": {"cutters-cutty-thingy": 57}
+    "/Textures/SS220/Objects/Consumable/Drinks/glass_berry.rsi": {"icon": 20}
+    "/Textures/SS220/Objects/Consumable/Food/meat.rsi": {"goliath": 28, "goliath-cooked": 157}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"chocolatebarwhite-trash": 129}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/dr_gibb.rsi": {"icon": 218}
+    "/Textures/SS220/Objects/Devices/encryption_keys.rsi": {"decrypt_centcom": 47, "decrypt_diona": 127, "decrypt_human": 184}
+    "/Textures/SS220/Objects/Sponsor/Cigs/floppa-pipe.rsi": {"burnt-icon": 158}
+    "/Textures/SS220/Objects/Sponsor/Drinks/6pack.rsi": {"6pack1": 176}
+    "/Textures/SS220/Objects/Tools/CultYogg/cablecoils.rsi": {"coilhv-30": 190}
+    "/Textures/SS220/Objects/Tools/Lighters/centcomm.rsi": {"open": 126}
+    "/Textures/SS220/Objects/Tools/Lighters/nanotrasen.rsi": {"open": 154}
+    "/Textures/SS220/Shitspawn/FractWarEbent/Structures/Storage/Crates/ussp_crate.rsi": {"icon": 15}
+    "/Textures/SS220/Shitspawn/Structures/Machines/slot_machine.rsi": {"bell": 83}
+    "/Textures/SS220/Structures/Piping/Atmospherics/condenser.rsi": {"trans": 5}
+    "/Textures/SS220/Structures/Power/Generation/Singularity/collector.rsi": {"ca-tank": 43}
+    "/Textures/SS220/Structures/Storage/Crates/plastic.rsi": {"open": 213, "welded": 232}
+    "/Textures/SS220/Structures/Storage/Crates/wood_crate.rsi": {"open": 55}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"blue": 223}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"blueshield": 171}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"invoice": 134}
+    "/Textures/Structures/Machines/Anomaly/anomaly_vessel.rsi": {"anomaly-1": 246}
+    "/Textures/Structures/Machines/VendingMachines/bardrobe.rsi": {"off": 238}
+    "/Textures/Structures/Machines/VendingMachines/boozeomat.rsi": {"off": 103}
+    "/Textures/Structures/Machines/VendingMachines/cart.rsi": {"off": 51}
+    "/Textures/Structures/Machines/VendingMachines/centdrobe.rsi": {"off": 21}
+    "/Textures/Structures/Machines/VendingMachines/changs.rsi": {"off": 150}
+    "/Textures/Structures/Machines/VendingMachines/chefdrobe.rsi": {"off": 53}
+    "/Textures/Structures/Machines/VendingMachines/chefvend.rsi": {"off": 196}
+    "/Textures/Structures/Machines/VendingMachines/chemdrobe.rsi": {"off": 159}
+    "/Textures/Structures/Machines/VendingMachines/clothing.rsi": {"off": 248}
+    "/Textures/Structures/Machines/VendingMachines/cola-black.rsi": {"normal": 210}
+    "/Textures/Structures/Machines/VendingMachines/cola.rsi": {"normal": 13}
+    "/Textures/Structures/Machines/VendingMachines/dinnerware.rsi": {"off": 177}
+    "/Textures/Structures/Machines/VendingMachines/games.rsi": {"off": 74}
+    "/Textures/Structures/Machines/VendingMachines/gib.rsi": {"normal": 2}
+    "/Textures/Structures/Machines/VendingMachines/happyhonk.rsi": {"off": 133}
+    "/Textures/Structures/Machines/VendingMachines/janidrobe.rsi": {"off": 113}
+    "/Textures/Structures/Machines/VendingMachines/magivend.rsi": {"off": 32}
+    "/Textures/Structures/Machines/VendingMachines/medidrobe.rsi": {"off": 142}
+    "/Textures/Structures/Machines/VendingMachines/nutri.rsi": {"off": 131}
+    "/Textures/Structures/Machines/VendingMachines/pwrgame.rsi": {"normal": 85}
+    "/Textures/Structures/Machines/VendingMachines/random.rsi": {"clothing": 122}
+    "/Textures/Structures/Machines/VendingMachines/robodrobe.rsi": {"off": 41}
+    "/Textures/Structures/Machines/VendingMachines/shamblersjuice.rsi": {"normal": 167}
+    "/Textures/Structures/Machines/VendingMachines/smite.rsi": {"normal": 169}
+    "/Textures/Structures/Machines/VendingMachines/snack-blue.rsi": {"off": 230}
+    "/Textures/Structures/Machines/VendingMachines/snack.rsi": {"off": 228}
+    "/Textures/Structures/Machines/VendingMachines/sovietsoda.rsi": {"off": 96}
+    "/Textures/Structures/Machines/VendingMachines/sustenance.rsi": {"off": 221}
+    "/Textures/Structures/Machines/VendingMachines/tankdispenser.rsi": {"dispensereng": 64}
+    "/Textures/Structures/Machines/VendingMachines/winterdrobe.rsi": {"off": 219}
+    "/Textures/Structures/Machines/VendingMachines/youtool.rsi": {"off": 30}
+    "/Textures/Structures/Machines/biofabricator.rsi": {"panel": 161}
+    "/Textures/Structures/Machines/bomb.rsi": {"syndicate-bomb-wires": 94}
+    "/Textures/Structures/Machines/circuit_imprinter.rsi": {"panel": 0}
+    "/Textures/Structures/Machines/exosuit_fabricator.rsi": {"fab-o": 240}
+    "/Textures/Structures/Machines/fat_sucker.rsi": {"fat": 205}
+    "/Textures/Structures/Machines/flatpacker.rsi": {"panel": 72}
+    "/Textures/Structures/Machines/hotplate.rsi": {"beaker": 179}
+    "/Textures/Structures/Machines/ore_processor.rsi": {"panel": 203}
+    "/Textures/Structures/Machines/ore_processor_industrial.rsi": {"panel": 211}
+    "/Textures/Structures/Machines/parts.rsi": {"box_1": 120}
+    "/Textures/Structures/Machines/protolathe.rsi": {"panel": 148}
+    "/Textures/Structures/Machines/protolathe_hypercon.rsi": {"panel": 140}
+    "/Textures/Structures/Machines/smartfridge.rsi": {"off": 62}
+    "/Textures/Structures/Machines/telecomms.rsi": {"telecom-open": 11}
+    "/Textures/Structures/Power/Cables/mv_cable.rsi": {"mvcable_4": 3, "mvstripes_12": 151, "mvstripes_3": 212}
+    "/Textures/Structures/Power/Generation/Singularity/collector.rsi": {"ca-tank": 33, "ca_off": 123, "ca_on": 197}
+    "/Textures/Structures/Power/borg_charger.rsi": {"borgdecon1": 180}
+    "/Textures/Structures/Power/power.rsi": {"wiredmachine": 54, "wirelessmachine": 75}
+    "/Textures/Structures/Power/smes.rsi": {"smes-open": 222, "static": 249}
+    "/Textures/Structures/Power/substation.rsi": {"substation_static": 14, "substation_wall_static": 170}
+    "/Textures/Structures/Power/xenoborg_charger.rsi": {"borgdecon1": 231}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"artifact_container_icon": 34}
+    "/Textures/Structures/Storage/Crates/cage.rsi": {"icon": 44}
+    "/Textures/Structures/Storage/Crates/labels.rsi": {"invoice": 152}
+    "/Textures/Structures/Storage/Crates/livestock.rsi": {"open": 162}
+    "/Textures/Structures/Storage/Crates/lockbox.rsi": {"icon": 188}
+    "/Textures/Structures/Storage/Crates/toybox.rsi": {"crate": 65}
+    "/Textures/Structures/Storage/Crates/web.rsi": {"open": 250}
+    "/Textures/Structures/Storage/Crates/wooden_grave.rsi": {"open": 124}
+    "/Textures/Structures/Storage/barrels.rsi": {"silicatebarrel": 105}
+    "/Textures/Structures/Storage/cabinets.rsi": {"filingcabinet": 143}
+    "/Textures/Structures/Storage/closet.rsi": {"bio": 181}
+    "/Textures/Structures/Storage/glassbox.rsi": {"caplaser": 4}
+    "/Textures/Structures/Wallmounts/paintings.rsi": {"painting17": 16, "painting18": 22, "painting19": 35, "painting2": 52, "painting3": 73, "painting4": 95, "painting5": 106, "painting6": 112, "painting7": 125, "painting8": 141, "painting9": 163}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"poster10_legit": 12, "poster11_contraband": 24, "poster11_legit": 42, "poster12_contraband": 63, "poster12_legit": 77, "poster13_contraband": 88, "poster13_legit": 98, "poster14_contraband": 121, "poster14_legit": 132, "poster15_contraband": 149, "poster15_legit": 153, "poster16_contraband": 168, "poster16_legit": 182, "poster17_contraband": 189, "poster17_legit": 195, "poster18_contraband": 204, "poster18_legit": 214, "poster19_contraband": 220, "poster19_legit": 229, "poster1_contraband": 239, "poster1_legit": 251}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"atmos_co2": 1, "atmos_n2": 31, "atmos_n2o": 45, "atmos_o2": 56, "atmos_plasma": 66, "atmos_tritium": 84, "atmos_waste": 102, "atmosplaque": 114, "bar": 135, "barbershop": 144, "bath": 160, "biblio": 172, "bio": 178, "biohazard": 187, "bridge": 198, "canisters": 206, "cans_sci": 224, "cargo": 233, "cargo_dock": 241, "chapel": 247}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals5
+  texture: /Textures/SS220/NormalMaps/StationProps/props_5.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/aleglass.rsi": {"icon_empty": 35}
+    "/Textures/Objects/Consumable/Drinks/coconutrum.rsi": {"icon": 103}
+    "/Textures/Objects/Consumable/Drinks/cognacbottle.rsi": {"icon": 164}
+    "/Textures/Objects/Consumable/Drinks/colaglass.rsi": {"icon": 213}
+    "/Textures/Objects/Consumable/Drinks/hosflask.rsi": {"icon": 135}
+    "/Textures/Objects/Consumable/Drinks/lemonlime.rsi": {"icon": 117}
+    "/Textures/Objects/Consumable/Drinks/mimosa.rsi": {"icon": 26}
+    "/Textures/Objects/Consumable/Drinks/rewriter.rsi": {"icon": 234}
+    "/Textures/Objects/Consumable/Drinks/shake-empty.rsi": {"icon": 91}
+    "/Textures/Objects/Consumable/Drinks/shirleytemple.rsi": {"icon": 186}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"alpha-slice-filling": 185}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"berry-box": 157}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"box": 16, "box-open": 163}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"cannoli": 227}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"baklava": 150}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"arnold-slice": 179}
+    "/Textures/Objects/Consumable/Food/Tins/maint_peaches.rsi": {"trash": 70}
+    "/Textures/Objects/Consumable/Food/Tins/peaches.rsi": {"trash": 7}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"baseball": 116, "bearger": 233}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"bottle-empty": 53, "bottle-enzyme": 193}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"cone": 142}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"butter-slice": 76, "cakebatter": 247}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"chowmein": 171}
+    "/Textures/Objects/Consumable/Food/plates.rsi": {"plate-plastic": 123, "plate-small": 252}
+    "/Textures/Objects/Consumable/Food/skewer.rsi": {"skewer-corn": 108, "skewer-holymelon": 240}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"cheesiehonkers": 83, "cheesiehonkers-trash": 219}
+    "/Textures/Objects/Consumable/Food/taco.rsi": {"chickentaco": 34}
+    "/Textures/Objects/Consumable/Food/taco_sequence.rsi": {"tacoshell_back": 61}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"crypt_rusted": 60, "crypt_silver": 95, "medsci_label": 184, "nano_label": 226, "pirate_label": 232, "robotics_label": 246}
+    "/Textures/Objects/Devices/flatpack.rsi": {"singularity-generator": 42, "solar-assembly-part": 75, "tesla-coil": 128, "tesla-generator": 156}
+    "/Textures/Objects/Devices/gates.rsi": {"nand": 15, "nor": 69, "or": 82, "power_sensor": 122, "random_gate": 162, "xnor": 200, "xor": 212}
+    "/Textures/Objects/Devices/pda.rsi": {"pda-chemistry": 6, "pda-clear": 52, "pda-clown": 89, "pda-cluwne": 134, "pda-cmo": 149, "pda-cook": 192, "pda-detective": 205, "pda-engineer": 239, "pda-ert": 251}
+    "/Textures/Objects/Fun/Instruments/bike_horn.rsi": {"icon": 207}
+    "/Textures/Objects/Fun/Instruments/euphonium.rsi": {"icon": 124}
+    "/Textures/Objects/Fun/Instruments/flute.rsi": {"icon": 202}
+    "/Textures/Objects/Fun/Instruments/violin.rsi": {"icon": 220}
+    "/Textures/Objects/Fun/immovable_rod.rsi": {"icon": 77}
+    "/Textures/Objects/Misc/ParcelWrap/parcel_wrap.rsi": {"brown": 84}
+    "/Textures/Objects/Misc/inflatable_door.rsi": {"item_door": 143}
+    "/Textures/Objects/Misc/kudzu.rsi": {"kudzu_11": 97}
+    "/Textures/Objects/Power/power_cells.rsi": {"potato": 48}
+    "/Textures/Objects/Specific/Atmos/gasanalyzer.rsi": {"icon": 17}
+    "/Textures/Objects/Specific/Cargo/mail.rsi": {"icon": 180}
+    "/Textures/Objects/Specific/Hydroponics/banana.rsi": {"baked-peel": 8}
+    "/Textures/Objects/Specific/Hydroponics/onion_red.rsi": {"dead": 62}
+    "/Textures/Objects/Specific/Janitorial/light_replacer.rsi": {"icon": 44}
+    "/Textures/Objects/Specific/Mining/mineral_scanner.rsi": {"icon": 194}
+    "/Textures/Objects/Storage/artifact_container.rsi": {"icon-open": 39, "invoice": 223}
+    "/Textures/Objects/Storage/boxes.rsi": {"bottle": 132, "box": 197}
+    "/Textures/Objects/Tanks/Jetpacks/blue.rsi": {"icon": 253}
+    "/Textures/Objects/Tanks/emergency_extended.rsi": {"icon": 248}
+    "/Textures/Objects/Tools/Cowtools/cow_toolbox.rsi": {"icon-open": 88}
+    "/Textures/Objects/Tools/Hydroponics/sprays.rsi": {"weedspray": 140}
+    "/Textures/Objects/Tools/Lighters/donkco.rsi": {"open": 133}
+    "/Textures/Objects/Tools/Lighters/honkco.rsi": {"open": 121}
+    "/Textures/Objects/Tools/bucket.rsi": {"fill-2": 161}
+    "/Textures/Objects/Tools/cable-coils.rsi": {"coilex-10": 217}
+    "/Textures/Objects/Tools/crowbar.rsi": {"green-storage": 177}
+    "/Textures/Objects/Tools/drill.rsi": {"drill_screw": 24}
+    "/Textures/Objects/Tools/flashlight.rsi": {"flashlight-on": 74}
+    "/Textures/Objects/Tools/lantern.rsi": {"lantern-on": 155}
+    "/Textures/Objects/Tools/matches.rsi": {"matchbox-open": 183}
+    "/Textures/Objects/Tools/rcd.rsi": {"ammo": 32}
+    "/Textures/Objects/Tools/scissors.rsi": {"storage": 41}
+    "/Textures/Objects/Tools/upgrade.rsi": {"display": 94}
+    "/Textures/Objects/Tools/wrench.rsi": {"storage": 5}
+    "/Textures/SS220/Objects/Consumable/Drinks/french75.rsi": {"icon_empty": 151}
+    "/Textures/SS220/Objects/Consumable/Drinks/orionnebula.rsi": {"icon": 228}
+    "/Textures/SS220/Objects/Consumable/Food/Baked/misc.rsi": {"waffles-roffle": 96, "waffles-soy": 201}
+    "/Textures/SS220/Objects/Consumable/Food/bowl.rsi": {"okroshka": 43, "okroshkaKvass": 206}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"mre-brownie": 129}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"arachnid_cutlet": 90}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/mixed.rsi": {"closed": 172}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/lemon-lime-cranberry.rsi": {"icon": 130}
+    "/Textures/SS220/Objects/Devices/encryption_keys.rsi": {"decrypt_ipc": 25, "decrypt_nian": 33, "decrypt_slime": 102, "decrypt_unath": 115, "decrypt_vox": 141, "interdyne_label": 178, "lawyer_label": 218}
+    "/Textures/SS220/Objects/Misc/small_skull.rsi": {"skull_icon": 109}
+    "/Textures/SS220/Objects/Sponsor/Cigs/pack.rsi": {"closed": 241}
+    "/Textures/SS220/Objects/Sponsor/Drinks/champagneglass_floppa.rsi": {"icon_empty": 158}
+    "/Textures/SS220/Objects/Tools/Lighters/centcomm.rsi": {"top": 225}
+    "/Textures/SS220/Objects/Tools/Lighters/cybersun.rsi": {"open": 81, "top": 245}
+    "/Textures/SS220/Objects/Tools/Lighters/interdyne.rsi": {"open": 107}
+    "/Textures/SS220/Objects/Tools/Lighters/spiderclan.rsi": {"open": 59, "top": 148}
+    "/Textures/SS220/Objects/Tools/Lighters/syndielighter.rsi": {"open": 114, "top": 170}
+    "/Textures/SS220/Objects/Tools/Lighters/waffleco.rsi": {"open": 68, "top": 199}
+    "/Textures/SS220/Objects/Tools/Lighters/zippo_lighters.rsi": {"zippo_brass_open": 127, "zippo_copper_icon_base": 211}
+    "/Textures/SS220/Objects/Tools/Matches/gorlex.rsi": {"matchbox": 101, "matchbox-open": 238}
+    "/Textures/SS220/Objects/Tools/Matches/matches.rsi": {"matchbox": 51}
+    "/Textures/SS220/Shitspawn/FractWarEbent/Structures/Storage/Crates/ussp_crate.rsi": {"open": 138}
+    "/Textures/SS220/Shitspawn/Structures/Machines/slot_machine.rsi": {"cherry": 165}
+    "/Textures/SS220/Structures/Machines/VendingMachines/bruiseomat.rsi": {"panel": 187}
+    "/Textures/SS220/Structures/Machines/grill_advanced.rsi": {"low": 254}
+    "/Textures/SS220/Structures/Power/Generation/Singularity/collector.rsi": {"static": 12}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"blue-1": 49, "bounty": 236}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"botanist": 99, "bounty": 190}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"minifreezer": 216}
+    "/Textures/SS220/Structures/Storage/trash_bin.rsi": {"icon": 72}
+    "/Textures/Structures/Machines/VendingMachines/cargodrobe.rsi": {"off": 18}
+    "/Textures/Structures/Machines/VendingMachines/cigs.rsi": {"off": 167}
+    "/Textures/Structures/Machines/VendingMachines/cola-black.rsi": {"off": 136}
+    "/Textures/Structures/Machines/VendingMachines/cola-red.rsi": {"normal": 45, "off": 85}
+    "/Textures/Structures/Machines/VendingMachines/cola.rsi": {"off": 105}
+    "/Textures/Structures/Machines/VendingMachines/curadrobe.rsi": {"off": 2}
+    "/Textures/Structures/Machines/VendingMachines/engidrobe.rsi": {"off": 47}
+    "/Textures/Structures/Machines/VendingMachines/gib.rsi": {"off": 79}
+    "/Textures/Structures/Machines/VendingMachines/hydrobe.rsi": {"off": 54}
+    "/Textures/Structures/Machines/VendingMachines/pwrgame.rsi": {"off": 126}
+    "/Textures/Structures/Machines/VendingMachines/random.rsi": {"drink": 56}
+    "/Textures/Structures/Machines/VendingMachines/robotics.rsi": {"normal": 38, "off": 174}
+    "/Textures/Structures/Machines/VendingMachines/shamblersjuice.rsi": {"off": 249}
+    "/Textures/Structures/Machines/VendingMachines/smite.rsi": {"off": 110}
+    "/Textures/Structures/Machines/VendingMachines/snack-teal.rsi": {"off": 27}
+    "/Textures/Structures/Machines/VendingMachines/soda.rsi": {"off": 189}
+    "/Textures/Structures/Machines/VendingMachines/spaceup.rsi": {"off": 195}
+    "/Textures/Structures/Machines/VendingMachines/theater.rsi": {"normal-unshaded": 9}
+    "/Textures/Structures/Machines/VendingMachines/youtool.rsi": {"panel": 230}
+    "/Textures/Structures/Machines/artifact_analyzer.rsi": {"unshaded": 209}
+    "/Textures/Structures/Machines/autolathe.rsi": {"panel": 29}
+    "/Textures/Structures/Machines/computers.rsi": {"detective_television": 36, "television": 78}
+    "/Textures/Structures/Machines/electric_grill.rsi": {"low": 63}
+    "/Textures/Structures/Machines/fat_sucker.rsi": {"fat_door_off": 144}
+    "/Textures/Structures/Machines/holopad.rsi": {"panel_open": 146}
+    "/Textures/Structures/Machines/jukebox.rsi": {"on": 11}
+    "/Textures/Structures/Machines/microwave_syndie.rsi": {"mwb": 214}
+    "/Textures/Structures/Machines/parts.rsi": {"box_2": 222}
+    "/Textures/Structures/Machines/scanner.rsi": {"open": 20}
+    "/Textures/Structures/Machines/techfab.rsi": {"ammo": 0, "cargo": 65}
+    "/Textures/Structures/Power/Generation/Singularity/collector.rsi": {"static": 21}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"bounty": 66, "captains_paper": 243}
+    "/Textures/Structures/Storage/Crates/cage.rsi": {"open": 13}
+    "/Textures/Structures/Storage/Crates/labels.rsi": {"paper": 86}
+    "/Textures/Structures/Storage/Crates/lockbox.rsi": {"open": 175}
+    "/Textures/Structures/Storage/Crates/piratechest.rsi": {"welded": 30}
+    "/Textures/Structures/Storage/Crates/toybox.rsi": {"crate_door": 22, "crate_icon": 168}
+    "/Textures/Structures/Storage/cabinets.rsi": {"filingcabinet-open": 3, "tallcabinet": 204}
+    "/Textures/Structures/Storage/closet.rsi": {"blue_door": 57}
+    "/Textures/Structures/Storage/closet_labels.rsi": {"paper": 119}
+    "/Textures/Structures/Storage/glassbox.rsi": {"glass": 153}
+    "/Textures/Structures/Storage/tanks.rsi": {"highfueltank-2": 112}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"poster20_contraband": 1, "poster20_legit": 14, "poster21_contraband": 23, "poster21_legit": 31, "poster22_contraband": 37, "poster22_legit": 46, "poster23_contraband": 58, "poster23_legit": 67, "poster24_contraband": 71, "poster25_contraband": 87, "poster25_legit": 93, "poster26_contraband": 100, "poster26_legit": 106, "poster27_contraband": 111, "poster27_legit": 118, "poster28_contraband": 125, "poster28_legit": 131, "poster29_contraband": 137, "poster29_legit": 147, "poster2_contraband": 154, "poster2_legit": 160, "poster30_contraband": 166, "poster30_legit": 173, "poster31_contraband": 182, "poster31_legit": 188, "poster32_contraband": 198, "poster32_legit": 203, "poster33_contraband": 210, "poster33_legit": 215, "poster34_legit": 224, "poster35_contraband": 231, "poster35_legit": 235, "poster36_contraband": 244, "poster36_legit": 250}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"chem": 4, "cloning": 10, "commander": 19, "conference_room": 28, "corrosives": 40, "cryo": 50, "cryogenics": 55, "danger": 64, "data": 73, "deathsposal": 80, "dock": 92, "doors": 98, "drama1": 104, "eight": 113, "electrical": 120, "eva": 139, "examroom": 145, "explosives": 152, "fire": 159, "five": 169, "flammable": 176, "four": 181, "genpop": 191, "goldenplaque": 196, "hydro": 208, "janitor": 221, "kiddieplaque": 229, "kitchen": 237, "laundromat": 242, "magnetics": 255}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals6
+  texture: /Textures/SS220/NormalMaps/StationProps/props_6.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/coconutwater.rsi": {"icon": 147}
+    "/Textures/Objects/Consumable/Drinks/fourteen_loko.rsi": {"icon": 83}
+    "/Textures/Objects/Consumable/Drinks/gildlagerglass.rsi": {"icon": 63}
+    "/Textures/Objects/Consumable/Drinks/lithiumflask.rsi": {"icon": 112}
+    "/Textures/Objects/Consumable/Drinks/margaritaglass.rsi": {"icon": 220}
+    "/Textures/Objects/Consumable/Drinks/patronbottle.rsi": {"icon": 179}
+    "/Textures/Objects/Consumable/Drinks/purple_can.rsi": {"icon": 227}
+    "/Textures/Objects/Consumable/Drinks/rootbeerglass.rsi": {"icon": 167}
+    "/Textures/Objects/Consumable/Drinks/sugarglass.rsi": {"icon": 78}
+    "/Textures/Objects/Consumable/Drinks/tequillabottle.rsi": {"icon": 154}
+    "/Textures/Objects/Consumable/Drinks/water_cup.rsi": {"icon": 3}
+    "/Textures/Objects/Consumable/Drinks/whiskeysour.rsi": {"icon": 186}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"baguette": 62}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"berry_delight": 171}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"box": 196}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"chevrechaud": 103, "chevrechaud-cotton": 235}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"baklava-slice": 77}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"base-6": 134}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"bowl-trash": 203}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"bigbite": 153, "brain": 231}
+    "/Textures/Objects/Consumable/Food/egg.rsi": {"box-open": 10}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"cone-trash": 190}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"cheesewedge": 111}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"cubancarp": 2, "eggplantparm": 54}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"bacon": 29}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"meatball": 95}
+    "/Textures/Objects/Consumable/Food/plates.rsi": {"plate-small-plastic": 70}
+    "/Textures/Objects/Consumable/Food/skewer.rsi": {"skewer-rat": 248}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"chinese1": 219}
+    "/Textures/Objects/Consumable/Food/taco.rsi": {"dragontaco": 139}
+    "/Textures/Objects/Consumable/Food/taco_sequence.rsi": {"tacoshell_forward": 17}
+    "/Textures/Objects/Consumable/Smokeables/Cigarettes/Packs/black.rsi": {"closed": 30}
+    "/Textures/Objects/Devices/encryption_keys.rsi": {"sci_label": 1}
+    "/Textures/Objects/Devices/pda.rsi": {"pda-hop": 9, "pda-hos": 16, "pda-hydro": 33, "pda-interncadet": 40, "pda-internmed": 53, "pda-internsci": 61, "pda-internservice": 69, "pda-interntech": 76, "pda-janitor": 82, "pda-lawyer": 88, "pda-medical": 94, "pda-mime": 102, "pda-miner": 110, "pda-musician": 118, "pda-ninja": 125, "pda-paramedic": 133, "pda-pirate": 138, "pda-qm": 146, "pda-rd": 152, "pda-reporter": 160, "pda-science": 165, "pda-security": 170, "pda-seniorcourier": 178, "pda-seniorengineer": 184, "pda-seniorofficer": 189, "pda-seniorphysician": 195, "pda-seniorresearcher": 202, "pda-syndi": 211, "pda-warden": 218, "pda-zookeeper": 226}
+    "/Textures/Objects/Fun/Instruments/cello.rsi": {"icon": 213}
+    "/Textures/Objects/Fun/Instruments/eguitar.rsi": {"icon": 42}
+    "/Textures/Objects/Fun/Instruments/guitar.rsi": {"icon": 119}
+    "/Textures/Objects/Fun/Instruments/ocarina.rsi": {"icon": 11}
+    "/Textures/Objects/Fun/bikehorn.rsi": {"icon": 71}
+    "/Textures/Objects/Fun/push_horn.rsi": {"icon": 55}
+    "/Textures/Objects/Fun/rubber_hammer.rsi": {"icon": 197}
+    "/Textures/Objects/Magic/magicactions.rsi": {"blink": 204}
+    "/Textures/Objects/Misc/Handy_Flags/syndie_handy_flag.rsi": {"icon": 249}
+    "/Textures/Objects/Misc/Lights/lampint.rsi": {"burnt": 90}
+    "/Textures/Objects/Misc/bureaucracy.rsi": {"acquisition_form": 127}
+    "/Textures/Objects/Misc/chopstick.rsi": {"icon": 25}
+    "/Textures/Objects/Misc/eggspider.rsi": {"icon": 96}
+    "/Textures/Objects/Specific/Hydroponics/ambrosia_deus.rsi": {"dead": 34}
+    "/Textures/Objects/Specific/Hydroponics/chanterelle.rsi": {"dead": 172}
+    "/Textures/Objects/Specific/Hydroponics/tomato.rsi": {"dead": 254}
+    "/Textures/Objects/Specific/Mech/hamtr_construction.rsi": {"hamtr_harness+o": 140}
+    "/Textures/Objects/Specific/Syndicate/telecrystal.rsi": {"telecrystal": 191}
+    "/Textures/Objects/Storage/artifact_container.rsi": {"paper": 143}
+    "/Textures/Objects/Storage/boxes.rsi": {"box_hug": 74, "box_medical": 175}
+    "/Textures/Objects/Tanks/emergency_extended_red.rsi": {"icon": 104}
+    "/Textures/Objects/Tiles/tile.rsi": {"arcadeblue": 232}
+    "/Textures/Objects/Tools/Lighters/lighters.rsi": {"discount_icon_base": 52, "icon_map": 145, "zippo_engraved_icon_base": 241}
+    "/Textures/Objects/Tools/bucket.rsi": {"fill-3": 117}
+    "/Textures/Objects/Tools/cable-coils.rsi": {"coilex-30": 60, "coilhv-10": 164, "coilhv-30": 210}
+    "/Textures/Objects/Tools/crowbar.rsi": {"orange-storage": 68, "red-storage": 151, "storage": 253}
+    "/Textures/Objects/Tools/jaws_of_life.rsi": {"syn_jaws_cutter": 24, "syn_jaws_pry": 87}
+    "/Textures/Objects/Tools/screwdriver.rsi": {"screwdriver-screwybits": 15}
+    "/Textures/Objects/Tools/wirecutters.rsi": {"cutters-map": 8}
+    "/Textures/SS220/Objects/Consumable/Food/Baked/misc.rsi": {"waffles-soylent": 126}
+    "/Textures/SS220/Objects/Consumable/Food/bowl.rsi": {"olivier": 166}
+    "/Textures/SS220/Objects/Consumable/Food/meat.rsi": {"rabbit": 41, "rabbit_cooked": 89, "rabbit_dried": 242}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"mre-brownie-open": 185}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"arachnid_cutlet-cooked": 46, "moth": 212}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Cartons/mixed.rsi": {"icon": 18}
+    "/Textures/SS220/Objects/Misc/sec_tacmap_figurines.rsi": {"captain": 243}
+    "/Textures/SS220/Objects/Tools/CultYogg/cablecoils.rsi": {"coillv-10": 39, "coillv-30": 109, "coilmv-10": 177, "coilmv-30": 201}
+    "/Textures/SS220/Objects/Tools/Lighters/interdyne.rsi": {"top": 45}
+    "/Textures/SS220/Objects/Tools/Lighters/lighters.rsi": {"discount_icon_base": 225}
+    "/Textures/SS220/Objects/Tools/Lighters/zippo_lighters.rsi": {"zippo_copper_open": 124, "zippo_detective_icon_base": 159, "zippo_detective_open": 217}
+    "/Textures/SS220/Shitspawn/Structures/Machines/slot_machine.rsi": {"diamond": 130, "seven": 215}
+    "/Textures/SS220/Structures/Machines/grill_advanced.rsi": {"medium": 182}
+    "/Textures/SS220/Structures/Machines/photocopier.rsi": {"off": 72, "top_paper": 135, "top_powered": 205}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"can-connector": 92}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"cabinet": 100, "captains_paper": 229}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"minifreezer_open": 37, "paper": 131}
+    "/Textures/SS220/Structures/Storage/trash_bin.rsi": {"open": 66}
+    "/Textures/Structures/Machines/Anomaly/anomaly_vessel.rsi": {"anomaly-2": 21, "anomaly-3": 107, "panel": 198}
+    "/Textures/Structures/Machines/VendingMachines/cart.rsi": {"panel": 49}
+    "/Textures/Structures/Machines/VendingMachines/changs.rsi": {"panel": 27}
+    "/Textures/Structures/Machines/VendingMachines/cigs.rsi": {"panel": 141}
+    "/Textures/Structures/Machines/VendingMachines/coffee.rsi": {"off": 4, "panel": 97}
+    "/Textures/Structures/Machines/VendingMachines/random.rsi": {"snack": 99}
+    "/Textures/Structures/Machines/VendingMachines/theater.rsi": {"off": 65, "panel": 128}
+    "/Textures/Structures/Machines/bomb.rsi": {"training-bomb": 36, "training-bomb-wires": 105}
+    "/Textures/Structures/Machines/electric_grill.rsi": {"medium": 156}
+    "/Textures/Structures/Machines/fat_sucker.rsi": {"fat_door_on": 113}
+    "/Textures/Structures/Machines/holopad.rsi": {"unpowered": 149}
+    "/Textures/Structures/Machines/microwave.rsi": {"mwb": 56}
+    "/Textures/Structures/Machines/microwave_syndie.rsi": {"mwbloody1": 214}
+    "/Textures/Structures/Machines/parts.rsi": {"destroyed": 174}
+    "/Textures/Structures/Machines/server.rsi": {"server-on": 13, "server_o": 180, "variant-crew": 221, "variant-research": 244}
+    "/Textures/Structures/Machines/smartfridge.rsi": {"panel": 19, "smartfridge": 121, "smartfridge_door": 207}
+    "/Textures/Structures/Machines/techfab.rsi": {"med": 161, "panel": 223, "sci": 236, "sec": 250}
+    "/Textures/Structures/Machines/telecomms.rsi": {"telecom-stripe": 47, "variant-cargo": 188, "variant-common": 238, "variant-default": 246}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"invoice": 80}
+    "/Textures/Structures/Storage/Crates/coffin.rsi": {"open": 115}
+    "/Textures/Structures/Storage/Crates/lockbox.rsi": {"welded": 208}
+    "/Textures/Structures/Storage/Crates/toybox.rsi": {"invoice": 50, "paper": 193}
+    "/Textures/Structures/Storage/cabinets.rsi": {"tallcabinet-open": 22}
+    "/Textures/Structures/Storage/closet.rsi": {"blueshield": 6, "brigmedic": 157}
+    "/Textures/Structures/Storage/glassbox.rsi": {"glass-broken": 14, "glass-up": 85}
+    "/Textures/Structures/Storage/suit_storage.rsi": {"welded": 58}
+    "/Textures/Structures/Storage/tanks.rsi": {"highwatertank-2": 122, "watercooler": 239}
+    "/Textures/Structures/Storage/wall_locker.rsi": {"generic_door": 0}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"poster37_legit": 7, "poster38_contraband": 12, "poster38_legit": 20, "poster39_contraband": 26, "poster39_legit": 31, "poster3_contraband": 38, "poster3_legit": 43, "poster40_contraband": 48, "poster40_legit": 59, "poster41_contraband": 64, "poster41_legit": 73, "poster42_contraband": 79, "poster42_legit": 86, "poster43_contraband": 93, "poster43_legit": 98, "poster44_contraband": 106, "poster44_legit": 114, "poster45_contraband": 120, "poster45_legit": 129, "poster46_contraband": 136, "poster46_legit": 142, "poster47_contraband": 150, "poster47_legit": 158, "poster48_contraband": 162, "poster48_legit": 169, "poster49_legit": 176, "poster4_contraband": 181, "poster4_legit": 187, "poster50_contraband": 192, "poster50_legit": 200, "poster51_contraband": 209, "poster51_legit": 216, "poster52_contraband": 222, "poster52_legit": 230, "poster53_contraband": 233, "poster53_legit": 240, "poster54_contraband": 247, "poster54_legit": 252, "poster55_contraband": 255}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"mail": 5, "medbay": 23, "medium_biohazard": 28, "medium_blank": 32, "medium_cryogenics": 35, "medium_danger": 44, "medium_electrical": 51, "medium_explosives": 57, "medium_flammable": 67, "medium_magnetics": 75, "medium_radiation": 81, "medium_secure": 84, "medium_secure_red": 91, "memetic": 101, "monkey_painting": 108, "morgue": 116, "nanotrasen_sign1": 123, "nanotrasen_sign2": 132, "nanotrasen_sign3": 137, "nanotrasen_sign4": 144, "nanotrasen_sign5": 148, "news": 155, "nine": 163, "nosmoking": 168, "nosmoking2": 173, "ntmining": 183, "optical": 194, "oxidants": 199, "pods": 206, "psychology": 224, "radiation": 228, "reception": 234, "restroom": 237, "rnd": 245, "robo": 251}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals7
+  texture: /Textures/SS220/NormalMaps/StationProps/props_7.png
+  states:
+    "/Textures/Corvax/Objects/Misc/books.rsi": {"book_busido": 134}
+    "/Textures/Objects/Consumable/Drinks/bananahonkglass.rsi": {"icon": 146}
+    "/Textures/Objects/Consumable/Drinks/bottleofnothing.rsi": {"icon": 7}
+    "/Textures/Objects/Consumable/Drinks/bravebullglass.rsi": {"icon": 217}
+    "/Textures/Objects/Consumable/Drinks/champagneglass.rsi": {"icon_empty": 211}
+    "/Textures/Objects/Consumable/Drinks/devilskiss.rsi": {"icon": 234}
+    "/Textures/Objects/Consumable/Drinks/dr_gibb.rsi": {"icon": 75}
+    "/Textures/Objects/Consumable/Drinks/emeraldglass.rsi": {"icon": 231}
+    "/Textures/Objects/Consumable/Drinks/gildlagerbottle.rsi": {"icon": 96}
+    "/Textures/Objects/Consumable/Drinks/ginvodkaglass.rsi": {"icon": 190}
+    "/Textures/Objects/Consumable/Drinks/grenadinebottle.rsi": {"icon": 241}
+    "/Textures/Objects/Consumable/Drinks/lean.rsi": {"icon": 154}
+    "/Textures/Objects/Consumable/Drinks/lemon-lime-cranberry.rsi": {"icon": 223}
+    "/Textures/Objects/Consumable/Drinks/lemonadeglass.rsi": {"icon": 91}
+    "/Textures/Objects/Consumable/Drinks/milk.rsi": {"icon": 107}
+    "/Textures/Objects/Consumable/Drinks/mopwata.rsi": {"icon": 56}
+    "/Textures/Objects/Consumable/Drinks/moscowmule.rsi": {"icon": 252}
+    "/Textures/Objects/Consumable/Drinks/oatmilk.rsi": {"icon": 130}
+    "/Textures/Objects/Consumable/Drinks/pinacolada.rsi": {"icon": 36}
+    "/Textures/Objects/Consumable/Drinks/screwdriverglass.rsi": {"icon": 247}
+    "/Textures/Objects/Consumable/Drinks/shake-meat.rsi": {"icon": 244}
+    "/Textures/Objects/Consumable/Drinks/soymilk.rsi": {"icon": 166}
+    "/Textures/Objects/Consumable/Drinks/teapot.rsi": {"icon": 141}
+    "/Textures/Objects/Consumable/Drinks/tonic-bottle.rsi": {"icon": 208}
+    "/Textures/Objects/Consumable/Drinks/tonicglass.rsi": {"icon": 236}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"baguette-cotton": 95, "banana": 165, "banana-slice": 189}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"berry_delight_slice": 55, "birthday": 167, "birthday-slice": 204, "brain": 246}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"carp": 59, "carp-box": 145}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"cookie-oatmeal": 148, "cookie-raisin": 210}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"bananapie-slice": 74, "berryclafoutis": 106, "cherry": 183, "cocolava": 240}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"box": 80, "box-open": 112, "box1": 213, "box2": 251}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"bowl2": 43, "bungo": 143, "caesar": 207}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"bun": 173, "c": 233}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"bottle-open": 138, "bottle-vinegar": 216}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"cornuto": 35, "fruitsalad": 122, "jumbo": 222, "mime": 249}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"cheesewheel": 49, "chevredisk": 126, "chevrelog": 230}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"enchiladas": 90, "friedegg": 118, "fries": 224}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"bacon2-cooked": 2, "bear": 176, "bird": 193}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"packet": 26, "plate": 179, "spesslaw": 227}
+    "/Textures/Objects/Consumable/Food/plates.rsi": {"plate-small-trash": 12, "plate-trash": 162, "tin": 186, "tray": 254}
+    "/Textures/Objects/Consumable/Food/skewer.rsi": {"skewer-tomato": 170}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"chinese2": 71, "chips": 159, "chips-trash": 195}
+    "/Textures/Objects/Consumable/Food/taco.rsi": {"rattaco": 181}
+    "/Textures/Objects/Consumable/Smokeables/Cigarettes/paper.rsi": {"cigfilter": 168}
+    "/Textures/Objects/Consumable/Smokeables/Cigars/premium-case.rsi": {"closed": 198}
+    "/Textures/Objects/Fun/Instruments/bassguitar.rsi": {"icon": 60}
+    "/Textures/Objects/Fun/Instruments/gunpet.rsi": {"icon": 152}
+    "/Textures/Objects/Fun/Instruments/h_synthesizer.rsi": {"icon": 127}
+    "/Textures/Objects/Fun/Instruments/reversecymbal.rsi": {"icon": 3}
+    "/Textures/Objects/Fun/Instruments/rockguitar.rsi": {"icon": 119}
+    "/Textures/Objects/Fun/Instruments/trumpet.rsi": {"icon": 85}
+    "/Textures/Objects/Fun/Plushies/shark.rsi": {"blue": 81}
+    "/Textures/Objects/Fun/card_sword.rsi": {"icon": 214}
+    "/Textures/Objects/Fun/dice.rsi": {"d10_0": 177}
+    "/Textures/Objects/Fun/ducky.rsi": {"icon": 228}
+    "/Textures/Objects/Fun/glue.rsi": {"icon": 32}
+    "/Textures/Objects/Misc/Handy_Flags/NT_handy_flag.rsi": {"icon": 203}
+    "/Textures/Objects/Misc/Handy_Flags/blank_handy_flag.rsi": {"icon": 163}
+    "/Textures/Objects/Misc/fire_extinguisher.rsi": {"fire_extinguisher_closed": 205}
+    "/Textures/Objects/Misc/kudzuflower.rsi": {"kudzu_11": 255}
+    "/Textures/Objects/Misc/photograph.rsi": {"black": 192}
+    "/Textures/Objects/Specific/Cargo/mail_bag.rsi": {"icon": 187}
+    "/Textures/Objects/Specific/Chemistry/pills_canister.rsi": {"pill_canister": 157}
+    "/Textures/Objects/Specific/Chemistry/syringe.rsi": {"broken": 13}
+    "/Textures/Objects/Specific/Hydroponics/anomaly_berry.rsi": {"dead": 160}
+    "/Textures/Objects/Specific/Hydroponics/blue_pumpkin.rsi": {"dead": 229}
+    "/Textures/Objects/Specific/Hydroponics/corn.rsi": {"cob": 22}
+    "/Textures/Objects/Specific/Hydroponics/glasstle.rsi": {"dead": 220}
+    "/Textures/Objects/Specific/Hydroponics/lily.rsi": {"dead": 149}
+    "/Textures/Objects/Specific/Hydroponics/soybeans.rsi": {"dead": 123}
+    "/Textures/Objects/Specific/Janitorial/janitorial.rsi": {"mopbucket": 184}
+    "/Textures/Objects/Specific/Mech/honker_construction.rsi": {"honker_harness+o": 101}
+    "/Textures/Objects/Specific/Mech/ripley_construction.rsi": {"ripley_harness+o": 50}
+    "/Textures/Objects/Specific/Research/adminanomalyscanner.rsi": {"icon": 225}
+    "/Textures/Objects/Specific/Robotics/mmi.rsi": {"mmi_brain": 17}
+    "/Textures/Objects/Storage/boxes.rsi": {"box_of_doom": 5, "box_security": 52, "boxwide": 73, "boxwidetoy": 115, "circuit": 147, "clown": 158, "disk": 175, "emergencytank": 188, "encryptokey": 194, "envelope": 209, "evidence_markers": 221, "flashbang": 242}
+    "/Textures/Objects/Tanks/Jetpacks/void.rsi": {"icon": 113}
+    "/Textures/Objects/Tanks/emergency_red.rsi": {"icon": 174}
+    "/Textures/Objects/Tanks/plasma.rsi": {"icon": 239}
+    "/Textures/Objects/Tanks/red.rsi": {"icon": 27}
+    "/Textures/Objects/Tools/Lighters/lighters.rsi": {"zippo_engraved_open": 16, "zippo_icon_base": 48, "zippo_open": 54}
+    "/Textures/Objects/Tools/cable-coils.rsi": {"coillv-10": 11, "coillv-30": 42, "coilmv-10": 70, "coilmv-30": 79}
+    "/Textures/Objects/Tools/crowbar.rsi": {"yellow-storage": 25}
+    "/Textures/SS220/Objects/Consumable/Food/bowl.rsi": {"sawdustporridge": 21, "sawdustsoup": 133, "shchi": 238}
+    "/Textures/SS220/Objects/Consumable/Food/meat.rsi": {"rabbit_rotten": 156, "snake-grilled": 202, "spider-grilled": 243}
+    "/Textures/SS220/Objects/Consumable/Food/snacks.rsi": {"nutribrick": 65, "nutribrick-open": 151}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"moth-cooked": 31, "moth_cutlet": 100, "moth_cutlet-cooked": 219}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Cartons/black.rsi": {"icon": 200}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/purple_can.rsi": {"icon": 44}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/space-up.rsi": {"icon": 196}
+    "/Textures/SS220/Objects/Fun/cards.rsi": {"b10": 171}
+    "/Textures/SS220/Objects/Misc/manual.rsi": {"cqc": 180}
+    "/Textures/SS220/Objects/Specific/HookahElectric/hookah_electric.rsi": {"icon": 66}
+    "/Textures/SS220/Objects/Tanks/extended_plasma.rsi": {"icon": 139}
+    "/Textures/SS220/Objects/Tools/Lighters/lighters.rsi": {"icon_map": 64}
+    "/Textures/SS220/Objects/Tools/Lighters/zippo_lighters.rsi": {"zippo_engraved_open": 39, "zippo_icon_base": 89, "zippo_open": 105, "zippo_shield_icon_base": 111, "zippo_shield_open": 117, "zippo_ussp_icon_base": 132, "zippo_ussp_open": 137}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"can-open": 87, "captains_paper": 103, "frezon": 124, "frezon-1": 144, "green": 150, "green-1": 164, "greenys": 172, "greenys-1": 191, "grey": 199, "grey-1": 201, "invoice": 215, "orange": 232, "orange-1": 248}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"cardboard": 46, "cardboard_open": 68, "cargotechnician": 93, "ce": 121, "clown": 140, "cmo": 153, "deathsquad": 169, "fire": 185, "generic": 197, "generic_door": 206, "genpop": 212, "hop": 226, "hos": 237, "interdyne": 250, "invoice": 253}
+    "/Textures/SS220/Structures/Storage/mini_closet.rsi": {"welded": 29}
+    "/Textures/Structures/Machines/techfab.rsi": {"service": 8}
+    "/Textures/Structures/Machines/telecomms.rsi": {"variant-science": 19}
+    "/Textures/Structures/Storage/Crates/artifact.rsi": {"paper": 0, "welded": 77}
+    "/Textures/Structures/Storage/closet.rsi": {"cap": 20, "cardboard": 62, "cardboard_open": 109, "cardboard_special": 128, "cargo": 142, "ce": 155, "clown": 161, "cmo": 178, "eng": 182, "generic_door": 218, "hop": 235, "hos": 245}
+    "/Textures/Structures/Storage/tanks.rsi": {"watercooler-2-1": 40, "watertank": 83, "watertank-2": 98}
+    "/Textures/Structures/Wallmounts/posters.rsi": {"poster55_legit": 4, "poster56_contraband": 9, "poster56_legit": 15, "poster57_contraband": 18, "poster58_contraband": 24, "poster59_contraband": 30, "poster5_contraband": 34, "poster5_legit": 38, "poster60_contraband": 41, "poster61_contraband": 45, "poster62_contraband": 53, "poster63_contraband": 57, "poster64_contraband": 63, "poster65_contraband": 67, "poster66_contraband": 72, "poster6_contraband": 78, "poster6_legit": 84, "poster7_contraband": 88, "poster7_legit": 92, "poster8_contraband": 99, "poster8_legit": 102, "poster9_contraband": 108, "poster9_legit": 116, "poster_broken": 120, "salternmap": 131, "splitmap": 135, "waystationmap": 136}
+    "/Textures/Structures/Wallmounts/signs.rsi": {"salvage": 1, "sci": 6, "secure": 10, "securearea": 14, "seven": 23, "shock": 28, "six": 33, "small_secure": 37, "something-old1": 47, "something-old2": 51, "space": 58, "surgery": 61, "survival": 69, "three": 76, "toxins": 82, "two": 86, "vault": 94, "virology": 97, "vox": 104, "xenoarch": 110, "xenobio": 114, "zomlab": 125, "zumosplaque": 129}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals8
+  texture: /Textures/SS220/NormalMaps/StationProps/props_8.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/absinthebottle.rsi": {"icon": 29}
+    "/Textures/Objects/Consumable/Drinks/alebottle.rsi": {"icon": 107}
+    "/Textures/Objects/Consumable/Drinks/bacchusblessing.rsi": {"icon_empty": 76}
+    "/Textures/Objects/Consumable/Drinks/beer_can.rsi": {"icon": 96}
+    "/Textures/Objects/Consumable/Drinks/berryjuice.rsi": {"icon": 71}
+    "/Textures/Objects/Consumable/Drinks/budgetinsulsdrink.rsi": {"icon": 38}
+    "/Textures/Objects/Consumable/Drinks/cafe_latte.rsi": {"icon": 159}
+    "/Textures/Objects/Consumable/Drinks/cola.rsi": {"icon": 215}
+    "/Textures/Objects/Consumable/Drinks/cream.rsi": {"icon": 229}
+    "/Textures/Objects/Consumable/Drinks/demonsblood.rsi": {"icon_empty": 192}
+    "/Textures/Objects/Consumable/Drinks/empress75.rsi": {"icon": 152}
+    "/Textures/Objects/Consumable/Drinks/espressomartini.rsi": {"icon": 35}
+    "/Textures/Objects/Consumable/Drinks/flask.rsi": {"icon": 179}
+    "/Textures/Objects/Consumable/Drinks/flask_old.rsi": {"icon": 7}
+    "/Textures/Objects/Consumable/Drinks/gintonicglass.rsi": {"icon": 17}
+    "/Textures/Objects/Consumable/Drinks/glass_light_yellow.rsi": {"icon": 218}
+    "/Textures/Objects/Consumable/Drinks/golden_cup.rsi": {"icon": 155}
+    "/Textures/Objects/Consumable/Drinks/gsodaglass.rsi": {"icon": 239}
+    "/Textures/Objects/Consumable/Drinks/hippiesdelightglass.rsi": {"icon": 184}
+    "/Textures/Objects/Consumable/Drinks/iced_beerglass.rsi": {"icon": 121}
+    "/Textures/Objects/Consumable/Drinks/icedgreenteaglass.rsi": {"icon": 187}
+    "/Textures/Objects/Consumable/Drinks/icedteaglass.rsi": {"icon": 56}
+    "/Textures/Objects/Consumable/Drinks/irishcoffeeglass.rsi": {"icon": 196}
+    "/Textures/Objects/Consumable/Drinks/jar_what.rsi": {"icon": 74}
+    "/Textures/Objects/Consumable/Drinks/lemon-lime.rsi": {"icon": 202}
+    "/Textures/Objects/Consumable/Drinks/mayojito.rsi": {"icon": 189}
+    "/Textures/Objects/Consumable/Drinks/mojito.rsi": {"icon": 94}
+    "/Textures/Objects/Consumable/Drinks/mug.rsi": {"icon": 165}
+    "/Textures/Objects/Consumable/Drinks/nuclear_colaglass.rsi": {"fill-1": 40}
+    "/Textures/Objects/Consumable/Drinks/painkiller.rsi": {"icon": 168}
+    "/Textures/Objects/Consumable/Drinks/patronglass.rsi": {"icon": 22}
+    "/Textures/Objects/Consumable/Drinks/pitcher.rsi": {"icon": 102}
+    "/Textures/Objects/Consumable/Drinks/red_meadglass.rsi": {"icon": 120}
+    "/Textures/Objects/Consumable/Drinks/rootbeer.rsi": {"icon": 49}
+    "/Textures/Objects/Consumable/Drinks/rootbeerfloatglass.rsi": {"icon": 249}
+    "/Textures/Objects/Consumable/Drinks/royrogers.rsi": {"icon_empty": 19}
+    "/Textures/Objects/Consumable/Drinks/rumbottle.rsi": {"icon": 68}
+    "/Textures/Objects/Consumable/Drinks/sakebottle.rsi": {"icon": 233}
+    "/Textures/Objects/Consumable/Drinks/sbitenglass.rsi": {"icon": 220}
+    "/Textures/Objects/Consumable/Drinks/soy_latte.rsi": {"icon": 144}
+    "/Textures/Objects/Consumable/Drinks/space-up_bottle.rsi": {"icon": 171}
+    "/Textures/Objects/Consumable/Drinks/space-up_glass.rsi": {"icon": 109}
+    "/Textures/Objects/Consumable/Drinks/the_martinez.rsi": {"icon": 134}
+    "/Textures/Objects/Consumable/Drinks/vermouthbottle.rsi": {"icon": 53}
+    "/Textures/Objects/Consumable/Drinks/vermouthglass.rsi": {"icon": 112}
+    "/Textures/Objects/Consumable/Drinks/vodkabottle.rsi": {"icon": 51}
+    "/Textures/Objects/Consumable/Drinks/vodkatonicglass.rsi": {"icon": 243}
+    "/Textures/Objects/Consumable/Drinks/whiskeycolaglass.rsi": {"icon": 149}
+    "/Textures/Objects/Consumable/Drinks/whiskeysodaglass.rsi": {"icon": 182}
+    "/Textures/Objects/Consumable/Drinks/whiterussianglass.rsi": {"icon": 137}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"batard": 34, "buttered-toast": 122, "cornbread": 156, "cornbread-slice": 170, "cotton": 208, "cotton-slice": 242}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"brain-slice": 42, "carrot": 114, "carrot-slice": 154, "cheese": 193, "cheese-slice": 217, "christmas": 230}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"dink": 28, "dink-box": 48, "moth": 108, "moth-box": 162, "pizza-box": 225}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"chaos": 117, "choc": 148, "homer": 214}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"cookie-sugar": 11, "croissant": 50, "croissant-cotton": 106, "dumplings": 145, "grilled-cheese": 174, "grilled-cheese-cotton": 226, "muffin": 240}
+    "/Textures/Objects/Consumable/Food/Baked/nuggets.rsi": {"corgi": 16, "lizard": 73, "star": 90, "tendie": 136}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"gapple": 93, "grape": 133, "meat": 197, "mime": 223, "mimetart-slice": 250}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"box3": 45, "box4": 98, "cotton-pizza": 167, "cotton-slice": 176, "dank": 212, "dank-slice": 244}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"chili-clown": 6, "chili-cold": 81, "chili-hot": 111, "citrusdelight": 160, "clowntears": 183, "coleslaw": 216, "eden": 246}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"cat": 37, "cheese": 61, "chicken": 119, "clown": 158, "crab": 172, "custburg-bottom": 204, "custburg-filling": 248}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"popsicle": 58, "rainbow": 141, "sandwich": 178, "sandwich-strawberry": 206, "spacefreezy": 253}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"cloth-box": 1, "cornmeal": 88, "cornmeal-big": 104, "cornmeal-big_open": 129, "cornmealdough": 186, "cornmealdough-slice": 219, "cotton-dough": 252}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"fries-carrot": 23, "fries-cheesy": 85, "loadedbakedpotato": 95, "melonfruitbowl": 139, "milkape": 195, "mint": 221, "nachos": 238}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"bird-cooked": 25, "chicken-fried": 67, "chicken2-fried": 125, "clown": 143, "clump": 188, "corgi": 199, "crab": 234}
+    "/Textures/Objects/Consumable/Food/noodles.rsi": {"tomato": 31}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"chocolatebar": 21, "chocolatebar-open": 78, "chocolatebar-trash": 101, "cnds": 151, "cnds-trash": 191, "cookie_fortune": 201, "energybar": 228, "energybar-open": 255}
+    "/Textures/Objects/Consumable/Smokeables/Cigars/cigar.rsi": {"burnt-icon": 211}
+    "/Textures/Objects/Fun/Foam/foam_rifle.rsi": {"icon": 32}
+    "/Textures/Objects/Fun/Instruments/accordion.rsi": {"icon": 203}
+    "/Textures/Objects/Fun/Instruments/frenchhorn.rsi": {"icon": 123}
+    "/Textures/Objects/Fun/Instruments/harmonica.rsi": {"icon": 173}
+    "/Textures/Objects/Fun/Instruments/trombone.rsi": {"icon": 46}
+    "/Textures/Objects/Fun/Instruments/woodblock.rsi": {"icon": 146}
+    "/Textures/Objects/Fun/Plushies/expi.rsi": {"icon": 84}
+    "/Textures/Objects/Fun/bananiumhorn.rsi": {"icon": 130}
+    "/Textures/Objects/Fun/mech_figurines.rsi": {"deathripley": 115}
+    "/Textures/Objects/Fun/mrdips.rsi": {"icon": 231}
+    "/Textures/Objects/Fun/pai.rsi": {"golden-pai-base": 235}
+    "/Textures/Objects/Fun/whistles.rsi": {"sec": 62}
+    "/Textures/Objects/Fun/whoopie.rsi": {"icon": 142}
+    "/Textures/Objects/Misc/bedsheets.rsi": {"random_bedsheet": 180}
+    "/Textures/Objects/Misc/candles.rsi": {"candle-big": 200}
+    "/Textures/Objects/Misc/candy_bowl.rsi": {"candy_bowl0": 10}
+    "/Textures/Objects/Misc/cc-clipboard.rsi": {"clipboard": 66}
+    "/Textures/Objects/Misc/desk_bell.rsi": {"normal": 245}
+    "/Textures/Objects/Misc/diskcases.rsi": {"icon_base": 207}
+    "/Textures/Objects/Misc/module.rsi": {"abductor_mod": 118}
+    "/Textures/Objects/Misc/moproach_shoes.rsi": {"mopshoes": 194}
+    "/Textures/Objects/Misc/proximity_sensor.rsi": {"icon": 247}
+    "/Textures/Objects/Misc/qm_clipboard.rsi": {"qm_clipboard": 26}
+    "/Textures/Objects/Misc/rifle_stock.rsi": {"icon": 241}
+    "/Textures/Objects/Misc/stamps.rsi": {"stamp-cap": 126}
+    "/Textures/Objects/Specific/Hookah/hookah.rsi": {"icon": 198}
+    "/Textures/Objects/Specific/Hydroponics/cabbage.rsi": {"dead": 140}
+    "/Textures/Objects/Specific/Hydroponics/capfruit.rsi": {"dead": 224}
+    "/Textures/Objects/Specific/Hydroponics/grape.rsi": {"dead": 185}
+    "/Textures/Objects/Specific/Hydroponics/lemoon.rsi": {"dead": 89}
+    "/Textures/Objects/Specific/Hydroponics/lingzhi.rsi": {"dead": 132}
+    "/Textures/Objects/Specific/Hydroponics/meatwheat.rsi": {"dead": 82}
+    "/Textures/Objects/Specific/Hydroponics/mimana.rsi": {"dead": 205}
+    "/Textures/Objects/Specific/Hydroponics/nettle.rsi": {"dead": 222}
+    "/Textures/Objects/Specific/Hydroponics/pineapple.rsi": {"dead": 227}
+    "/Textures/Objects/Specific/Hydroponics/pumpkin.rsi": {"carved": 251}
+    "/Textures/Objects/Specific/Hydroponics/seeds.rsi": {"paper": 91}
+    "/Textures/Objects/Specific/Hydroponics/world_pea.rsi": {"dead": 43}
+    "/Textures/Objects/Specific/Library/Equipment/books_bag.rsi": {"icon": 175}
+    "/Textures/Objects/Specific/Mech/mecha_equipment.rsi": {"mecha_clamp": 213}
+    "/Textures/Objects/Specific/Research/anomalyscanner.rsi": {"icon": 237}
+    "/Textures/Objects/Specific/Research/researchdisk.rsi": {"icon": 254}
+    "/Textures/Objects/Specific/Robotics/silicon_storage_cube.rsi": {"xenoborg": 59}
+    "/Textures/Objects/Storage/boxes.rsi": {"forensic": 0, "france": 8, "headset": 33, "heart": 47, "holo": 57, "id": 60, "implant": 77, "inflatable": 80, "latex": 99, "lightmixed": 110, "magazine": 116, "mousetraps": 127, "pda": 135, "pillbox": 138, "shelltoy": 147, "stamp": 150, "sterile": 153, "tote-0": 164, "trashbag": 166, "trigger": 169}
+    "/Textures/Objects/Tanks/Jetpacks/mini.rsi": {"icon": 12}
+    "/Textures/Objects/Tanks/generic.rsi": {"icon": 128}
+    "/Textures/Objects/Tiles/web.rsi": {"icon": 157}
+    "/Textures/SS220/Objects/Consumable/Food/bowl.rsi": {"vinaigrette": 9}
+    "/Textures/SS220/Objects/Consumable/Food/meat.rsi": {"xeno-cooked": 70}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"resomi": 14, "resomi-cooked": 55, "resomi_cutlet": 100, "resomi_cutlet-cooked": 131, "tajaran": 181, "tajaran-cooked": 210, "tajaran_cutlet": 236}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Cartons/red.rsi": {"icon": 177}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/black.rsi": {"closed": 232}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/blue.rsi": {"closed": 4}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/green.rsi": {"closed": 64}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/syndicate.rsi": {"closed": 209}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/energy_drink.rsi": {"icon": 190}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/lemon-lime.rsi": {"icon": 15}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/shamblersjuice.rsi": {"icon": 79}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/space_mountain_wind.rsi": {"icon": 2}
+    "/Textures/SS220/Objects/Specific/HookahElectric/hookah_electric_hose.rsi": {"icon": 161}
+    "/Textures/SS220/Objects/Specific/Robotics/borgmodule.rsi": {"ClownMime": 163}
+    "/Textures/SS220/Objects/Tiles/kitchenred.rsi": {"kitchenred": 86}
+    "/Textures/SS220/Structures/Storage/canister.rsi": {"paper": 3, "red": 13, "red-1": 24, "redws": 30, "redws-1": 39, "water_vapor": 63, "water_vapor-1": 69, "yellow": 87, "yellow-1": 92}
+    "/Textures/SS220/Structures/Storage/closet.rsi": {"mime": 18, "miner": 27, "paper": 44, "qm": 54, "rd": 65, "scientist": 75, "security": 83, "syndicate": 97}
+    "/Textures/Structures/Storage/closet.rsi": {"hydro": 5, "med": 20, "mime": 36, "mining": 41, "qm": 52, "science": 72, "shotgun": 103, "shotguncase": 105, "shotguncase_door": 113, "ussp": 124}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals9
+  texture: /Textures/SS220/NormalMaps/StationProps/props_9.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/absintheglass.rsi": {"icon": 42}
+    "/Textures/Objects/Consumable/Drinks/aloe.rsi": {"icon": 113}
+    "/Textures/Objects/Consumable/Drinks/antifreeze.rsi": {"icon": 223}
+    "/Textures/Objects/Consumable/Drinks/bahama_mama.rsi": {"icon": 173}
+    "/Textures/Objects/Consumable/Drinks/barflask.rsi": {"icon": 187}
+    "/Textures/Objects/Consumable/Drinks/beer.rsi": {"icon": 76}
+    "/Textures/Objects/Consumable/Drinks/beerglass.rsi": {"icon": 199}
+    "/Textures/Objects/Consumable/Drinks/champagnebottle.rsi": {"icon": 164}
+    "/Textures/Objects/Consumable/Drinks/chocolateglass.rsi": {"icon": 184}
+    "/Textures/Objects/Consumable/Drinks/coffee.rsi": {"icon": 193}
+    "/Textures/Objects/Consumable/Drinks/coffeeglass.rsi": {"icon": 22}
+    "/Textures/Objects/Consumable/Drinks/coffeeliqueurglass.rsi": {"icon": 106}
+    "/Textures/Objects/Consumable/Drinks/cogchamp.rsi": {"icon_empty": 166}
+    "/Textures/Objects/Consumable/Drinks/colabottle.rsi": {"icon": 133}
+    "/Textures/Objects/Consumable/Drinks/driestmartiniglass.rsi": {"icon": 226}
+    "/Textures/Objects/Consumable/Drinks/eggnogglass.rsi": {"icon": 179}
+    "/Textures/Objects/Consumable/Drinks/fourteen_loko_glass.rsi": {"icon": 144}
+    "/Textures/Objects/Consumable/Drinks/ginfizzglass.rsi": {"icon": 14}
+    "/Textures/Objects/Consumable/Drinks/glass_brown2.rsi": {"icon": 75}
+    "/Textures/Objects/Consumable/Drinks/greenteaglass.rsi": {"icon": 148}
+    "/Textures/Objects/Consumable/Drinks/grenadineglass.rsi": {"icon": 50}
+    "/Textures/Objects/Consumable/Drinks/ice_tea_can.rsi": {"icon": 176}
+    "/Textures/Objects/Consumable/Drinks/icecreamglass.rsi": {"icon": 34}
+    "/Textures/Objects/Consumable/Drinks/icedcoffeeglass.rsi": {"icon": 18}
+    "/Textures/Objects/Consumable/Drinks/irishslammer.rsi": {"icon": 150}
+    "/Textures/Objects/Consumable/Drinks/lemonjuiceglass.rsi": {"icon": 181}
+    "/Textures/Objects/Consumable/Drinks/limejuice.rsi": {"icon": 111}
+    "/Textures/Objects/Consumable/Drinks/longislandicedteaglass.rsi": {"icon": 217}
+    "/Textures/Objects/Consumable/Drinks/manhattanglass.rsi": {"icon": 239}
+    "/Textures/Objects/Consumable/Drinks/manlydorfglass.rsi": {"icon": 232}
+    "/Textures/Objects/Consumable/Drinks/martiniglass.rsi": {"icon": 66}
+    "/Textures/Objects/Consumable/Drinks/milkshake.rsi": {"icon": 20}
+    "/Textures/Objects/Consumable/Drinks/moonshineglass.rsi": {"icon": 27}
+    "/Textures/Objects/Consumable/Drinks/mreflask.rsi": {"icon": 2}
+    "/Textures/Objects/Consumable/Drinks/neurotoxinglass.rsi": {"icon_empty": 228}
+    "/Textures/Objects/Consumable/Drinks/ntcahors.rsi": {"icon": 62}
+    "/Textures/Objects/Consumable/Drinks/orangejuice.rsi": {"icon": 234}
+    "/Textures/Objects/Consumable/Drinks/poisonberryjuice.rsi": {"icon": 208}
+    "/Textures/Objects/Consumable/Drinks/pwinebottle.rsi": {"icon": 23}
+    "/Textures/Objects/Consumable/Drinks/pwrgame.rsi": {"icon": 48}
+    "/Textures/Objects/Consumable/Drinks/robustnukie.rsi": {"icon": 140}
+    "/Textures/Objects/Consumable/Drinks/rubberneck.rsi": {"icon": 84}
+    "/Textures/Objects/Consumable/Drinks/shake-white.rsi": {"icon": 146}
+    "/Textures/Objects/Consumable/Drinks/shinyflask.rsi": {"icon": 230}
+    "/Textures/Objects/Consumable/Drinks/silencerglass.rsi": {"icon": 36}
+    "/Textures/Objects/Consumable/Drinks/snowwhite.rsi": {"icon": 222}
+    "/Textures/Objects/Consumable/Drinks/sodawater-bottle.rsi": {"icon": 55}
+    "/Textures/Objects/Consumable/Drinks/space_mountain_wind_bottle.rsi": {"icon": 117}
+    "/Textures/Objects/Consumable/Drinks/teaglass.rsi": {"icon": 72}
+    "/Textures/Objects/Consumable/Drinks/thesunalsorises.rsi": {"icon": 96}
+    "/Textures/Objects/Consumable/Drinks/tomatojuice.rsi": {"icon": 244}
+    "/Textures/Objects/Consumable/Drinks/tonic.rsi": {"icon": 123}
+    "/Textures/Objects/Consumable/Drinks/vacuumflask.rsi": {"icon": 64}
+    "/Textures/Objects/Consumable/Drinks/water.rsi": {"icon": 24}
+    "/Textures/Objects/Consumable/Drinks/waterbottle.rsi": {"icon": 174}
+    "/Textures/Objects/Consumable/Drinks/whiskeybottle.rsi": {"icon": 168}
+    "/Textures/Objects/Consumable/Drinks/whiskeyglass.rsi": {"icon": 74}
+    "/Textures/Objects/Consumable/Drinks/winebottle.rsi": {"icon": 120}
+    "/Textures/Objects/Consumable/Drinks/wineglass.rsi": {"icon": 162}
+    "/Textures/Objects/Consumable/Drinks/zombiecocktail.rsi": {"icon": 115}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"creamcheese": 19, "creamcheese-slice": 41, "crostini": 65, "crostini-cotton": 101, "french-toast": 116, "garlic-slice": 143, "jelly-toast": 180, "meat": 190, "meat-slice": 236, "mimana": 251}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"christmas-slice": 3, "clown": 39, "clown-slice": 70, "cotton": 105, "cotton-slice": 125, "lemoon-slice": 157, "plain": 183, "plain-slice": 211}
+    "/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi": {"spicy": 13, "spicy-box": 45, "stonk": 63, "stonk-box": 95, "teriyaki": 132, "teriyaki-box": 145}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"jelly-choc": 29, "jelly-homer": 99, "jelly-laugh": 112, "jelly-olive": 161, "jelly-slug": 253}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"muffin-banana": 15, "muffin-berry": 49, "muffin-bluecherry": 56, "onionrings": 153, "pancakes1": 177, "pancakes2": 194, "pancakes3": 221, "pancakes4": 245}
+    "/Textures/Objects/Consumable/Food/Baked/pie.rsi": {"plain": 9, "pumpkin": 149, "pumpkin-slice": 167, "xeno": 229}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"margherita-slice": 97, "meat": 134, "meat-slice": 135, "moldy-slice": 185, "mushroom": 198, "mushroom-slice": 224, "pineapple-slice": 254}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"escargot": 5, "eyeball": 51, "fill-3": 110, "fill-4": 137, "fruit": 207, "gumbo": 214, "herb": 243, "jungle": 255}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"custburg-top": 17, "fish": 37, "fivealarm": 58, "human": 88, "ian": 130, "mcguffin": 151, "mcrib": 172, "mime": 200, "mothroach": 218, "plain": 242}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"packet-bbq": 26, "packet-cornoil": 35, "packet-empty": 60, "packet-frostoil": 81, "packet-greygoo": 108, "packet-hotsauce": 147, "packet-ketchup": 182}
+    "/Textures/Objects/Consumable/Food/egg.rsi": {"eggshells": 28, "green": 69, "orange": 83, "purple": 122, "rainbow": 159, "red": 186, "white": 192, "yellow": 216}
+    "/Textures/Objects/Consumable/Food/frozen.rsi": {"stick": 25}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"cotton-dough-flat": 21, "cotton-dough-rope": 33, "cotton-dough-slice": 78, "croissant-raw": 93, "croissant-raw-cotton": 127, "dough": 165, "dough-pastry": 196, "dough-pastry-baked": 233, "dough-pie": 240}
+    "/Textures/Objects/Consumable/Food/meals.rsi": {"nachos-cuban": 47, "omelette": 80, "pigblanket": 103, "queso": 118, "ribs": 163, "saltysweet": 169, "sashimi": 209, "softtaco": 220, "yakiimo": 238}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"crab-cooked": 11, "cutlet": 53, "cutlet-cooked": 86, "dragon-cooked": 155, "dragoncutlet": 202, "dragoncutlet-cooked": 225}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"energybar-trash": 31, "fortune": 67, "mre-brownie": 92, "mre-brownie-open": 114, "mre-wrapper": 139, "nutribrick": 188, "nutribrick-open": 205, "pistachio": 227, "pistachio-trash": 247}
+    "/Textures/Objects/Consumable/Smokeables/Vapes/vape-standard.rsi": {"icon": 109}
+    "/Textures/Objects/Fun/Balls/magic9ball.rsi": {"icon": 152}
+    "/Textures/Objects/Fun/Darts/dartbox.rsi": {"icon": 8}
+    "/Textures/Objects/Fun/Instruments/blood_red_phone.rsi": {"icon": 0}
+    "/Textures/Objects/Fun/Instruments/glockenspiel.rsi": {"icon": 98}
+    "/Textures/Objects/Fun/Instruments/microphone.rsi": {"icon": 102}
+    "/Textures/Objects/Fun/Instruments/musicbox.rsi": {"icon": 100}
+    "/Textures/Objects/Fun/Instruments/otherinstruments.rsi": {"banana_phone": 126}
+    "/Textures/Objects/Fun/Instruments/recorder.rsi": {"icon": 201}
+    "/Textures/Objects/Fun/Instruments/saxophone.rsi": {"icon": 124}
+    "/Textures/Objects/Fun/candy_bucket.rsi": {"empty_icon": 131}
+    "/Textures/Objects/Fun/lube.rsi": {"icon": 71}
+    "/Textures/Objects/Fun/mrchips.rsi": {"icon": 52}
+    "/Textures/Objects/Fun/pequeno.rsi": {"base": 237}
+    "/Textures/Objects/Fun/plushielizard_jobs.rsi": {"atmospherictechnician": 213}
+    "/Textures/Objects/Fun/spectrallocator.rsi": {"icon": 121}
+    "/Textures/Objects/Misc/Handy_Flags/pirate_handy_flag.rsi": {"icon": 219}
+    "/Textures/Objects/Misc/Lights/lights.rsi": {"floodlight": 136}
+    "/Textures/Objects/Misc/ParcelWrap/paper_labels.rsi": {"bounty": 89}
+    "/Textures/Objects/Misc/ParcelWrap/parcel_wrap_trash.rsi": {"brown": 44}
+    "/Textures/Objects/Misc/books.rsi": {"book_icon": 248}
+    "/Textures/Objects/Misc/brbsign.rsi": {"icon": 156}
+    "/Textures/Objects/Misc/broken_bottle.rsi": {"icon": 30}
+    "/Textures/Objects/Misc/cd.rsi": {"icon": 107}
+    "/Textures/Objects/Misc/coins.rsi": {"coin_adamantine": 191}
+    "/Textures/Objects/Misc/flare.rsi": {"icon": 46}
+    "/Textures/Objects/Misc/handcuffs.rsi": {"handcuff": 189}
+    "/Textures/Objects/Misc/landmine.rsi": {"landmine": 61}
+    "/Textures/Objects/Misc/pens.rsi": {"luxury_pen": 212}
+    "/Textures/Objects/Misc/potatoai_chip.rsi": {"icon": 249}
+    "/Textures/Objects/Misc/sample_tubes.rsi": {"blank": 4}
+    "/Textures/Objects/Misc/skub.rsi": {"icon": 210}
+    "/Textures/Objects/Misc/spaceshroom.rsi": {"object": 6}
+    "/Textures/Objects/Misc/stock_parts.rsi": {"scan_module": 178}
+    "/Textures/Objects/Specific/Cargo/mailcart.rsi": {"icon": 79}
+    "/Textures/Objects/Specific/Chapel/bible.rsi": {"icon": 54}
+    "/Textures/Objects/Specific/Chemistry/bottle.rsi": {"bottle": 204}
+    "/Textures/Objects/Specific/Chemistry/chem_bag.rsi": {"icon": 38}
+    "/Textures/Objects/Specific/Chemistry/dropper.rsi": {"borgdropper": 94}
+    "/Textures/Objects/Specific/Chemistry/pills.rsi": {"pill": 104}
+    "/Textures/Objects/Specific/Detective/evidence_marker.rsi": {"eight": 77}
+    "/Textures/Objects/Specific/Hydroponics/Equipment/plant_bag.rsi": {"icon": 12}
+    "/Textures/Objects/Specific/Hydroponics/aloe.rsi": {"cream": 82}
+    "/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi": {"dead": 7}
+    "/Textures/Objects/Specific/Hydroponics/bungo.rsi": {"dead": 119}
+    "/Textures/Objects/Specific/Hydroponics/carrot.rsi": {"dead": 206}
+    "/Textures/Objects/Specific/Hydroponics/cocoa.rsi": {"dead": 138}
+    "/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi": {"dead": 59}
+    "/Textures/Objects/Specific/Hydroponics/onion.rsi": {"dead": 203}
+    "/Textures/Objects/Specific/Hydroponics/papercane.rsi": {"dead": 170}
+    "/Textures/Objects/Specific/Hydroponics/pea.rsi": {"dead": 10}
+    "/Textures/Objects/Specific/Hydroponics/potato.rsi": {"dead": 246}
+    "/Textures/Objects/Specific/Hydroponics/sugarcane.rsi": {"dead": 241}
+    "/Textures/Objects/Specific/Janitorial/trashbag.rsi": {"blue-icon-0": 85}
+    "/Textures/Objects/Specific/Kitchen/food_carts.rsi": {"icon-cold": 252}
+    "/Textures/Objects/Specific/Mining/ore_bag.rsi": {"icon": 171}
+    "/Textures/Objects/Specific/Robotics/cyborg_parts.rsi": {"borg_chest": 68}
+    "/Textures/Objects/Specific/Security/barrier.rsi": {"idle": 154}
+    "/Textures/Objects/Tanks/anesthetic.rsi": {"icon": 195}
+    "/Textures/Objects/Tanks/emergency_clown.rsi": {"icon": 87}
+    "/Textures/Objects/Tanks/emergency_double.rsi": {"icon": 128}
+    "/Textures/Objects/Tanks/oxygen.rsi": {"icon": 32}
+    "/Textures/SS220/Objects/Consumable/Food/species_meat.rsi": {"tajaran_cutlet-cooked": 1, "vox": 43, "vox-cooked": 73, "vox_cutlet": 90, "vox_cutlet-cooked": 129, "vulp": 141, "vulp-cooked": 175, "vulp_cutlet-cooked": 231}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/ice_tea_can.rsi": {"icon": 16}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/sodawater.rsi": {"icon": 91}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/starkist.rsi": {"icon": 215}
+    "/Textures/SS220/Objects/CultYogg/Botany/miko_trap_shroom.rsi": {"icon": 158}
+    "/Textures/SS220/Objects/Misc/fire_extinguisher_mini.rsi": {"fire_extinguisher_closed": 57}
+    "/Textures/SS220/Objects/Specific/Hydroponics/watermelondog.rsi": {"dead": 142}
+    "/Textures/SS220/Objects/Sponsor/Cigs/carton.rsi": {"closed": 197}
+    "/Textures/SS220/Objects/Sponsor/Cigs/cigar-floppa.rsi": {"burnt-icon": 40}
+    "/Textures/SS220/Objects/Sponsor/Drinks/champagnebottle_floppa.rsi": {"icon": 235}
+    "/Textures/SS220/Objects/Sponsor/floppa_box.rsi": {"floppa_box": 250}
+    "/Textures/SS220/Objects/Tiles/tile_tg.rsi": {"wood_black": 160}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals10
+  texture: /Textures/SS220/NormalMaps/StationProps/props_10.png
+  states:
+    "/Textures/Corvax/Objects/Consumable/Drinks/kvass.rsi": {"icon": 10}
+    "/Textures/Corvax/Objects/Misc/books.rsi": {"book_stationsagents": 244}
+    "/Textures/Objects/Consumable/Drinks/atomicbombglass.rsi": {"fill-2": 193}
+    "/Textures/Objects/Consumable/Drinks/bluehawaiian.rsi": {"icon": 34}
+    "/Textures/Objects/Consumable/Drinks/booger.rsi": {"icon": 49}
+    "/Textures/Objects/Consumable/Drinks/bottleofnothing.rsi": {"icon_open": 86}
+    "/Textures/Objects/Consumable/Drinks/cognacglass.rsi": {"icon": 5}
+    "/Textures/Objects/Consumable/Drinks/detflask.rsi": {"icon_open": 81}
+    "/Textures/Objects/Consumable/Drinks/dr_gibb_glass.rsi": {"icon": 60}
+    "/Textures/Objects/Consumable/Drinks/energy_drink.rsi": {"icon": 20}
+    "/Textures/Objects/Consumable/Drinks/erikasurprise.rsi": {"icon": 8}
+    "/Textures/Objects/Consumable/Drinks/gargleblasterglass.rsi": {"icon_empty": 48}
+    "/Textures/Objects/Consumable/Drinks/generic_jug.rsi": {"icon": 53}
+    "/Textures/Objects/Consumable/Drinks/ginbottle.rsi": {"icon": 16}
+    "/Textures/Objects/Consumable/Drinks/lemon-lime.rsi": {"icon_open": 184}
+    "/Textures/Objects/Consumable/Drinks/lemonjuice.rsi": {"icon": 27, "icon_open": 182}
+    "/Textures/Objects/Consumable/Drinks/lithiumflask.rsi": {"icon_open": 152}
+    "/Textures/Objects/Consumable/Drinks/milk.rsi": {"icon_open": 218}
+    "/Textures/Objects/Consumable/Drinks/ntcahors.rsi": {"icon_open": 93}
+    "/Textures/Objects/Consumable/Drinks/orangejuice.rsi": {"icon_open": 91}
+    "/Textures/Objects/Consumable/Drinks/rootbeer.rsi": {"icon_open": 231}
+    "/Textures/Objects/Consumable/Drinks/shake-robo.rsi": {"icon": 43}
+    "/Textures/Objects/Consumable/Drinks/sodawater.rsi": {"icon": 65}
+    "/Textures/Objects/Consumable/Drinks/space-up.rsi": {"icon_open": 139}
+    "/Textures/Objects/Consumable/Drinks/space-up_bottle.rsi": {"fill-1": 229}
+    "/Textures/Objects/Consumable/Drinks/space_mountain_wind.rsi": {"icon": 41}
+    "/Textures/Objects/Consumable/Drinks/space_mountain_wind_glass.rsi": {"icon": 7}
+    "/Textures/Objects/Consumable/Drinks/starkist.rsi": {"icon_open": 108}
+    "/Textures/Objects/Consumable/Drinks/tequillaglass.rsi": {"icon": 22}
+    "/Textures/Objects/Consumable/Drinks/tequillasunriseglass.rsi": {"icon": 39}
+    "/Textures/Objects/Consumable/Drinks/tomatojuice.rsi": {"icon_open": 150}
+    "/Textures/Objects/Consumable/Drinks/tonic.rsi": {"icon_open": 141}
+    "/Textures/Objects/Consumable/Drinks/toxinsspecialglass.rsi": {"icon_empty": 58}
+    "/Textures/Objects/Consumable/Drinks/vacuumflask.rsi": {"icon_open": 220}
+    "/Textures/Objects/Consumable/Drinks/watermelonglass.rsi": {"icon": 71}
+    "/Textures/Objects/Consumable/Drinks/winebottle.rsi": {"icon_open": 171}
+    "/Textures/Objects/Consumable/Food/Baked/bread.rsi": {"mimana-slice": 1, "moldy-slice": 17, "plain": 38, "plain-slice": 50, "sausage": 94, "sausage-slice": 102, "spidermeat": 127, "spidermeat-slice": 130, "tofu": 156, "tofu-slice": 174, "two-slice": 178, "xenomeat": 187, "xenomeat-slice": 192}
+    "/Textures/Objects/Consumable/Food/Baked/cake.rsi": {"pumpkinspice-slice": 61, "suppermatter": 110, "suppermatter-shard": 124, "trumpet": 142, "trumpet-slice": 145, "vanilla": 162, "vanilla-slice": 176}
+    "/Textures/Objects/Consumable/Food/Baked/donut.rsi": {"jelly-yellow": 11, "laugh": 24, "meat": 44, "olive": 64, "pink": 72, "plain": 133, "yellow": 169}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"pancakes5": 6, "pancakes6": 15, "pancakes7": 47, "pancakes8": 59, "pancakes9": 70, "pancakesbb1": 95, "pancakesbb2": 105, "pancakesbb3": 122, "pancakesbb4": 129, "pancakesbb5": 153, "pancakesbb6": 167, "pancakesbb7": 180, "pancakesbb8": 190, "pancakesbb9": 195, "pancakescc1": 200, "pancakescc2": 207, "pancakescc3": 214, "pancakescc4": 221, "pancakescc5": 225, "pancakescc6": 232, "pancakescc7": 236, "pancakescc8": 242, "pancakescc9": 247, "pretzel": 254}
+    "/Textures/Objects/Consumable/Food/Baked/pizza.rsi": {"sassysage": 30, "sassysage-slice": 40, "spicy-slice": 82, "uranium-pizza": 100, "uranium-slice": 109, "vegetable": 115, "vegetable-slice": 135, "worldpeas": 146, "worldpeas-slice": 170}
+    "/Textures/Objects/Consumable/Food/bowl.rsi": {"kimchi": 26, "meatball": 37, "miso": 56, "monkeydelight": 78, "mushroom": 90, "mystery": 101, "nettle": 121, "oatmeal": 132, "onion": 149, "redbeet": 165, "rice": 181, "rice-egg": 189, "rice-pork": 194, "rice-pudding": 203, "slime": 205, "stew": 211, "sweetpotato": 217, "valid": 234, "vegetable": 238, "wingfangchu": 243}
+    "/Textures/Objects/Consumable/Food/burger.rsi": {"rat": 28, "soylent": 33, "spell": 57, "superbite": 83, "tofu": 96, "x": 114}
+    "/Textures/Objects/Consumable/Food/condiments.rsi": {"packet-mustard": 13, "packet-pepper": 35, "packet-salt": 54, "packet-solid-2": 74, "packet-soysauce": 85, "packet-trans-2": 117, "shaker-empty": 138, "shaker-pepper": 151, "shaker-salt": 158}
+    "/Textures/Objects/Consumable/Food/ingredients.rsi": {"dough-rope": 4, "dough-slice": 21, "flour-big": 42, "flour-big_open": 52, "flour-small": 76, "mayo": 87, "mayo_open": 104, "oliveoil": 119, "rice-big": 164, "rice-big_open": 177, "rice-small": 188, "spice": 198, "sugar-big": 201, "sugar-big_open": 209, "sugar-small": 213, "tofu": 223, "tofu-slice": 227, "tortilladough": 230, "tortilladough-flat": 235, "tortilladough-slice": 241}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"fish": 9, "golem": 19, "goliath": 31, "goliath-cooked": 66, "lizard": 80, "lizard-cooked": 98, "meatball": 106, "meatball-cooked": 125, "patty": 140, "plain-cooked": 160, "plant": 183, "product-cooked": 185, "raw_patty": 197, "rouny": 202, "rouny-cooked": 208, "salami-slice": 216, "sausage": 219, "slime": 226, "snail": 228, "snail-cooked": 239, "snake": 245, "spider": 248, "spidercutlet": 250, "spidercutlet-cooked": 252, "spiderleg": 255}
+    "/Textures/Objects/Consumable/Food/snacks.rsi": {"popcorn": 3, "popcorn-trash": 23, "raisins": 45, "raisins-trash": 62, "ramen": 68, "semki": 92, "semki-trash": 112, "susjerky": 128, "susjerky-trash": 137, "syndicakes": 143, "syndicakes-trash": 172}
+    "/Textures/Objects/Fun/Darts/target.rsi": {"target_dart": 18}
+    "/Textures/Objects/Fun/Instruments/microphone.rsi": {"storage": 144}
+    "/Textures/Objects/Fun/Instruments/viola.rsi": {"icon": 14}
+    "/Textures/Objects/Fun/candy_bucket.rsi": {"full_icon": 253}
+    "/Textures/Objects/Fun/dice.rsi": {"d12_12": 222}
+    "/Textures/Objects/Fun/figurines.rsi": {"atmos": 69}
+    "/Textures/Objects/Fun/newton_cradle.rsi": {"icon-off": 73}
+    "/Textures/Objects/Fun/whistles.rsi": {"trench": 173}
+    "/Textures/Objects/Misc/6pack.rsi": {"6pack1": 75}
+    "/Textures/Objects/Misc/books.rsi": {"cover_base": 163}
+    "/Textures/Objects/Misc/cablecuffs.rsi": {"cuff": 55, "cuff-broken": 224}
+    "/Textures/Objects/Misc/fire_extinguisher.rsi": {"fire_extinguisher_open": 240}
+    "/Textures/Objects/Misc/monkeycube.rsi": {"box": 36, "box_kobold": 191}
+    "/Textures/Objects/Misc/plastic_clipboard.rsi": {"clipboard": 12}
+    "/Textures/Objects/Misc/reagent_fillings.rsi": {"pill": 249}
+    "/Textures/Objects/Misc/torch.rsi": {"icon": 2, "torch_nocloth": 84}
+    "/Textures/Objects/Specific/Chemistry/jug.rsi": {"fill-2": 123}
+    "/Textures/Objects/Specific/Detective/evidence_marker.rsi": {"five": 155}
+    "/Textures/Objects/Specific/Hookah/hookah_parts.rsi": {"flask": 29}
+    "/Textures/Objects/Specific/Hydroponics/apple.rsi": {"harvest": 168}
+    "/Textures/Objects/Specific/Hydroponics/blue_pumpkin.rsi": {"harvest": 175}
+    "/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi": {"harvest": 210}
+    "/Textures/Objects/Specific/Hydroponics/bungo.rsi": {"harvest": 79}
+    "/Textures/Objects/Specific/Hydroponics/cabbage.rsi": {"harvest": 233}
+    "/Textures/Objects/Specific/Hydroponics/chili.rsi": {"harvest": 88}
+    "/Textures/Objects/Specific/Hydroponics/chilly.rsi": {"harvest": 77}
+    "/Textures/Objects/Specific/Hydroponics/cocoa.rsi": {"harvest": 159}
+    "/Textures/Objects/Specific/Hydroponics/cotton.rsi": {"dead": 0}
+    "/Textures/Objects/Specific/Hydroponics/eggplant.rsi": {"harvest": 113}
+    "/Textures/Objects/Specific/Hydroponics/galaxythistle.rsi": {"harvest": 246}
+    "/Textures/Objects/Specific/Hydroponics/grape.rsi": {"harvest": 89}
+    "/Textures/Objects/Specific/Hydroponics/holymelon.rsi": {"harvest": 215}
+    "/Textures/Objects/Specific/Hydroponics/koibean.rsi": {"harvest": 212}
+    "/Textures/Objects/Specific/Hydroponics/laughin_pea.rsi": {"dead": 51}
+    "/Textures/Objects/Specific/Hydroponics/lime.rsi": {"harvest": 251}
+    "/Textures/Objects/Specific/Hydroponics/mimana.rsi": {"harvest": 166}
+    "/Textures/Objects/Specific/Hydroponics/potato.rsi": {"harvest": 111}
+    "/Textures/Objects/Specific/Hydroponics/pyrotton.rsi": {"harvest": 196}
+    "/Textures/Objects/Specific/Hydroponics/rice.rsi": {"harvest": 157}
+    "/Textures/Objects/Specific/Hydroponics/steelcap.rsi": {"harvest": 147}
+    "/Textures/Objects/Specific/Hydroponics/tea_plant.rsi": {"dried": 118}
+    "/Textures/Objects/Specific/Hydroponics/tomato.rsi": {"harvest": 120}
+    "/Textures/Objects/Specific/Hydroponics/watermelon.rsi": {"harvest": 126}
+    "/Textures/Objects/Specific/Hydroponics/wheat.rsi": {"harvest": 136}
+    "/Textures/Objects/Specific/Hydroponics/world_pea.rsi": {"harvest": 179}
+    "/Textures/Objects/Specific/Janitorial/soap.rsi": {"gibs-4": 154}
+    "/Textures/Objects/Specific/Janitorial/trashbag.rsi": {"icon-0": 97}
+    "/Textures/Objects/Specific/Kitchen/food_carts.rsi": {"icon-hot": 148}
+    "/Textures/Objects/Specific/Mech/mecha_equipment.rsi": {"mecha_clamp_small": 186}
+    "/Textures/Objects/Specific/Mech/ripley_construction.rsi": {"ripley_l_arm": 134}
+    "/Textures/Objects/Specific/Robotics/borgmodule.rsi": {"cargo": 67}
+    "/Textures/Objects/Tanks/emergency_extended.rsi": {"storage": 107}
+    "/Textures/Objects/Tanks/emergency_red.rsi": {"storage": 199}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/black.rsi": {"open": 103}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/blue.rsi": {"open": 204}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/green.rsi": {"open": 116}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/mixed.rsi": {"open": 161}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/red.rsi": {"open": 131}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/fourteen_loko.rsi": {"icon": 32}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/pwrgame.rsi": {"icon": 25}
+    "/Textures/SS220/Objects/Consumable/TrashDrinks/CrushedCans/tonic.rsi": {"icon": 63}
+    "/Textures/SS220/Objects/Misc/6pack.rsi": {"6pack1": 46}
+    "/Textures/SS220/Objects/Misc/manual.rsi": {"judo": 99}
+    "/Textures/SS220/Objects/Specific/Hydroponics/watermelondog.rsi": {"harvest": 206}
+    "/Textures/SS220/Objects/Sponsor/Drinks/champagnebottle_floppa.rsi": {"icon_open": 237}
+
+- type: spriteNormalAtlas
+  id: StationPropNormals11
+  texture: /Textures/SS220/NormalMaps/StationProps/props_11.png
+  states:
+    "/Textures/Objects/Consumable/Drinks/absintheglass.rsi": {"fill-1": 102}
+    "/Textures/Objects/Consumable/Drinks/acidspitglass.rsi": {"fill-2": 85}
+    "/Textures/Objects/Consumable/Drinks/barflask.rsi": {"icon_open": 58}
+    "/Textures/Objects/Consumable/Drinks/budgetinsulsdrink.rsi": {"fill-1": 80}
+    "/Textures/Objects/Consumable/Drinks/caipirinha.rsi": {"fill-1": 93}
+    "/Textures/Objects/Consumable/Drinks/champagnebottle.rsi": {"icon_open": 46}
+    "/Textures/Objects/Consumable/Drinks/coconutwater.rsi": {"icon_open": 53}
+    "/Textures/Objects/Consumable/Drinks/coffeeglass.rsi": {"fill-1": 76}
+    "/Textures/Objects/Consumable/Drinks/coffeeliqueurbottle.rsi": {"icon_open": 122}
+    "/Textures/Objects/Consumable/Drinks/cognacbottle.rsi": {"fill-1": 41}
+    "/Textures/Objects/Consumable/Drinks/cream.rsi": {"icon_open": 96}
+    "/Textures/Objects/Consumable/Drinks/dr_gibb.rsi": {"icon_open": 105}
+    "/Textures/Objects/Consumable/Drinks/eggnogglass.rsi": {"fill-1": 116}
+    "/Textures/Objects/Consumable/Drinks/energy_drink.rsi": {"icon_open": 29}
+    "/Textures/Objects/Consumable/Drinks/flask.rsi": {"icon_open": 68}
+    "/Textures/Objects/Consumable/Drinks/fourteen_loko.rsi": {"icon_open": 45}
+    "/Textures/Objects/Consumable/Drinks/greenteaglass.rsi": {"fill-1": 109}
+    "/Textures/Objects/Consumable/Drinks/hosflask.rsi": {"icon_open": 89}
+    "/Textures/Objects/Consumable/Drinks/ice_tea_can.rsi": {"icon_open": 17}
+    "/Textures/Objects/Consumable/Drinks/jar.rsi": {"fill-1": 37}
+    "/Textures/Objects/Consumable/Drinks/lemon-lime-cranberry.rsi": {"icon_open": 62}
+    "/Textures/Objects/Consumable/Drinks/mopwata.rsi": {"fill-1": 21}
+    "/Textures/Objects/Consumable/Drinks/mreflask.rsi": {"icon_open": 90}
+    "/Textures/Objects/Consumable/Drinks/nuclear_colaglass.rsi": {"fill-2": 26}
+    "/Textures/Objects/Consumable/Drinks/pineapplejuice.rsi": {"icon_open": 92}
+    "/Textures/Objects/Consumable/Drinks/purple_can.rsi": {"icon_open": 117}
+    "/Textures/Objects/Consumable/Drinks/pwinebottle.rsi": {"icon_open": 66}
+    "/Textures/Objects/Consumable/Drinks/robustnukie.rsi": {"icon_open": 78}
+    "/Textures/Objects/Consumable/Drinks/sakebottle.rsi": {"icon_open": 10}
+    "/Textures/Objects/Consumable/Drinks/shamblersjuice.rsi": {"icon_open": 39}
+    "/Textures/Objects/Consumable/Drinks/shinyflask.rsi": {"icon_open": 47}
+    "/Textures/Objects/Consumable/Drinks/sodawater.rsi": {"icon_open": 126}
+    "/Textures/Objects/Consumable/Drinks/syndicatebomb.rsi": {"fill-1": 60}
+    "/Textures/Objects/Consumable/Drinks/tequillabottle.rsi": {"fill-1": 67}
+    "/Textures/Objects/Consumable/Drinks/xenobasher.rsi": {"fill-1": 1}
+    "/Textures/Objects/Consumable/Food/Baked/misc.rsi": {"waffles": 3, "waffles-soy": 9, "waffles-soylent": 12}
+    "/Textures/Objects/Consumable/Food/meat.rsi": {"spiderleg-cooked": 2, "tomato": 5, "xeno": 6, "xenocutlet": 7, "xenocutlet-cooked": 11}
+    "/Textures/Objects/Consumable/Smokeables/Cigarettes/Packs/black.rsi": {"open": 104}
+    "/Textures/Objects/Fun/Instruments/h_synthesizer.rsi": {"supersynth": 24}
+    "/Textures/Objects/Fun/Instruments/structureinstruments.rsi": {"daw-base": 111}
+    "/Textures/Objects/Fun/Plushies/shark.rsi": {"grey": 73}
+    "/Textures/Objects/Fun/caps.rsi": {"icon": 25}
+    "/Textures/Objects/Fun/figurines.rsi": {"bartender": 113}
+    "/Textures/Objects/Fun/glue.rsi": {"icon_open": 4}
+    "/Textures/Objects/Fun/lube.rsi": {"icon_open": 51}
+    "/Textures/Objects/Fun/mech_figurines.rsi": {"durand": 120}
+    "/Textures/Objects/Fun/pai.rsi": {"pai-base": 23}
+    "/Textures/Objects/Fun/plushielizard_jobs.rsi": {"bartender": 83}
+    "/Textures/Objects/Misc/6pack.rsi": {"6pack2": 86}
+    "/Textures/Objects/Misc/Lights/lampint.rsi": {"lamp-int": 123}
+    "/Textures/Objects/Misc/Lights/lights.rsi": {"floodlight-broken": 108}
+    "/Textures/Objects/Misc/ParcelWrap/paper_labels.rsi": {"captains_paper": 42}
+    "/Textures/Objects/Misc/bedsheets.rsi": {"sheetNT": 30}
+    "/Textures/Objects/Misc/cc-clipboard.rsi": {"clipboard_over": 13}
+    "/Textures/Objects/Misc/chopstick.rsi": {"paired": 40}
+    "/Textures/Objects/Misc/coins.rsi": {"coin_diamond": 50}
+    "/Textures/Objects/Misc/folders.rsi": {"folder-centcomm": 115}
+    "/Textures/Objects/Misc/inflatable_wall.rsi": {"item_wall": 52}
+    "/Textures/Objects/Misc/module.rsi": {"airalarm_electronics": 43}
+    "/Textures/Objects/Misc/pens.rsi": {"overpriced_pen": 87}
+    "/Textures/Objects/Misc/sample_tubes.rsi": {"energy": 94}
+    "/Textures/Objects/Misc/spaceshroom.rsi": {"spaceshroom_cooked": 101}
+    "/Textures/Objects/Misc/stamps.rsi": {"stamp-ce": 77}
+    "/Textures/Objects/Misc/utensils.rsi": {"fork": 98}
+    "/Textures/Objects/Misc/zipties.rsi": {"cuff-broken": 103}
+    "/Textures/Objects/Specific/Cargo/mail.rsi": {"bomb": 16}
+    "/Textures/Objects/Specific/Chemistry/dropper.rsi": {"dropper": 107}
+    "/Textures/Objects/Specific/Hydroponics/aloe.rsi": {"dead": 31}
+    "/Textures/Objects/Specific/Hydroponics/ambrosia_deus.rsi": {"produce": 18}
+    "/Textures/Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi": {"harvest": 70}
+    "/Textures/Objects/Specific/Hydroponics/banana.rsi": {"dead": 14}
+    "/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi": {"harvest": 99}
+    "/Textures/Objects/Specific/Hydroponics/bloonion.rsi": {"harvest": 59}
+    "/Textures/Objects/Specific/Hydroponics/capfruit.rsi": {"harvest": 63}
+    "/Textures/Objects/Specific/Hydroponics/cherry.rsi": {"harvest": 33}
+    "/Textures/Objects/Specific/Hydroponics/cotton.rsi": {"harvest": 57}
+    "/Textures/Objects/Specific/Hydroponics/eggy.rsi": {"harvest": 56}
+    "/Textures/Objects/Specific/Hydroponics/extradimensional_orange.rsi": {"harvest": 15}
+    "/Textures/Objects/Specific/Hydroponics/garlic.rsi": {"harvest": 69}
+    "/Textures/Objects/Specific/Hydroponics/gatfruit.rsi": {"harvest": 125}
+    "/Textures/Objects/Specific/Hydroponics/glasstle.rsi": {"harvest": 95}
+    "/Textures/Objects/Specific/Hydroponics/golden_apple.rsi": {"harvest": 88}
+    "/Textures/Objects/Specific/Hydroponics/lemon.rsi": {"harvest": 65}
+    "/Textures/Objects/Specific/Hydroponics/lemoon.rsi": {"harvest": 32}
+    "/Textures/Objects/Specific/Hydroponics/lily.rsi": {"harvest": 124}
+    "/Textures/Objects/Specific/Hydroponics/meatwheat.rsi": {"harvest": 84}
+    "/Textures/Objects/Specific/Hydroponics/nettle.rsi": {"harvest": 8}
+    "/Textures/Objects/Specific/Hydroponics/oat.rsi": {"harvest": 100}
+    "/Textures/Objects/Specific/Hydroponics/onion.rsi": {"harvest": 79}
+    "/Textures/Objects/Specific/Hydroponics/onion_red.rsi": {"harvest": 72}
+    "/Textures/Objects/Specific/Hydroponics/papercane.rsi": {"harvest": 38}
+    "/Textures/Objects/Specific/Hydroponics/pineapple.rsi": {"harvest": 55}
+    "/Textures/Objects/Specific/Hydroponics/poppy.rsi": {"harvest": 81}
+    "/Textures/Objects/Specific/Hydroponics/rainbow_cannabis.rsi": {"dried": 19}
+    "/Textures/Objects/Specific/Hydroponics/seeds.rsi": {"produce": 75}
+    "/Textures/Objects/Specific/Hydroponics/spacemans_trumpet.rsi": {"harvest": 110}
+    "/Textures/Objects/Specific/Hydroponics/sugarcane.rsi": {"harvest": 28}
+    "/Textures/Objects/Specific/Hydroponics/tobacco.rsi": {"dried": 82}
+    "/Textures/Objects/Specific/Hydroponics/tomatokiller.rsi": {"harvest": 22}
+    "/Textures/Objects/Specific/Hydroponics/towercap.rsi": {"harvest": 44}
+    "/Textures/Objects/Specific/Janitorial/janitorial.rsi": {"mopbucket_cube": 20}
+    "/Textures/Objects/Specific/Janitorial/mop.rsi": {"fill-2": 106}
+    "/Textures/Objects/Specific/Mech/honker_construction.rsi": {"honker_l_arm": 0}
+    "/Textures/Objects/Specific/Mining/mineral_scanner.rsi": {"adv": 49}
+    "/Textures/Objects/Specific/Robotics/cyborg_parts.rsi": {"borg_head": 71}
+    "/Textures/Objects/Specific/Robotics/mmi.rsi": {"mmi_icon": 121}
+    "/Textures/Objects/Specific/Security/target.rsi": {"target_f": 64}
+    "/Textures/Objects/Tanks/emergency.rsi": {"storage": 35}
+    "/Textures/Objects/Tanks/emergency_clown.rsi": {"storage": 61}
+    "/Textures/Objects/Tanks/emergency_double.rsi": {"storage": 48}
+    "/Textures/Objects/Tanks/emergency_double_red.rsi": {"storage": 74}
+    "/Textures/Objects/Tanks/emergency_extended_red.rsi": {"storage": 114}
+    "/Textures/SS220/Objects/Consumable/Smokeables/Cigarettes/Packs/syndicate.rsi": {"open": 118}
+    "/Textures/SS220/Objects/CultYogg/Botany/miko_trap_shroom.rsi": {"dead": 27}
+    "/Textures/SS220/Objects/Misc/6pack.rsi": {"6pack2": 119}
+    "/Textures/SS220/Objects/Misc/fire_extinguisher_mini.rsi": {"fire_extinguisher_open": 34}
+    "/Textures/SS220/Objects/Misc/sec_tacmap_figurines.rsi": {"clown": 91}
+    "/Textures/SS220/Objects/Specific/HookahElectric/hookah_electric.rsi": {"left-hose": 97}
+    "/Textures/SS220/Objects/Specific/Robotics/borgmodule.rsi": {"icon-ClownMime": 112}
+    "/Textures/SS220/Objects/Sponsor/Drinks/6pack.rsi": {"6pack2": 36}
+    "/Textures/SS220/Objects/Tiles/tile_tg.rsi": {"wood_dark": 54}

@@ -9,3 +9,7 @@ The server's NTTS provider sends a phrase to the loopback service, not to each l
 - The local model accepts one active inference call at a time; matching requests share the result. There are at most 16 distinct pending phrases and a 16 MiB / 256-entry raw-response cache. The game also bounds its per-provider RAM cache to 32 MiB and the provider's configured number of entries.
 
 From this directory: `python -B -m unittest -v test_xtts_runtime` runs the catalog, Flask request, queue and cache tests with generated fixtures.
+
+### Long messages
+
+Game TTS limits default to disabled ("tts.max_char_message" and "tts.max_char_announce_message" = 0). The game's own chat limits still apply. Local XTTS accepts GET and POST form requests to /tts/; long phrases are synthesized in bounded segments and returned as one audio clip. Requests retain a 64 KiB transport limit and the existing queue/audio-cache bounds.

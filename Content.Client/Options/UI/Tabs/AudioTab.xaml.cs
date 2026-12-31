@@ -68,6 +68,7 @@ public sealed partial class AudioTab : Control
 
         Control.AddOptionCheckBox(CCVars.LobbyMusicEnabled, LobbyMusicCheckBox);
         Control.AddOptionCheckBox(CCVars220.StationAcoustics, StationAcousticsCheckBox); // SS220-acoustics
+        Control.AddOptionPercentSlider(CCVars220.StationEchoMultiplier, StationEchoMultiplierSlider, 0f, 2f);
         Control.AddOptionCheckBox(CCVars.RestartSoundsEnabled, RestartSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.AdminSoundsEnabled, AdminSoundsCheckBox);

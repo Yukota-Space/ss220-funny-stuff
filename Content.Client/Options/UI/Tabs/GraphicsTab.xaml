@@ -19,6 +19,7 @@
                 <CheckBox Name="FloorReflectionsCheckBox" Text="{Loc 'ui-options-floor-reflections'}" ToolTip="{Loc 'ui-options-floor-reflections-tooltip'}" /> <!-- SS220-floor-reflections -->
                 <ui:OptionSlider Name="FloorReflectionIntensitySlider" Title="{Loc 'ui-options-floor-reflection-intensity'}" /> <!-- SS220-floor-reflections -->
                 <CheckBox Name="HairPhysicsCheckBox" Text="{Loc 'ui-options-hair-physics'}" ToolTip="{Loc 'ui-options-hair-physics-tooltip'}" /> <!-- SS220-hair-physics -->
+                <CheckBox Name="BloodVisualsCheckBox" Text="{Loc 'ui-options-blood-visuals'}" ToolTip="{Loc 'ui-options-blood-visuals-tooltip'}" />
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
                 <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />

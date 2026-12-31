@@ -1,3 +1,5 @@
+import io
+import struct
 import tempfile
 import unittest
 import wave
@@ -5,8 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Event
 
-from xtts_runtime import PhraseScheduler, QueueFull, VoiceCatalog
-from xtts_server import create_app
+from xtts_runtime import PhraseScheduler, QueueFull, VoiceCatalog, split_speech
+from xtts_server import create_app, render_speech
 
 
 def clip(path, sample):
@@ -49,17 +51,67 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(len(catalog["revision"]), 64)
             for voice in ("missing", "../guest", ""):
                 self.assertEqual(http.get("/tts/", query_string={"speaker": voice, "text": "hello"}).status_code, 404)
-            for text, ext in (("", "ogg"), ("hi", "zip"), ("x" * 2001, "wav")):
+            for text, ext in (("", "ogg"), ("hi", "zip")):
                 self.assertEqual(http.get("/tts/", query_string={"text": text, "ext": ext}).status_code, 400)
             for _ in range(3):
                 r = http.get("/tts/", query_string={"speaker": "guest", "text": "hello", "ext": "ogg"})
                 self.assertEqual((r.status_code, r.content_type, r.data), (200, "audio/ogg", b"fake audio"))
             self.assertEqual(generated, [("hello", "guest", "ogg")])
 
+    def test_long_message_and_post_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            clip(folder / "default.wav", 10)
+            generated = []
+            def render(text, path, ext):
+                generated.append(text)
+                return b"full audio"
+
+            http = create_app(render, folder).test_client()
+            text = "test sentence. " * 180 + "last words"
+            payload = {"text": text, "ext": "ogg"}
+            self.assertEqual(http.post("/tts/", data=payload).status_code, 200)
+            self.assertEqual(http.get("/tts/", query_string=payload).status_code, 200)
+            self.assertEqual(generated, [text])
+            self.assertEqual(http.post("/tts/", data={"text": "x" * 70000}).status_code, 413)
+
     def test_disk_references_in_this_checkout(self):
         voices, _ = VoiceCatalog(Path(__file__).with_name("voices"), "fixture").snapshot()
         self.assertIn("default", voices)
         self.assertEqual(set(voices), {p.stem for p in Path(__file__).with_name("voices").glob("*.wav")})
+
+
+class SpeechSplitTests(unittest.TestCase):
+    def test_long_text_has_no_missing_nonspace_characters(self):
+        for text in ("One sentence. " * 200 + "final", "x" * 3001, "abc def ghi " * 500, "привет мир! " * 300):
+            chunks = list(split_speech(text))
+            self.assertGreater(len(chunks), 1)
+            self.assertTrue(all(0 < len(chunk) <= 150 for chunk in chunks))
+            self.assertEqual("".join("".join(chunks).split()), "".join(text.split()))
+
+    def test_rendered_segments_join_in_order(self):
+        text = "One sentence. " * 120 + "last"
+        chunks = list(split_speech(text))
+        spoken = []
+
+        def synthesize(chunk, path):
+            spoken.append(chunk)
+            return [len(spoken) / 100.0] * 100
+
+        audio = render_speech(text, None, "wav", synthesize)
+        with wave.open(io.BytesIO(audio), "rb") as result:
+            self.assertEqual(result.getframerate(), 24000)
+            self.assertEqual(result.getnchannels(), 1)
+            self.assertEqual(result.getnframes(), len(chunks) * 100 + (len(chunks) - 1) * 1920)
+            samples = struct.unpack("<" + "h" * result.getnframes(), result.readframes(result.getnframes()))
+            self.assertLess(samples[0], samples[2020])
+            self.assertEqual(samples[100:2020], (0,) * 1920)
+
+        self.assertEqual(spoken, chunks)
+
+    def test_short_text_and_empty_text(self):
+        self.assertEqual(list(split_speech(" hello, world! ")), ["hello, world!"])
+        self.assertEqual(list(split_speech("  ")), [])
 
 
 class SchedulerTests(unittest.TestCase):

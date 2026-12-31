@@ -24,8 +24,7 @@ public sealed class StationMusicSystem : EntitySystem
     {
         public StationMusicPlayback State = message.State;
         public NetCoordinates Location = message.Coordinates;
-        public byte[]? Incoming = new byte[message.Size];
-        public int Next;
+        public StationMusicBuffer? Incoming = new(message.Size);
         public AudioStream? Stream;
         public EntityUid? Audio;
         public int AppliedRevision;
@@ -73,7 +72,9 @@ public sealed class StationMusicSystem : EntitySystem
             if (_uploadJukebox != msg.Jukebox)
                 return;
             _pending = msg.Result == StationMusicResult.Encoding;
-            if (!_pending)
+            if (_pending)
+                _deadline = _time.RealTime + TimeSpan.FromSeconds(60);
+            else if (msg.Result != StationMusicResult.UploadInterrupted && msg.Result != StationMusicResult.Timeout)
                 _selected = null;
             SetStatus(msg.Result);
         });
@@ -189,30 +190,28 @@ public sealed class StationMusicSystem : EntitySystem
             _tracks.Count >= StationMusicLimits.Active || _tracks.ContainsKey(msg.State.Id))
             return;
         _tracks.Add(msg.State.Id, new Track(msg));
+        RaiseNetworkEvent(new StationMusicReady(msg.State.Id));
     }
 
     private void OnPart(StationMusicPart msg)
     {
         if (!_tracks.TryGetValue(msg.Id, out var track) || track.Incoming is not { } data)
             return;
-        if (msg.Bytes == null || msg.Offset != track.Next ||
-            msg.Bytes.Length != Math.Min(StationMusicLimits.Chunk, data.Length - track.Next))
+        if (data.Accept(msg.Offset, msg.Bytes, data.Data.Length) == ChunkReceipt.Invalid)
         {
             Log.Warning($"Jukebox MP3 download sequence invalid: track {msg.Id}");
             if (_uploadJukebox == track.State.Jukebox)
                 SetStatus(StationMusicResult.UploadInterrupted);
             _tracks.Remove(msg.Id); Release(track); return;
         }
-        msg.Bytes.CopyTo(data, track.Next);
-        track.Next += msg.Bytes.Length;
-        if (track.Next != data.Length)
+        if (!data.Complete)
             return;
         track.Incoming = null;
         try
         {
-            if (StationMusicFile.BroadcastDuration(data) is <= 0 or > StationMusicLimits.Seconds)
+            if (StationMusicFile.BroadcastDuration(data.Data) is <= 0 or > StationMusicLimits.Seconds)
                 throw new InvalidOperationException();
-            using var input = new MemoryStream(data, writable: false);
+            using var input = new MemoryStream(data.Data, writable: false);
             track.Stream = _manager.LoadAudioOggVorbis(input);
         }
         catch (Exception ex)
@@ -230,7 +229,6 @@ public sealed class StationMusicSystem : EntitySystem
         if (_pending && _time.RealTime >= _deadline)
         {
             _pending = false;
-            _selected = null;
             SetStatus(StationMusicResult.Timeout);
         }
 

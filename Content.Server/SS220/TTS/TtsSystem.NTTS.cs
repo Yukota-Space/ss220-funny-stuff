@@ -33,6 +33,7 @@ public partial class TtsSystem
 
         public TtsNTTSHandler(TtsSystem ttsSystem, IConfigurationManager cfg) : base(ttsSystem, cfg)
         {
+            _httpClient.Timeout = Timeout.InfiniteTimeSpan;
             _diskCache = new TtsDiskCache(ttsSystem._resources, cfg, Log);
             ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSApiUrl, v => _apiUrl = v, true);
             ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSApiToken, v =>
@@ -92,30 +93,32 @@ public partial class TtsSystem
             var reqTime = DateTime.UtcNow;
             try
             {
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(TtsSystem._requestTimeout));
+                var localXtts = IsHttpEndpoint(address, out var endpoint) && endpoint.IsLoopback &&
+                    endpoint.AbsolutePath.TrimEnd('/') == "/tts";
+                var timeoutMultiplier = localXtts ? Math.Clamp(Math.Ceiling(text.Length / 150d), 1d, 12d) : 1d;
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(TtsSystem._requestTimeout * timeoutMultiplier));
 
-                var requestUrl = address + ToQueryString(new NameValueCollection() {
-                        { "speaker", speaker },
-                        { "text", text },
-                        { "ext", AudioFileExtension }
-                    });
+                var query = new NameValueCollection
+                {
+                    { "speaker", speaker },
+                    { "text", text },
+                    { "ext", AudioFileExtension }
+                };
 
                 if (!TtsSystem._useFFMpegProcessing && kind == TtsKind.Radio)
-                {
-                    requestUrl += "&effect=radio";
-                }
+                    query.Add("effect", "radio");
+                else if (kind == TtsKind.Announce || (!TtsSystem._useFFMpegProcessing && kind == TtsKind.Telepathy))
+                    query.Add("effect", "announce");
 
-                if (kind == TtsKind.Announce)
-                {
-                    requestUrl += "&effect=announce";
-                }
-
-                if (!TtsSystem._useFFMpegProcessing && kind == TtsKind.Telepathy)
-                {
-                    requestUrl += "&effect=announce";
-                }
-
-                using var httpRequest = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+                var requestUrl = address + ToQueryString(query);
+                var usePost = localXtts && (requestUrl.Length > 4096 || text.Length > 2000);
+                using var httpRequest = usePost
+                    ? new HttpRequestMessage(HttpMethod.Post, address)
+                    {
+                        Content = new FormUrlEncodedContent(System.Linq.Enumerable.Select(query.AllKeys,
+                            key => new KeyValuePair<string, string>(key!, query[key!]!)))
+                    }
+                    : new HttpRequestMessage(HttpMethod.Get, requestUrl);
                 using var httpResponse = await _httpClient.SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cts.Token);
                 if (!httpResponse.IsSuccessStatusCode)
                 {

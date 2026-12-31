@@ -82,6 +82,29 @@ class VoiceCatalog:
             return self._voices, self._revision
 
 
+def split_speech(text, limit=150):
+    """Split long utterances without dropping words or punctuation."""
+    if limit < 1:
+        raise ValueError("Speech chunk size must be positive")
+
+    start = 0
+    while start < len(text):
+        end = min(start + limit, len(text))
+        if end < len(text):
+            sentence = max(text.rfind(mark, start, end) for mark in ".!?;…")
+            if sentence >= start + limit // 2:
+                end = sentence + 1
+            else:
+                whitespace = next((i for i in range(end - 1, start, -1) if text[i].isspace()), -1)
+                if whitespace > start:
+                    end = whitespace + 1
+
+        chunk = text[start:end].strip()
+        if chunk:
+            yield chunk
+        start = end
+
+
 class QueueFull(Exception):
     pass
 

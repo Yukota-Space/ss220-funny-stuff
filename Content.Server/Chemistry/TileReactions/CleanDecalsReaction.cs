@@ -28,7 +28,7 @@ public sealed partial class CleanDecalsReaction : ITileReaction
         IEntityManager entityManager,
         List<ReagentData>? data)
     {
-        if (reactVolume <= CleanCost ||
+        if (reactVolume < CleanCost ||
             !entityManager.TryGetComponent<MapGridComponent>(tile.GridUid, out var grid) ||
             !entityManager.TryGetComponent<DecalGridComponent>(tile.GridUid, out var decalGrid))
         {
@@ -50,8 +50,8 @@ public sealed partial class CleanDecalsReaction : ITileReaction
             if (amount + CleanCost > reactVolume)
                 break;
 
-            decalSystem.RemoveDecal(tile.GridUid, decal.Index, decalGrid);
-            amount += CleanCost;
+            if (decalSystem.RemoveDecal(tile.GridUid, decal.Index, decalGrid))
+                amount += CleanCost;
         }
 
         return amount;

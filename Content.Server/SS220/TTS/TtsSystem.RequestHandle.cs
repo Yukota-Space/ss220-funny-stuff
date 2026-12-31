@@ -32,9 +32,12 @@ public partial class TtsSystem
         };
     }
 
+    internal static bool IsTtsTextLengthAllowed(int length, int limit)
+        => limit <= 0 || length <= limit;
+
     private async Task HandleSayRequest(TtsSayRequest request)
     {
-        if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
+        if (!TtsEnabled || !IsAnyProviderEnabled() || !IsTtsTextLengthAllowed(request.Text.Length, _maxMessageChars))
             return;
 
         var validReceivers = ToValidReceivers(request.Receivers);
@@ -64,7 +67,7 @@ public partial class TtsSystem
 
     private async Task HandleWhisperRequest(TtsWhisperRequest request)
     {
-        if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
+        if (!TtsEnabled || !IsAnyProviderEnabled() || !IsTtsTextLengthAllowed(request.Text.Length, _maxMessageChars))
             return;
 
         var textReceivers = new List<ICommonSession>();
@@ -141,7 +144,7 @@ public partial class TtsSystem
 
     private async Task HandleRadioRequest(TtsRadioRequest request)
     {
-        if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
+        if (!TtsEnabled || !IsAnyProviderEnabled() || !IsTtsTextLengthAllowed(request.Text.Length, _maxMessageChars))
             return;
 
         List<(ICommonSession Session, EntityUid PlayEntity)> validReceivers = [];
@@ -211,7 +214,7 @@ public partial class TtsSystem
                 });
             }
 
-            if (IsAnyProviderEnabled() && request.Text != null && request.VoicePreferences != null && request.Text.Length <= _maxAnnounceMessageChars)
+            if (IsAnyProviderEnabled() && request.Text != null && request.VoicePreferences != null && IsTtsTextLengthAllowed(request.Text.Length, _maxAnnounceMessageChars))
             {
                 var result = await ConvertTextToSpeech(request.Text, request.VoicePreferences, TtsKind.Announce);
                 responce = result.Audio;
@@ -240,7 +243,7 @@ public partial class TtsSystem
 
     private async Task HandleTelepathyRequest(TtsTelepathyRequest request)
     {
-        if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
+        if (!TtsEnabled || !IsAnyProviderEnabled() || !IsTtsTextLengthAllowed(request.Text.Length, _maxMessageChars))
             return;
 
         var validReceivers = ToValidReceivers(request.Receivers)
@@ -284,7 +287,7 @@ public partial class TtsSystem
 
     private async Task HandleVoiceTestRequest(TtsVoiceTestRequest request)
     {
-        if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
+        if (!TtsEnabled || !IsAnyProviderEnabled() || !IsTtsTextLengthAllowed(request.Text.Length, _maxMessageChars))
             return;
 
         using var response = await ConvertTextToSpeech(request.Text, request.Voice, TtsKind.VoiceTest);

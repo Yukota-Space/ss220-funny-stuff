@@ -8,4 +8,7 @@ public sealed partial class CCVars220
 {
     public static readonly CVarDef<bool> StationAcoustics =
         CVarDef.Create("audio.station_acoustics", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<float> StationEchoMultiplier =
+        CVarDef.Create("audio.station_echo_multiplier", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

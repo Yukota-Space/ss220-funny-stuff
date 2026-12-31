@@ -40,5 +40,6 @@ public sealed partial class BloodStainEvidenceComponent : Component
 public sealed partial class BloodStainDryingComponent : Component
 {
     public TimeSpan DryAt;
+    public TimeSpan LastFade;
 }
 

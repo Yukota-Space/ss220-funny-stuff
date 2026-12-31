@@ -77,6 +77,7 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
             return;
 
         _sprite.LayerSetData(target, index, ent.Comp.Data);
+        RaiseLocalEvent(target, new BodyVisualChangedEvent());
     }
 
     private void RemoveVisual(Entity<VisualOrganComponent> ent, EntityUid target)
@@ -85,6 +86,7 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
             return;
 
         _sprite.LayerSetRsiState(target, index, RSI.StateId.Invalid);
+        RaiseLocalEvent(target, new BodyVisualChangedEvent());
     }
 
     private void OnMarkingsGotInserted(Entity<VisualOrganMarkingsComponent> ent, ref OrganGotInsertedEvent args)
@@ -300,3 +302,5 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
         }
     }
 }
+
+public sealed class BodyVisualChangedEvent : EntityEventArgs { }

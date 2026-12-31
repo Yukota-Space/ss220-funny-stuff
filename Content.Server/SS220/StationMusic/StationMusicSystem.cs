@@ -27,12 +27,12 @@ public sealed class StationMusicSystem : EntitySystem
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
 
-    private sealed class Track(EntityUid jukebox, NetUserId owner, int id, byte[] input)
+    private sealed class Track(EntityUid jukebox, NetUserId owner, int id, int size)
     {
         public EntityUid Jukebox { get; } = jukebox;
         public NetUserId Owner { get; } = owner;
         public int Id { get; } = id;
-        public byte[]? Input = input;
+        public StationMusicBuffer? Input = new(size);
         public byte[]? Data;
         public int Received;
         public int Revision = 1;
@@ -55,6 +55,7 @@ public sealed class StationMusicSystem : EntitySystem
     {
         SubscribeNetworkEvent<StationMusicOffer>(OnOffer);
         SubscribeNetworkEvent<StationMusicUpload>(OnUpload);
+        SubscribeNetworkEvent<StationMusicReady>(OnReady);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             foreach (var track in _tracks.Values)
@@ -107,7 +108,7 @@ public sealed class StationMusicSystem : EntitySystem
         if (_retry.TryGetValue(user, out var until) && now < until) { Reply(StationMusicResult.Cooldown); return; }
         _retry[user] = now + TimeSpan.FromSeconds(Math.Clamp(_cfg.GetCVar(CCVars220.StationMusicCooldown), 5, 3600));
         _generation = _generation == int.MaxValue ? 1 : _generation + 1;
-        var track = new Track(jukebox.Value, user, _generation, new byte[msg.Size]) { LastChunk = now };
+        var track = new Track(jukebox.Value, user, _generation, msg.Size) { LastChunk = now };
         _tracks.Add(jukebox.Value, track);
         RaiseNetworkEvent(new StationMusicGrant(msg.Jukebox, track.Id, 0), player);
     }
@@ -119,13 +120,18 @@ public sealed class StationMusicSystem : EntitySystem
             return;
         if (!MayUpload(e.SenderSession, track.Jukebox))
         { End(track, StationMusicResult.Denied); return; }
-        var expected = Math.Min(StationMusicLimits.Chunk, target.Length - track.Received);
-        if (msg.Offset != track.Received || msg.Bytes == null || msg.Bytes.Length != expected)
-        { End(track, StationMusicResult.UploadInterrupted); return; }
-        msg.Bytes.CopyTo(target, track.Received);
-        track.Received += expected;
+        var receipt = target.Accept(msg.Offset, msg.Bytes, target.GrantedEnd);
+        if (receipt == ChunkReceipt.Invalid)
+        {
+            Log.Warning($"Jukebox MP3 unexpected chunk: transfer {track.Id}, offset {msg.Offset}, size {msg.Bytes?.Length}, granted end {target.GrantedEnd}");
+            End(track, StationMusicResult.UploadInterrupted);
+            return;
+        }
+        if (receipt == ChunkReceipt.Duplicate)
+            return;
+        track.Received = target.Received;
         track.LastChunk = _time.RealTime;
-        if (track.Received < target.Length)
+        if (!target.Complete)
         {
             if (track.Received % (StationMusicLimits.Chunk * StationMusicLimits.Burst) == 0)
                 RaiseNetworkEvent(new StationMusicGrant(GetNetEntity(track.Jukebox), track.Id, track.Received), e.SenderSession);
@@ -133,7 +139,7 @@ public sealed class StationMusicSystem : EntitySystem
         }
         track.Input = null;
         track.Cancel = new CancellationTokenSource();
-        track.Job = StationMusicEncoder.EncodeAsync(target, track.Cancel.Token);
+        track.Job = StationMusicEncoder.EncodeAsync(target.Data, track.Cancel.Token);
         Reply(track, StationMusicResult.Encoding);
     }
 
@@ -209,11 +215,22 @@ public sealed class StationMusicSystem : EntitySystem
             if (!TryComp(listener, out TransformComponent? xform) ||
                 !origin.InRange(_transform.GetMapCoordinates(xform), HearingRange))
                 continue;
-            if (!track.Offsets.TryAdd(player.UserId, 0))
+            if (!track.Offsets.TryAdd(player.UserId, -1))
                 continue;
             RaiseNetworkEvent(new StationMusicBegin(GetNetCoordinates(Transform(track.Jukebox).Coordinates),
                 track.Data!.Length, State(track)), player);
         }
+    }
+
+    private void OnReady(StationMusicReady msg, EntitySessionEventArgs e)
+    {
+        var user = e.SenderSession.UserId;
+        var track = _tracks.Values.FirstOrDefault(t => t.Id == msg.Id);
+        if (track?.Data == null || !track.Offsets.TryGetValue(user, out var offset) || offset != -1)
+            return;
+
+        track.Offsets[user] = 0;
+        RaiseNetworkEvent(State(track), e.SenderSession);
     }
 
     private void Distribute(Track track)
@@ -225,7 +242,7 @@ public sealed class StationMusicSystem : EntitySystem
         {
             if (_budget < StationMusicLimits.Chunk)
                 return;
-            if (offset >= data.Length || !_players.TryGetSessionById(user, out var player))
+            if (offset < 0 || offset >= data.Length || !_players.TryGetSessionById(user, out var player))
                 continue;
             var bytes = data.AsSpan(offset, Math.Min(StationMusicLimits.Chunk, data.Length - offset)).ToArray();
             RaiseNetworkEvent(new StationMusicPart(track.Id, offset, bytes), player);

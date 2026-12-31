@@ -324,6 +324,9 @@ namespace Content.Server.Decals
             return true;
         }
 
+        public bool HasDecal(EntityUid gridId, uint decalId, DecalGridComponent? component = null)
+            => Resolve(gridId, ref component) && component.DecalIndex.ContainsKey(decalId);
+
         public override bool RemoveDecal(EntityUid gridId, uint decalId, DecalGridComponent? component = null)
             => RemoveDecalInternal(gridId, decalId, out _, component);
 

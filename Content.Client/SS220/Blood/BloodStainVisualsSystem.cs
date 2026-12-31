@@ -1,12 +1,16 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Client.Body;
 using Content.Client.Inventory;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.SS220.Blood;
+using Content.Shared.SS220.CCVars;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
@@ -14,12 +18,26 @@ namespace Content.Client.SS220.Blood;
 
 public sealed class BloodStainVisualsSystem : EntitySystem
 {
+    [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly SpriteSystem _sprites = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedContainerSystem _containers = default!;
 
     private static readonly ProtoId<ShaderPrototype> StainShader = "BloodStain";
+    private static readonly HumanoidVisualLayers[] SkinLayers =
+    [
+        HumanoidVisualLayers.Head, HumanoidVisualLayers.Chest,
+        HumanoidVisualLayers.LArm, HumanoidVisualLayers.RArm,
+        HumanoidVisualLayers.LHand, HumanoidVisualLayers.RHand,
+        HumanoidVisualLayers.LLeg, HumanoidVisualLayers.RLeg,
+        HumanoidVisualLayers.LFoot, HumanoidVisualLayers.RFoot,
+        HumanoidVisualLayers.Snout, HumanoidVisualLayers.SnoutCover,
+        HumanoidVisualLayers.HeadSide, HumanoidVisualLayers.HeadTop,
+        HumanoidVisualLayers.Tail
+    ];
+
+    private bool _enabled;
     private readonly Dictionary<EntityUid, StainVisuals> _instances = new();
     private readonly HashSet<EntityUid> _pending = new();
 
@@ -35,14 +53,43 @@ public sealed class BloodStainVisualsSystem : EntitySystem
 
     public override void Initialize()
     {
+        base.Initialize();
         SubscribeLocalEvent<BloodStainComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<BloodStainComponent, AfterAutoHandleStateEvent>(OnState);
         SubscribeLocalEvent<BloodStainComponent, EquipmentVisualsUpdatedEvent>(OnWornLayers);
         SubscribeLocalEvent<BloodStainComponent, ClothingGotUnequippedEvent>(OnUnequipped);
         SubscribeLocalEvent<BloodStainComponent, ComponentShutdown>(OnRemoved);
+        SubscribeLocalEvent<BloodStainComponent, BodyVisualChangedEvent>(OnBodyVisualChanged);
+        Subs.CVar(_config, CCVars220.BloodVisuals, SetEnabled, true);
     }
 
     public override void Shutdown()
+    {
+        ClearVisuals();
+        base.Shutdown();
+    }
+
+    private void SetEnabled(bool enabled)
+    {
+        if (_enabled == enabled)
+            return;
+
+        _enabled = enabled;
+        if (!enabled)
+        {
+            ClearVisuals();
+            return;
+        }
+
+        var stains = AllEntityQuery<BloodStainComponent>();
+        while (stains.MoveNext(out var uid, out var stain))
+        {
+            if (stain.Coverage > 0f)
+                _pending.Add(uid);
+        }
+    }
+
+    private void ClearVisuals()
     {
         foreach (var visuals in _instances.Values)
             RemoveVisuals(visuals);
@@ -53,17 +100,25 @@ public sealed class BloodStainVisualsSystem : EntitySystem
 
     private void OnStartup(Entity<BloodStainComponent> item, ref ComponentStartup args)
     {
-        _pending.Add(item);
+        if (_enabled)
+            _pending.Add(item);
     }
 
     private void OnState(Entity<BloodStainComponent> item, ref AfterAutoHandleStateEvent args)
     {
-        _pending.Add(item);
+        if (_enabled)
+            _pending.Add(item);
+    }
+
+    private void OnBodyVisualChanged(EntityUid uid, BloodStainComponent stain, BodyVisualChangedEvent args)
+    {
+        if (_enabled && stain.Coverage > 0f)
+            _pending.Add(uid);
     }
 
     private void OnWornLayers(EntityUid item, BloodStainComponent component, EquipmentVisualsUpdatedEvent args)
     {
-        if (component.Coverage <= 0f || !TryComp(args.Equipee, out SpriteComponent? sprite))
+        if (!_enabled || component.Coverage <= 0f || !TryComp(args.Equipee, out SpriteComponent? sprite))
             return;
 
         var visuals = GetVisuals((item, component));
@@ -93,6 +148,9 @@ public sealed class BloodStainVisualsSystem : EntitySystem
 
     public override void FrameUpdate(float frameTime)
     {
+        if (!_enabled)
+            return;
+
         foreach (var uid in _pending)
         {
             if (!TryComp(uid, out BloodStainComponent? stain) || stain.Coverage <= 0f)
@@ -107,10 +165,21 @@ public sealed class BloodStainVisualsSystem : EntitySystem
             if (TryComp(uid, out SpriteComponent? dropped))
             {
                 RemoveFrom(visuals.WorldLayers);
-                foreach (var layer in dropped.AllLayers)
+                if (HasComp<HumanoidProfileComponent>(uid))
                 {
-                    if (layer is SpriteComponent.Layer spriteLayer)
-                        ApplyTo(spriteLayer, visuals, visuals.WorldLayers);
+                    foreach (var key in SkinLayers)
+                    {
+                        if (_sprites.TryGetLayer((uid, dropped), key, out var layer, logMissing: false))
+                            ApplyTo(layer, visuals, visuals.WorldLayers);
+                    }
+                }
+                else
+                {
+                    foreach (var layer in dropped.AllLayers)
+                    {
+                        if (layer is SpriteComponent.Layer spriteLayer)
+                            ApplyTo(spriteLayer, visuals, visuals.WorldLayers);
+                    }
                 }
             }
 

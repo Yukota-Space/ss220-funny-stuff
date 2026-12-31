@@ -1,0 +1,4 @@
+- files: ["props_0.png", "props_1.png", "props_2.png", "props_3.png", "props_4.png", "props_5.png", "props_6.png", "props_7.png", "props_8.png", "props_9.png", "props_10.png", "props_11.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Derived from CC-BY-SA-3.0 and CC0-1.0 sprites. Cell-by-cell attribution, original notices and exact source paths are listed in sources.json beside these atlases."
+  source: "https://github.com/Yukota-Space/ss220-funny-stuff/tree/experimental-cla/Resources/Textures"

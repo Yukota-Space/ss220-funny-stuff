@@ -9,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -21,14 +22,14 @@ namespace Content.Shared.Fluids;
 public abstract class SharedAbsorbentSystem : EntitySystem
 {
     [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] protected readonly SharedAudioSystem AudioSystem = default!;
     [Dependency] private readonly SharedPopupSystem _popups = default!;
     [Dependency] protected readonly SharedPuddleSystem Puddle = default!;
     [Dependency] private readonly SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] protected readonly SharedTransformSystem TransformSystem = default!;
     [Dependency] protected readonly SharedSolutionContainerSystem SolutionContainer = default!;
     [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] protected readonly SharedMapSystem MapSystem = default!;
     [Dependency] private readonly SharedItemSystem _item = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
@@ -52,11 +53,18 @@ public abstract class SharedAbsorbentSystem : EntitySystem
 
     private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
     {
-        if (!args.CanReach || args.Handled || args.Target is not { } target)
+        if (!args.CanReach || args.Handled)
             return;
 
-        Mop(ent, args.User, target);
-        args.Handled = true;
+        if (args.Target is { } target)
+        {
+            Mop(ent, args.User, target);
+            args.Handled = true;
+            return;
+        }
+
+        if (TryMopFloor(ent, args.User, args.ClickLocation))
+            args.Handled = true;
     }
 
     private void OnAbsorbentSolutionChange(Entity<AbsorbentComponent> ent, ref SolutionContainerChangedEvent args)
@@ -86,6 +94,27 @@ public abstract class SharedAbsorbentSystem : EntitySystem
         Dirty(ent);
         _item.VisualsChanged(ent);
     }
+
+    private bool TryMopFloor(Entity<AbsorbentComponent> absorbEnt, EntityUid user, EntityCoordinates coordinates)
+    {
+        if (!SolutionContainer.TryGetSolution(absorbEnt.Owner, absorbEnt.Comp.SolutionName, out var solution))
+            return false;
+
+        if (TryComp<UseDelayComponent>(absorbEnt, out var delay) && _useDelay.IsDelayed((absorbEnt.Owner, delay)))
+            return false;
+
+        if (!TryCleanFloorDecals(absorbEnt, solution.Value, user, coordinates))
+            return false;
+
+        if (delay != null)
+            _useDelay.TryResetDelay((absorbEnt.Owner, delay));
+
+        return true;
+    }
+
+    protected virtual bool TryCleanFloorDecals(Entity<AbsorbentComponent> absorbEnt,
+        Entity<SolutionComponent> solution, EntityUid user, EntityCoordinates coordinates)
+        => false;
 
     [Obsolete("Use Entity<T> variant")]
     public void Mop(EntityUid user, EntityUid target, EntityUid used, AbsorbentComponent component)
@@ -144,7 +173,7 @@ public abstract class SharedAbsorbentSystem : EntitySystem
         }
 
         var (used, absorber, useDelay) = absorbEnt;
-        _audio.PlayPredicted(absorber.TransferSound, target, user);
+        AudioSystem.PlayPredicted(absorber.TransferSound, target, user);
 
         if (useDelay != null)
             _useDelay.TryResetDelay((used, useDelay));
@@ -294,6 +323,9 @@ public abstract class SharedAbsorbentSystem : EntitySystem
                 puddleSolution.GetTotalPrototypeQuantity(Puddle.GetAbsorbentReagents(puddleSolution));
             if (puddleAbsorberVolume == puddleSolution.Volume)
             {
+                if (TryMopFloor((absorbEnt.Owner, absorber), user, Transform(target).Coordinates))
+                    return true;
+
                 _popups.PopupClient(Loc.GetString("mopping-system-puddle-already-mopped", ("target", target)),
                     target,
                     user);
@@ -325,7 +357,7 @@ public abstract class SharedAbsorbentSystem : EntitySystem
             var gridUid = targetXform.GridUid;
             if (TryComp<MapGridComponent>(gridUid, out var mapGrid))
             {
-                var tileRef = _mapSystem.GetTileRef(gridUid.Value, mapGrid, targetXform.Coordinates);
+                var tileRef = MapSystem.GetTileRef(gridUid.Value, mapGrid, targetXform.Coordinates);
                 Puddle.DoTileReactions(tileRef, absorberSplit);
             }
             SolutionContainer.AddSolution(puddle.Solution.Value, absorberSplit);
@@ -346,14 +378,14 @@ public abstract class SharedAbsorbentSystem : EntitySystem
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
 
-        _audio.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
+        AudioSystem.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
 
         if (useDelay != null)
             _useDelay.TryResetDelay((absorbEnt, useDelay));
 
         var userXform = Transform(user);
-        var targetPos = _transform.GetWorldPosition(target);
-        var localPos = Vector2.Transform(targetPos, _transform.GetInvWorldMatrix(userXform));
+        var targetPos = TransformSystem.GetWorldPosition(target);
+        var localPos = Vector2.Transform(targetPos, TransformSystem.GetInvWorldMatrix(userXform));
         localPos = userXform.LocalRotation.RotateVec(localPos);
 
         _melee.DoLunge(user, absorbEnt, Angle.Zero, localPos, null);

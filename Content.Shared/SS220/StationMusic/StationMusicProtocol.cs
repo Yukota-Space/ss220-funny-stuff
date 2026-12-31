@@ -70,6 +70,9 @@ public sealed class StationMusicBegin(NetCoordinates coordinates, int size, Stat
 }
 
 [Serializable, NetSerializable]
+public sealed class StationMusicReady(int id) : EntityEventArgs { public int Id { get; } = id; }
+
+[Serializable, NetSerializable]
 public sealed class StationMusicPart(int id, int offset, byte[] bytes) : EntityEventArgs
 {
     public int Id { get; } = id;

@@ -23,16 +23,16 @@ public sealed partial class CCVars220
         CVarDef.Create("tts.use_ffmpeg_processing", true, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Defines how long messages can be processed into audio by tts
+    /// Optional TTS message limit; zero disables the limit.
     /// </summary>
     public static readonly CVarDef<int> MaxCharInTTSMessage =
-        CVarDef.Create("tts.max_char_message", 100 * 2, CVar.SERVERONLY | CVar.ARCHIVE);
+        CVarDef.Create("tts.max_char_message", 0, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Defines how long messages can be processed into audio by tts
+    /// Optional TTS message limit; zero disables the limit.
     /// </summary>
     public static readonly CVarDef<int> MaxCharInTTSAnnounceMessage =
-        CVarDef.Create("tts.max_char_announce_message", 100 * 4, CVar.SERVERONLY | CVar.ARCHIVE);
+        CVarDef.Create("tts.max_char_announce_message", 0, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Defines how long players must wait before requesting another voice test.

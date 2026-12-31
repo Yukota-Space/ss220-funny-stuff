@@ -47,3 +47,39 @@ python ToolsSS220/NormalMaps/build_normal_maps.py --check
 Утилита записывает дополнительные привязки в `Resources/Prototypes/SS220/Tiles/station_material_normals.yml`. Не редактируй его вручную: укажи имя реального прототипа и источник в рецепте и запусти генератор. Если совпадают размер и все RGBA-пиксели вычисленной карты, перекрашенные варианты ссылаются на одну текстуру. Если меняется хотя бы один шов или кадр, текстуру нельзя переиспользовать.
 
 После расширения покрыто 120 прототипов тайлов: исходные 32 плюс 88 дополнительных. Для последних достаточно 42 PNG-полос. Четыре тактических стола используют одну карту рамки: напечатанная схема остаётся плоской. Утилита проверяет совпадение размеров и альфы всех четырёх состояний RSI. Глобальная настройка нормалей и поведение остальных спрайтов не менялись.
+
+
+## Station prop atlases
+
+The `spriteNormalAtlas` registry maps the **actual RSI resource path and state**
+to a cell in twelve 512×512 RGBA atlases. The 2943 distinct cells cover single-frame,
+single-direction, 32×32 station props; animated, directional, emissive and custom
+shader layers keep their original materials. This complements the 57 standalone
+floor/sprite maps; there are 3000 normal maps, not 3000 standalone PNGs.
+
+The client looks up visible sprites in the spatial tree and binds immutable
+materials only for the native entity drawing pass. Individual cells and pages
+are loaded on demand. Twelve fully loaded pages use 12 MiB of RGBA texels (exclusive
+of drivers and cached materials); no per-entity copies of these textures are made.
+
+Build from the repository root with Python 3, Git, Pillow and NumPy:
+
+```text
+python ToolsSS220/NormalMaps/build_prop_atlas.py
+python ToolsSS220/NormalMaps/build_prop_atlas.py --check
+python ToolsSS220/NormalMaps/verify_prop_atlas.py
+```
+
+When increasing the catalog size, run the builder with `--preserve-existing` to fail before writing if a previous cell or binding would change.
+
+The last command also uses PyYAML. It checks original alpha pixel-for-pixel,
+RSI geometry, atlas coordinates, unique material data, finite unit normals and
+source attribution. Each added cell is derived from a CC-BY-SA-3.0 or CC0-1.0
+sprite from this checkout. See `StationProps/sources.json` for exact paths and
+per-cell author notices.
+
+Texture startup uses on-demand loading by default to avoid the engine's large
+RSI meta-atlas failing on supported hardware. This does not disable normal maps.
+Explicitly opting in with `--cvar res.texturepreloadingenabled=true` selects a
+4096-pixel RSI atlas, geometrically verified against the current asset catalog;
+that optional route still requires live hardware verification.
