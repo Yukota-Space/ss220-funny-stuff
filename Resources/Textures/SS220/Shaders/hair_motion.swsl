@@ -1,0 +1,14 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+uniform highp vec2 BendPixels;
+
+void fragment()
+{
+    // UV2 is frame-local, with (0,1) at the upper left, even in an RSI atlas.
+    highp float weight = smoothstep(0.16, 0.65, 1.0 - UV2.y);
+    highp vec2 offset = BendPixels * weight * weight;
+    // We only bind this material to frames of at least 16x16. Keep a half-texel
+    // guard inside the current frame, including under minification.
+    highp vec2 room = max(min(UV2, vec2(1.0) - UV2) * 16.0 - vec2(0.5), vec2(0.0));
+    COLOR = zTexture(UV - clamp(offset, -room, room) * TEXTURE_PIXEL_SIZE);
+}

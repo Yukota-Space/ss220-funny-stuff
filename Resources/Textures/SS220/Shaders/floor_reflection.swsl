@@ -1,0 +1,123 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+light_mode unshaded;
+
+uniform sampler2D Scene;
+uniform sampler2D Ground;
+uniform highp float Stride;
+uniform highp float Reach;
+uniform highp float Strength;
+uniform sampler2D OutlineMask;
+uniform highp vec2 MaskOrigin;
+uniform highp vec2 MaskSize;
+uniform highp float OutlineWidth;
+
+// Mirror the native 8-neighbour outline kernel on the physical sprite alpha.
+// This never classifies a red or green material as UI merely because of its color.
+bool isOutline(highp vec2 uv)
+{
+    if (OutlineWidth <= 0.0)
+        return false;
+    highp vec2 pixel = uv / SCREEN_PIXEL_SIZE - MaskOrigin;
+    if (pixel.x < 0.0 || pixel.y < 0.0 || pixel.x >= MaskSize.x || pixel.y >= MaskSize.y)
+        return false;
+    highp vec2 at = pixel / MaskSize;
+    highp float a = texture2D(OutlineMask, at).a;
+    if (a >= 0.999)
+        return false;
+    highp vec2 d = vec2(OutlineWidth) / MaskSize;
+    highp float m = max(texture2D(OutlineMask, at + vec2(d.x, 0.0)).a,
+                        texture2D(OutlineMask, at - vec2(d.x, 0.0)).a);
+    m = max(m, max(texture2D(OutlineMask, at + vec2(0.0, d.y)).a,
+                   texture2D(OutlineMask, at - vec2(0.0, d.y)).a));
+    m = max(m, max(texture2D(OutlineMask, at + d).a, texture2D(OutlineMask, at - d).a));
+    d.y = -d.y;
+    m = max(m, max(texture2D(OutlineMask, at + d).a, texture2D(OutlineMask, at - d).a));
+    return m - a > 0.003;
+}
+
+highp float peak(highp vec3 rgb)
+{
+    return max(rgb.r, max(rgb.g, rgb.b));
+}
+
+// Relative contrast preserves silhouettes on dim metal without reflecting tiny
+// quantization differences between the two copies of the same floor.
+highp float contrast(highp vec3 a, highp vec3 b)
+{
+    return peak(abs(a - b)) / (0.06 + max(peak(a), peak(b)));
+}
+
+// Return a negative value for masked or offscreen pixels. Never sample the
+// pre-entity ground as a reflection source: only the masked final scene has color.
+highp float silhouetteAt(highp vec2 uv)
+{
+    if (uv.y >= 1.0)
+        return -1.0;
+    highp vec3 seen = zTextureSpec(Scene, uv).rgb;
+    // Opaque FOV is exactly black. Keep real dark outlines (e.g. machine feet).
+    if (peak(seen) < 0.00025)
+        return -1.0;
+    if (isOutline(uv))
+        return 0.0;
+    return contrast(seen, zTextureSpec(Ground, uv).rgb);
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 receiver = zTextureSpec(Scene, uv).rgb;
+    if (peak(receiver) < 0.012 || dot(receiver, vec3(0.2126, 0.7152, 0.0722)) < 0.004)
+        discard;
+    if (contrast(receiver, zTextureSpec(Ground, uv).rgb) > 0.10)
+        discard;
+
+    // Bracket the bottom edge in six coarse samples; refine only on a hit.
+    // The first floor row has its centre half a pixel below the silhouette.
+    highp float lo = 0.0;
+    highp float hi = 0.0;
+    for (int i = 1; i <= 6; i++)
+    {
+        highp float d = floor(Stride * float(i) + 0.5);
+        highp float value = silhouetteAt(uv + vec2(0.0, d * SCREEN_PIXEL_SIZE.y));
+        if (value < 0.0)
+            discard;
+        if (value > 0.14)
+        {
+            hi = d;
+            break;
+        }
+        lo = d;
+    }
+    if (hi <= 0.0)
+        discard;
+    for (int i = 0; i < 3; i++)
+    {
+        if (hi - lo <= 1.0)
+            break;
+        highp float mid = floor((lo + hi) * 0.5);
+        highp float value = silhouetteAt(uv + vec2(0.0, mid * SCREEN_PIXEL_SIZE.y));
+        if (value < 0.0)
+            discard;
+        if (value > 0.14)
+            hi = mid;
+        else
+            lo = mid;
+    }
+
+    highp float foot = (lo + hi) * 0.5;
+    // A small amount of vertical foreshortening, with a solid contact area
+    // and a gradual falloff towards the far end of the reflected silhouette.
+    highp float offset = floor(foot * 2.10 + 0.5);
+    highp vec2 source = uv + vec2(0.0, offset * SCREEN_PIXEL_SIZE.y);
+    if (source.y >= 1.0 || isOutline(source))
+        discard;
+    highp vec3 reflected = zTextureSpec(Scene, source).rgb;
+    if (peak(reflected) < 0.00025)
+        discard;
+    highp float coverage = smoothstep(0.09, 0.28,
+        contrast(reflected, zTextureSpec(Ground, source).rgb));
+    highp float fade = 1.0 - smoothstep(0.18, 1.0, foot / Reach);
+    highp float light = smoothstep(0.008, 0.075, peak(receiver));
+    COLOR = vec4(reflected, coverage * fade * light * Strength);
+}

@@ -1,4 +1,5 @@
 using Content.Shared.Audio.Jukebox;
+using Content.Client.SS220.StationMusic;
 using Robust.Client.Audio;
 using Robust.Client.UserInterface;
 using Robust.Shared.Audio.Components;
@@ -12,6 +13,7 @@ public sealed class JukeboxBoundUserInterface : BoundUserInterface
 
     [ViewVariables]
     private JukeboxMenu? _menu;
+    private StationMusicWindow? _importWindow;
 
     public JukeboxBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -23,6 +25,12 @@ public sealed class JukeboxBoundUserInterface : BoundUserInterface
         base.Open();
 
         _menu = this.CreateWindow<JukeboxMenu>();
+        _menu.Jukebox = Owner;
+        _menu.ChooseMp3Button.OnPressed += _ =>
+        {
+            _importWindow ??= new StationMusicWindow(EntMan.System<StationMusicSystem>(), EntMan.GetNetEntity(Owner));
+            _importWindow.OpenCentered();
+        };
 
         _menu.OnPlayPressed += args =>
         {
@@ -69,6 +77,13 @@ public sealed class JukeboxBoundUserInterface : BoundUserInterface
         {
             _menu.SetSelectedSong(string.Empty, 0f);
         }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            _importWindow?.Close();
+        base.Dispose(disposing);
     }
 
     public void PopulateMusic()

@@ -18,7 +18,6 @@ public record struct RaidDoorObstacleEvent(EntityUid Door, DoorComponent Compone
 public sealed partial class AutonomousRaidSystem
 {
     [Dependency] private PryingSystem _raidPrying = default!;
-    [Dependency] private SharedDoAfterSystem _raidDoorActions = default!;
     [Dependency] private EmagSystem _raidEmag = default!;
 
     private const float NormalDoorCost = .5f;
@@ -58,8 +57,7 @@ public sealed partial class AutonomousRaidSystem
         if (door.State is DoorState.Open or DoorState.Opening or DoorState.Emagging)
             return NormalDoorCost;
 
-        if (npc.Comp.DoorCooldowns.TryGetValue(uid, out var retry) && now < retry
-            || TryComp(uid, out FirelockComponent? firelock) && firelock.IsLocked)
+        if (npc.Comp.DoorCooldowns.TryGetValue(uid, out var retry) && now < retry)
             return 0f;
 
         if (door.State != DoorState.Welded)
@@ -67,7 +65,7 @@ public sealed partial class AutonomousRaidSystem
             if (_doors.CanOpen(uid, door, npc.Owner))
                 return NormalDoorCost;
 
-            if ((firelock == null || firelock.Powered)
+            if ((!TryComp(uid, out FirelockComponent? firelock) || firelock.Powered)
                 && (!TryComp(uid, out DoorBoltComponent? bolts) || !bolts.BoltsDown)
                 && CanPresentRaidAccessCard(npc, uid))
                 return NormalDoorCost + 1f;
@@ -150,7 +148,7 @@ public sealed partial class AutonomousRaidSystem
             return;
 
         steering.RaidDoorCosts = costs;
-        if (_raidDoorActions.IsRunning(steering.DoAfterId) || TryComp(npc, out DoAfterComponent? doing) && doing.DoAfters.Count > 0)
+        if (_raidDoAfter.IsRunning(steering.DoAfterId) || TryComp(npc, out DoAfterComponent? doing) && doing.DoAfters.Count > 0)
             return;
 
         foreach (var node in steering.CurrentPath)
@@ -232,7 +230,7 @@ public sealed partial class AutonomousRaidSystem
             if (uid == npc.Owner || !TryComp(uid, out AutonomousRaiderComponent? ally))
                 continue;
 
-            if (ally.DoorPryTarget == door && _raidDoorActions.IsRunning(ally.DoorPryAction)
+            if (ally.DoorPryTarget == door && _raidDoAfter.IsRunning(ally.DoorPryAction)
                 || ally.DoorBreakTarget == door && now < ally.DoorBreakTouch + TimeSpan.FromSeconds(1.6))
                 return true;
         }
@@ -310,7 +308,8 @@ public sealed partial class AutonomousRaidSystem
             return false;
         }
 
-        if (!CanStartAction(npc) || now < state.NextAction || AnotherRaiderIsOpening(npc, uid, now))
+        if (state.DoorPryTarget == uid && _raidDoAfter.IsRunning(state.DoorPryAction)
+            || !CanStartAction(npc) || now < state.NextAction || AnotherRaiderIsOpening(npc, uid, now))
             return true;
 
         if (state.DoorBreakTarget == uid && now < state.DoorBreakTouch + DoorWorkTimeout)

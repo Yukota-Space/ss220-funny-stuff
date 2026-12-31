@@ -7,18 +7,14 @@ using Content.Client.Viewport;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Flash.Components;
-using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Salvage;
-using Content.Shared.SS220.CCVars;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Weather;
-using Robust.Client;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
-using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map;
@@ -26,13 +22,10 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.SS220.Visibility;
 
-public readonly record struct SS220VisibilityScope(EntityUid Observer, MapId MapId, EntityUid MapEntity,
-    IEye Eye, long ViewportId, uint Generation);
+public readonly record struct SS220VisibilityScope(EntityUid Observer);
 
-public sealed partial class SS220VisibilityObserverSystem : EntitySystem
+public sealed class SS220VisibilityObserverSystem : EntitySystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IBaseClient _client = default!;
     [Dependency] private readonly SharedContainerSystem _containers = default!;
     [Dependency] private readonly IEyeManager _eyes = default!;
     [Dependency] private readonly ILightManager _lights = default!;
@@ -41,32 +34,8 @@ public sealed partial class SS220VisibilityObserverSystem : EntitySystem
     [Dependency] private readonly StatusEffectsSystem _statuses = default!;
     [Dependency] private readonly NightVisionSystem _nightVision = default!;
 
-    private uint _generation;
-    public event Action? Invalidated;
-
-    public override void Initialize()
-    {
-        base.Initialize();
-        _players.LocalPlayerAttached += OnAttachmentChanged;
-        _players.LocalPlayerDetached += OnAttachmentChanged;
-        _client.RunLevelChanged += OnRunLevelChanged;
-        SubscribeNetworkEvent<RoundRestartCleanupEvent>(_ => Invalidate());
-    }
-
-    public override void Shutdown()
-    {
-        _players.LocalPlayerAttached -= OnAttachmentChanged;
-        _players.LocalPlayerDetached -= OnAttachmentChanged;
-        _client.RunLevelChanged -= OnRunLevelChanged;
-        Invalidate();
-        base.Shutdown();
-    }
-
     public bool IsPrimaryViewport(IClydeViewport viewport) =>
         _eyes.MainViewport is ScalingViewport main && main.OwnsRenderViewport(viewport);
-
-    internal bool UsesGrayFog(IClydeViewport viewport) =>
-        _config.GetCVar(CCVars220.VisibilityMemoryEnabled) && TryGetScope(viewport, out _);
 
     public bool TryGetScope(IClydeViewport viewport, out SS220VisibilityScope scope)
     {
@@ -94,17 +63,7 @@ public sealed partial class SS220VisibilityObserverSystem : EntitySystem
             _overlays.HasOverlay<GasTileDangerousTemperatureOverlay>() || _nightVision.GetProfile(viewport) != null)
             return false;
 
-        scope = new(viewer, xform.MapID, map, eye, viewport.Id, _generation);
+        scope = new(viewer);
         return true;
-    }
-
-    private void OnRunLevelChanged(object? sender, RunLevelChangedEventArgs args) => Invalidate();
-    private void OnAttachmentChanged(EntityUid uid) => Invalidate();
-
-    private void Invalidate()
-    {
-        StopSamplingWallCorners();
-        _generation++;
-        Invalidated?.Invoke();
     }
 }

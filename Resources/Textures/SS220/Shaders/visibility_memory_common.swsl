@@ -1,3 +1,0 @@
-// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
-
-const highp vec3 MemoryFog = vec3(0.096, 0.102, 0.109);

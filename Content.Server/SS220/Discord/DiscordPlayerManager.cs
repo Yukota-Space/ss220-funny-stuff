@@ -1,6 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -10,8 +9,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Server.Administration.Managers;
-using Content.Shared.CCVar;
 using Content.Shared.Players;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.Discord;
@@ -28,29 +25,14 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IServerNetManager _netMgr = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IAdminManager _adminManager = default!;
-
-    internal SponsorUsers? CachedSponsorUsers => _cachedSponsorUsers;
 
     private ISawmill _sawmill = default!;
-    private Timer? _statusRefreshTimer; // We should keep reference or else evil GC will kill our timer
-    private volatile SponsorUsers? _cachedSponsorUsers;
     private readonly HttpClient _httpClient = new();
 
     private string _linkApiUrl = string.Empty;
     private bool _isDiscordLinkRequired = false;
 
     public event EventHandler<ICommonSession>? PlayerVerified;
-
-    private volatile Dictionary<NetUserId, DiscordSponsorInfo?> _cachedSponsorInfo = new();
-
-    public List<SponsorTier> PriorityJoinTiers =
-    [
-        SponsorTier.BigShlopa,
-        SponsorTier.HugeShlopa,
-        SponsorTier.GoldenShlopa,
-        SponsorTier.CriticalMassShlopa
-    ];
 
     public void Initialize()
     {
@@ -69,15 +51,6 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", v);
         },
         true);
-
-        _statusRefreshTimer = new Timer(async _ =>
-            {
-                _cachedSponsorUsers = await GetSponsorUsers();
-            },
-            state: null,
-            dueTime: TimeSpan.FromSeconds(_cfg.GetCVar(CCVars220.DiscordSponsorsCacheLoadDelaySeconds)),
-            period: TimeSpan.FromSeconds(_cfg.GetCVar(CCVars220.DiscordSponsorsCacheRefreshIntervalSeconds))
-        );
     }
 
     private void ByPassDiscordCheck(MsgByPassDiscordCheck msg)
@@ -106,7 +79,6 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
     public void Dispose()
     {
-        _statusRefreshTimer?.Dispose();
         _httpClient.Dispose();
     }
 
@@ -140,16 +112,14 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             await UpdateUserDiscordRolesStatus(e);
         }
 
-        if (e.NewStatus == SessionStatus.Disconnected)
-        {
-            _cachedSponsorInfo.Remove(e.Session.UserId);
-        }
     }
 
     private async Task UpdateUserDiscordRolesStatus(SessionStatusEventArgs e)
     {
-        await UpdateSponsorInfo(e.Session.UserId);
-        _cachedSponsorInfo.TryGetValue(e.Session.UserId, out var info);
+        var info = await GetStaffRoles(e.Session.UserId);
+        if (e.Session.Status == SessionStatus.Disconnected)
+            return;
+
 
         if (info is not null)
         {
@@ -168,7 +138,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         }
     }
 
-    private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)
+    private async Task<DiscordSponsorInfo?> GetStaffRoles(NetUserId userId)
     {
         if (string.IsNullOrEmpty(_linkApiUrl))
         {
@@ -185,14 +155,18 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
                 var errorText = await response.Content.ReadAsStringAsync();
 
                 _sawmill.Error(
-                    "Failed to get player sponsor info: [{StatusCode}] {Response}",
+                    "Failed to get player staff roles: [{StatusCode}] {Response}",
                     response.StatusCode,
                     errorText);
 
                 return null;
             }
 
-            return await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
+            var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
+            if (info != null)
+                info.Tiers = info.Tiers.Where(DiscordSponsorInfo.IsStaffRole).Distinct().ToArray();
+
+            return info;
         }
         catch (Exception exc)
         {
@@ -304,87 +278,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         return null;
     }
 
-    /// <summary>
-    /// Возвращает список спонсоров проекта.
-    /// </summary>
-    /// <returns></returns>
-    internal async Task<SponsorUsers?> GetSponsorUsers()
-    {
-        if (string.IsNullOrWhiteSpace(_linkApiUrl))
-        {
-            return null;
-        }
-
-        try
-        {
-            var url = $"{_linkApiUrl}/api/userinfo/sponsors";
-            var response = await _httpClient.GetAsync(url);
-
-            if (response.StatusCode != HttpStatusCode.OK)
-            {
-                var errorText = await response.Content.ReadAsStringAsync();
-
-                _sawmill.Error(
-                    "Failed to get sponsor users info: [{StatusCode}] {Response}",
-                    response.StatusCode,
-                    errorText);
-
-                return null;
-            }
-
-            return await response.Content.ReadFromJsonAsync<SponsorUsers>(GetJsonSerializerOptions());
-        }
-        catch (Exception exc)
-        {
-            _sawmill.Error(exc.Message);
-        }
-
-        return null;
-    }
-
     private sealed record AccountLinkResponseParameters(string AccountLinkUrl);
 
     private sealed record DiscordAuthInfoResponse(bool AccountLinked);
-
-    public async Task UpdateSponsorInfo(NetUserId userId)
-    {
-        var sponsorInfo = await GetSponsorInfo(userId);
-        _cachedSponsorInfo[userId] = sponsorInfo;
-    }
-
-    public async Task<bool> HasPriorityJoinTierAsync(NetUserId userId)
-    {
-        await UpdateSponsorInfo(userId);
-        return HasPriorityJoinTier(await GetSponsorInfo(userId));
-    }
-
-    public bool HasPriorityJoinTier(NetUserId userId)
-    {
-        TryGetSponsorTierFromCache(userId, out var info);
-        return HasPriorityJoinTier(info);
-    }
-
-    public bool HasPriorityJoinTier(DiscordSponsorInfo? info)
-    {
-        return info != null && info.Tiers.Any(t => PriorityJoinTiers.Contains(t));
-    }
-
-    public bool TryGetSponsorTierFromCache(NetUserId userId, [NotNullWhen(true)] out DiscordSponsorInfo? info)
-    {
-        return _cachedSponsorInfo.TryGetValue(userId, out info) && info != null;
-    }
-
-    public bool HaveFreeSponsorSlot()
-    {
-        var maxPlayers = _cfg.GetCVar(CCVars.SoftMaxPlayers);
-        var maxLimitExcending = _cfg.GetCVar(CCVars220.MaxSponsorsBypass);
-
-        var playerCount = _playerManager.Sessions.Where(s => s.Status is SessionStatus.InGame).Count();
-        if (!_cfg.GetCVar(CCVars.AdminsCountForMaxPlayers))
-        {
-            playerCount -= _adminManager.ActiveAdmins.Count();
-        }
-
-        return playerCount < maxPlayers + maxLimitExcending;
-    }
 }

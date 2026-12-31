@@ -6,6 +6,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Physics;
+using Content.Shared.SS220.Medical;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
@@ -90,7 +91,8 @@ public sealed partial class BloodTraceSystem
     private void TraceDragging(EntityUid wearer, EntityCoordinates position, EntityUid grid, MapGridComponent gridComp,
         Vector2 movement, float distance, TimeSpan now)
     {
-        if (!_pulling.IsPulled(wearer) || !TryComp(wearer, out WetWoundBloodComponent? surface)
+        var crawling = TryComp(wearer, out PrecriticalCrawlComponent? crawl) && crawl.Active;
+        if ((!crawling && !_pulling.IsPulled(wearer)) || !TryComp(wearer, out WetWoundBloodComponent? surface)
             || now >= surface.DryAt || surface.Amount < 0.075f)
             return;
 

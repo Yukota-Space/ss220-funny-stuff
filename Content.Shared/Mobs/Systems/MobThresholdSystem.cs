@@ -6,6 +6,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Events;
+using Content.Shared.SS220.Medical; //SS220-precritical-crawl
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -17,6 +18,7 @@ namespace Content.Shared.Mobs.Systems;
 public sealed class MobThresholdSystem : EntitySystem
 {
     [Dependency] private readonly MobStateSystem _mobStateSystem = default!;
+    [Dependency] private readonly PrecriticalCrawlSystem _precritical = default!; //SS220-precritical-crawl
     [Dependency] private readonly AlertsSystem _alerts = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
 
@@ -315,10 +317,18 @@ public sealed class MobThresholdSystem : EntitySystem
     public void VerifyThresholds(EntityUid target, MobThresholdsComponent? threshold = null,
         MobStateComponent? mobState = null, DamageableComponent? damageable = null)
     {
+        //SS220-precritical-crawl begin
+        VerifyThresholdsWithOrigin(target, null, threshold, mobState, damageable);
+    }
+
+    public void VerifyThresholdsWithOrigin(EntityUid target, EntityUid? origin, MobThresholdsComponent? threshold = null,
+        MobStateComponent? mobState = null, DamageableComponent? damageable = null)
+    {
         if (!Resolve(target, ref mobState, ref threshold, ref damageable))
             return;
 
-        CheckThresholds(target, mobState, threshold, damageable);
+        CheckThresholds(target, mobState, threshold, damageable, origin);
+        //SS220-precritical-crawl end
 
         var ev = new MobThresholdChecked(target, mobState, threshold, damageable);
         RaiseLocalEvent(target, ref ev, true);
@@ -361,12 +371,19 @@ public sealed class MobThresholdSystem : EntitySystem
     #region Private Implementation
 
     private void CheckThresholds(EntityUid target, MobStateComponent mobStateComponent,
-        MobThresholdsComponent thresholdsComponent, DamageableComponent damageableComponent, EntityUid? origin = null)
+        MobThresholdsComponent thresholdsComponent, DamageableComponent damageableComponent, EntityUid? origin = null,
+        DamageChangedEvent? hit = null) //SS220-precritical-crawl
     {
+        var total = _damageable.GetTotalDamage((target, damageableComponent)); //SS220-precritical-crawl
         foreach (var (threshold, mobState) in thresholdsComponent.Thresholds.Reverse())
         {
-            if (_damageable.GetTotalDamage((target, damageableComponent)) < threshold)
+            if (total < threshold) //SS220-precritical-crawl
                 continue;
+
+            //SS220-precritical-crawl begin
+            if (_precritical.DeferThreshold(target, mobStateComponent.CurrentState, mobState, total, threshold, hit))
+                return;
+            //SS220-precritical-crawl end
 
             TriggerThreshold(target, mobState, mobStateComponent, thresholdsComponent, origin);
             break;
@@ -453,7 +470,7 @@ public sealed class MobThresholdSystem : EntitySystem
     {
         if (!TryComp<MobStateComponent>(target, out var mobState))
             return;
-        CheckThresholds(target, mobState, thresholds, args.Damageable, args.Origin);
+        CheckThresholds(target, mobState, thresholds, args.Damageable, args.Origin, args); //SS220-precritical-crawl
         var ev = new MobThresholdChecked(target, mobState, thresholds, args.Damageable);
         RaiseLocalEvent(target, ref ev, true);
         UpdateAlerts(target, mobState.CurrentState, thresholds, args.Damageable);

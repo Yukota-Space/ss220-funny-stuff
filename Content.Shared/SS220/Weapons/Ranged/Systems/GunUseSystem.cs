@@ -2,8 +2,10 @@
 using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
 using Content.Shared.SS220.Input;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -16,13 +18,40 @@ public sealed partial class GunUseSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
 
+    [Dependency] private readonly SharedGunSystem _guns = default!;
+    [Dependency] private readonly SharedInteractionSystem _interaction = default!;
+
     public override void Initialize()
     {
         base.Initialize();
 
         CommandBinds.Builder
             .Bind(KeyFunctions220.UseGunInHand, InputCmdHandler.FromDelegate(HandleUseGun, handle: false, outsidePrediction: false))
+            .Bind(KeyFunctions220.ToggleGunBolt, InputCmdHandler.FromDelegate(HandleToggleBolt, handle: false, outsidePrediction: false))
             .Register<GunUseSystem>();
+    }
+
+    public override void Shutdown()
+    {
+        CommandBinds.Unregister<GunUseSystem>();
+        base.Shutdown();
+    }
+
+    private void HandleToggleBolt(ICommonSession? session)
+    {
+        if (session?.AttachedEntity is not { } user ||
+            !_hands.TryGetActiveItem((user, null), out var held) ||
+            !HasComp<GunComponent>(held.Value) ||
+            !TryComp<ChamberMagazineAmmoProviderComponent>(held.Value, out var chamber) ||
+            chamber.BoltClosed == null ||
+            !_blocker.CanInteract(user, held.Value) ||
+            !_blocker.CanComplexInteract(user) ||
+            !_interaction.InRangeAndAccessible(user, held.Value))
+        {
+            return;
+        }
+
+        _guns.ToggleBolt(held.Value, chamber, user);
     }
 
     public void HandleUseGun(ICommonSession? session)

@@ -19,7 +19,8 @@ public sealed record TtsVoice(
     TtsVoiceRequirement? Requirement,
     bool EditorHidden)
 {
-    private const string LocalSpeakerPrefix = "SileroLocal_";
+    private const string SileroPrefix = "SileroLocal_";
+    private const string NttsPrefix = "NTTSLocal_";
 
     internal static TtsVoice FromPrototype(TtsVoicePrototype voice)
     {
@@ -27,18 +28,23 @@ public sealed record TtsVoice(
             voice.Requirement, voice.EditorHidden);
     }
 
-    internal static TtsVoice FromLocalSilero(string speaker)
+    internal static TtsVoice FromLocalSpeaker(TtsProvider provider, string speaker)
     {
-        var id = LocalSpeakerPrefix + Convert.ToHexString(Encoding.UTF8.GetBytes(speaker));
-        return new TtsVoice(id, speaker, string.Empty, TtsProvider.Silero, speaker, [], null, false);
+        var prefix = provider == TtsProvider.Silero ? SileroPrefix : NttsPrefix;
+        var id = prefix + Convert.ToHexString(Encoding.UTF8.GetBytes(speaker));
+        return new TtsVoice(id, speaker, string.Empty, provider, speaker, [], null, false);
     }
 
-    internal static bool IsLocalSileroId(string id)
+    internal static bool IsLocalSpeakerId(TtsProvider provider, string id)
     {
-        if (!id.StartsWith(LocalSpeakerPrefix, StringComparison.Ordinal))
+        if (provider is not (TtsProvider.NTTS or TtsProvider.Silero))
             return false;
 
-        var suffix = id.AsSpan(LocalSpeakerPrefix.Length);
+        var prefix = provider == TtsProvider.Silero ? SileroPrefix : NttsPrefix;
+        if (!id.StartsWith(prefix, StringComparison.Ordinal))
+            return false;
+
+        var suffix = id.AsSpan(prefix.Length);
         if (suffix.Length is < 2 or > 384 || suffix.Length % 2 != 0)
             return false;
 

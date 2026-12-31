@@ -1,0 +1,38 @@
+diff --git a/Robust.Shared/EntitySerialization/EntitySerializer.cs b/Robust.Shared/EntitySerialization/EntitySerializer.cs
+index 7d3971cad..f848304d6 100644
+--- a/Robust.Shared/EntitySerialization/EntitySerializer.cs
++++ b/Robust.Shared/EntitySerialization/EntitySerializer.cs
+@@ -190,7 +190,8 @@ public sealed partial class EntitySerializer : ISerializationContext,
+         if (ent.Comp == null && !EntMan.TryGetComponent(ent.Owner, out ent.Comp))
+             return false;
+ 
+-        if (ent.Comp.EntityPrototype?.MapSavable == false)
++        if (ent.Comp.EntityPrototype?.MapSavable == false &&
++            (Options.Category != FileCategory.Save || Options.IncludeNonMapSavableInSave?.Invoke(ent.Owner) != true))
+             return false;
+ 
+         bool serializable = true;
+diff --git a/Robust.Shared/EntitySerialization/Options.cs b/Robust.Shared/EntitySerialization/Options.cs
+index d85410f94..82fb5f7b5 100644
+--- a/Robust.Shared/EntitySerialization/Options.cs
++++ b/Robust.Shared/EntitySerialization/Options.cs
+@@ -1,4 +1,5 @@
+-﻿using System.Numerics;
++using System;
++using System.Numerics;
+ using Robust.Shared.EntitySerialization.Components;
+ using Robust.Shared.GameObjects;
+ using Robust.Shared.Log;
+@@ -43,6 +44,12 @@ public record struct SerializationOptions
+ 
+     public FileCategory Category;
+ 
++    /// <summary>
++    /// Opts specific entities out of the map-template exclusion only for a full-world save.
++    /// Entity vetoes and components marked Unsaved still apply; regular map exports are unchanged.
++    /// </summary>
++    public Func<EntityUid, bool>? IncludeNonMapSavableInSave;
++
+     public SerializationOptions()
+     {
+     }

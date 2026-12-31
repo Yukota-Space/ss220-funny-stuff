@@ -1,41 +1,6 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: shader
-  id: SS220VisibilityMemoryFog
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_fog.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryErase
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_erase.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryCapture
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_capture.swsl
-
-- type: shader
   id: SS220VisibilityMemoryRestore
   kind: source
   path: /Textures/SS220/Shaders/visibility_memory_restore.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryRecall
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_recall.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryBits
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_bits.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryPack
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_pack.swsl
-
-- type: shader
-  id: SS220VisibilityMemoryStencil
-  kind: source
-  path: /Textures/SS220/Shaders/visibility_memory_stencil.swsl

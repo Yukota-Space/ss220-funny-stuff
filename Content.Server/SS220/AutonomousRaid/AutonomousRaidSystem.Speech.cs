@@ -343,6 +343,7 @@ public sealed partial class AutonomousRaidSystem
             raid.NextRadio = now + TimeSpan.FromSeconds(3.5);
         }
 
+        EnsureRaidVoice(speaker, raid);
         _chat.TrySendInGameICMessage(speaker, message, InGameICChatType.Speak, ChatTransmitRange.Normal,
             checkRadioPrefix: radio);
         npc.Transmitting = null;

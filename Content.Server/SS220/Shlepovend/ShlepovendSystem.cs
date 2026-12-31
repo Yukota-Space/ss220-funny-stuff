@@ -1,6 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using System.Diagnostics.CodeAnalysis;
 using Content.Server.GameTicking.Events;
 using Content.Shared.UserInterface;
 using Content.Shared.Hands.EntitySystems;
@@ -37,22 +36,6 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
     }
 
-    private bool TryGetInitialTokenValue(ICommonSession player, [NotNullWhen(true)] out int? initialTokens)
-    {
-        initialTokens = null;
-
-        var sponsorInfo = player.ContentData()?.SponsorInfo;
-        if (sponsorInfo is null)
-            return false;
-
-        var highestAvailableTier = GetHighestTier(sponsorInfo.Tiers);
-        if (highestAvailableTier == null)
-            return false;
-
-        initialTokens = highestAvailableTier.RoundstartTokens;
-        return true;
-    }
-
     private ProtoId<JobPrototype>? GetJob(EntityUid actor)
     {
         return _minds.TryGetMind(actor, out var mind, out _) && _jobs.MindTryGetJobId(mind, out var job)
@@ -66,13 +49,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         if (contentPlayerData == null)
             return;
 
-        if (!contentPlayerData.ShlepovendTokens.HasValue)
-        {
-            if (TryGetInitialTokenValue(player, out var initialTokens))
-                contentPlayerData.ShlepovendTokens = initialTokens;
-            else
-                contentPlayerData.ShlepovendTokens = 0;
-        }
+        contentPlayerData.ShlepovendTokens ??= RoundTokens;
 
         RaiseNetworkEvent(new ShlepovendStateMsg { Tokens = contentPlayerData.ShlepovendTokens.Value, Job = job }, player);
     }
@@ -117,10 +94,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         if (session.ContentData() is not { } contentData)
             return;
 
-        if (contentData.SponsorInfo is not { } sponsorInfo)
-            return;
-
-        if (!HasRequiredTier(groupProto, sponsorInfo.Tiers))
+        if (!CanUseGroup(groupProto, contentData.SponsorInfo?.Tiers ?? []))
             return;
 
         var job = GetJob(args.Actor);
@@ -132,7 +106,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         }
 
         // Check if player got enough tokens left in this round
-        if (!contentData.ShlepovendTokens.HasValue || contentData.ShlepovendTokens.Value < price)
+        if (price < 0 || !contentData.ShlepovendTokens.HasValue || contentData.ShlepovendTokens.Value < price)
             return;
 
         // Purchase finally happens

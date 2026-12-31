@@ -1,9 +1,7 @@
 # Плащи
 - type: loadout
   id: ParadiseNeck
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: HugeShlopaSponsorTier
+  effects: []
   storage:
     back:
     - ClothingSponsorNeckParadise

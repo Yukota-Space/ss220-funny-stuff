@@ -25,14 +25,25 @@ public partial class TtsSystem
     public async Task<(TtsResponse.Reference? Audio, TtsProvider? Provider)> ConvertTextToSpeech(
         string text, IReadOnlyTtsVoicePreferences preferences, TtsKind kind)
     {
+        var hadOfferedVoice = false;
         foreach (var (provider, voiceId) in preferences)
         {
             if (!TryGetVoice(voiceId, out var voice) || voice.Provider != provider || !IsVoiceOffered(voice))
                 continue;
 
+            hadOfferedVoice = true;
             var response = await ConvertTextToSpeech(text, voice, kind);
             if (response != null)
                 return (response, provider);
+        }
+
+        // Old profiles may only contain speakers unavailable on this installation.
+        // Use the same real default shown by the editor, without changing the saved profile.
+        if (!hadOfferedVoice && TryGetDefaultPreferredVoice(out var id) && TryGetVoice(id, out var fallback))
+        {
+            var response = await ConvertTextToSpeech(text, fallback, kind);
+            if (response != null)
+                return (response, fallback.Provider);
         }
 
         return (null, null);

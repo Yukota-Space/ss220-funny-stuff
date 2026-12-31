@@ -63,8 +63,6 @@
 
 - type: loadout
   id: BartenderPivozavr
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: ShlopaSponsorTier
+  effects: []
   equipment:
     jumpsuit: ClothingSponsorPivozavr

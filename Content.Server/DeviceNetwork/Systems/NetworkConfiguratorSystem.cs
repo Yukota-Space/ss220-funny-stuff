@@ -89,7 +89,8 @@ public sealed class NetworkConfiguratorSystem : SharedNetworkConfiguratorSystem
             // I'm refactoring it now and I still dont know what to do
 
             var xform = Transform(uid);
-            if (ev.MapIds.Contains(xform.MapID) && IsSaveable(uid))
+            if (ev.MapIds.Contains(xform.MapID) && (IsSaveable(uid) ||
+                ev.Category == Robust.Shared.EntitySerialization.FileCategory.Save && ev.Entities.Contains(uid)))
                 continue;
 
             _uiSystem.CloseUi(uid, NetworkConfiguratorUiKey.Configure);

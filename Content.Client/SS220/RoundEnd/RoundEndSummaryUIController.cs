@@ -7,7 +7,6 @@ using Content.Shared.GameTicking;
 using Content.Shared.Input;
 using Content.Shared.Roles;
 using Content.Shared.SS220.CCVars;
-using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.Utility;
 using JetBrains.Annotations;
 using Robust.Client.Input;
@@ -97,7 +96,6 @@ public sealed partial class RoundEndSummaryUIController : UIController,
         if (message is null)
             return;
         var players = message.AllPlayersEndInfo;
-        var sponsors = message.Sponsors;
 
 #if DEBUG
         if (IS_DEBUG_MODE)
@@ -111,22 +109,12 @@ public sealed partial class RoundEndSummaryUIController : UIController,
                 AntagPrototypes = Faker.FakeArray(0, 1, () => Faker.FakeProtoId<AntagPrototype>()),
                 Role = "Dummy Role",
             })).ToArray();
-            sponsors = sponsors.Concat(Faker.FakeArray(50, () => new RoundEndMessageEvent.RoundEndSponsorInfo
-            {
-                PlayerOOCName = Faker.FakeUsername(),
-                Tiers = Faker.FakeArray(1, () => Faker.From(new[]
-                {
-                    SponsorTier.CriticalMassShlopa,
-                    SponsorTier.GoldenShlopa,
-                    SponsorTier.HugeShlopa,
-                })),
-            })).ToArray();
             _message = message;
         }
 #endif
 
         _titles = new RoundEndTitlesWindow(message.GamemodeTitle, message.RoundEndText,
-            message.RoundDuration, message.RoundId, players, sponsors);
+            message.RoundDuration, message.RoundId, players);
     }
 
     private void DebugRecreateTitles()

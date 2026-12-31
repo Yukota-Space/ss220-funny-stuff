@@ -60,8 +60,6 @@
 # SS220 Second flopa iteration / Cyber
 - type: loadout
   id: GlassesCyber
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     eyes: ClothingSponsorCyberCevVisor

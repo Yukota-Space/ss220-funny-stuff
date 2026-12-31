@@ -14,7 +14,6 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -109,7 +108,8 @@ public sealed partial class TtsSystem : SharedTtsSystem
     public override void Shutdown()
     {
         _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
-        ++_catalogRevision;
+        ++_sileroCatalog.Revision;
+        ++_nttsCatalog.Revision;
         _catalogClient.Dispose();
         base.Shutdown();
     }
@@ -149,7 +149,7 @@ public sealed partial class TtsSystem : SharedTtsSystem
         if (e.NewStatus == SessionStatus.Disconnected)
             _sessionsNotToSend.Remove(e.Session);
         else if (e.NewStatus is SessionStatus.Connected or SessionStatus.InGame)
-            SendSileroCatalog(e.Session);
+            SendVoiceCatalog(e.Session);
     }
 
     /// <summary>
@@ -271,84 +271,6 @@ public sealed partial class TtsSystem : SharedTtsSystem
         return true;
     }
 
-    private sealed class TtsCache()
-    {
-        private readonly ConcurrentDictionary<TtsCacheKey, TtsResponse.Reference> _lookup = new();
-        private readonly ConcurrentQueue<TtsCacheKey> _keysQueue = new();
-
-        public int Limit
-        {
-            get => _limit;
-            set => _limit = Math.Max(value, 0);
-        }
-
-        private int _limit = 1;
-
-        public TtsCache(int limit) : this()
-        {
-            Limit = limit;
-        }
-
-        public void Cache(TtsCacheKey key, TtsResponse value)
-        {
-            if (Limit == 0)
-                return;
-
-            // The same response may be cached by every request that waited for it.
-            // Overwriting would lose the reference without disposing it.
-            if (_lookup.ContainsKey(key))
-                return;
-
-            Trim(Limit - 1);
-
-            var reference = value.GetReference();
-            if (_lookup.TryAdd(key, reference))
-                _keysQueue.Enqueue(key);
-            else
-                reference.Dispose();
-        }
-
-        public bool TryGet(TtsCacheKey key, [NotNullWhen(true)] out TtsResponse.Reference? responce)
-        {
-            responce = null;
-            if (!_lookup.TryGetValue(key, out var exist))
-                return false;
-
-            responce = exist;
-            return true;
-        }
-
-        public void Clear()
-        {
-            foreach (var key in _lookup.Keys)
-            {
-                if (_lookup.TryRemove(key, out var reference))
-                    reference.Dispose();
-            }
-
-            _keysQueue.Clear();
-        }
-
-        public void Trim()
-        {
-            Trim(Limit);
-        }
-
-        /// <summary>
-        /// Removes the oldest responses until there are no more than <paramref name="maxCount"/> of them.
-        /// </summary>
-        private void Trim(int maxCount)
-        {
-            while (_lookup.Count > maxCount)
-            {
-                if (!_keysQueue.TryDequeue(out var firstKey))
-                    break;
-
-                if (_lookup.TryRemove(firstKey, out var reference))
-                    reference.Dispose();
-            }
-        }
-    }
 }
 
 [Virtual]

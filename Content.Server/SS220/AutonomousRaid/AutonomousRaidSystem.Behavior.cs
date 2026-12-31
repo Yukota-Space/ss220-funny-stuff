@@ -39,6 +39,7 @@ public sealed partial class AutonomousRaidSystem
     [Dependency] private SharedContainerSystem _containers = default!;
 
     private const float SightRange = 8.5f;
+    private const float CloseContactRange = 3f;
     private const int MemoryCapacity = 64;
     private static readonly TimeSpan MemoryDuration = TimeSpan.FromSeconds(55);
 
@@ -155,8 +156,8 @@ public sealed partial class AutonomousRaidSystem
             npc.Comp.NextEquipmentCheck = now + TimeSpan.FromSeconds(2.4 + _random.NextFloat(0, .6f));
             ReadInventory(npc);
             CheckAtmosphere(npc, xform);
-            ReadyRaidWeapon(npc, raid);
             UpdateRaidLighting(npc, raid, now);
+            ReadyRaidWeapon(npc, raid);
         }
 
         Observe(npc, xform, raid, now);
@@ -208,10 +209,15 @@ public sealed partial class AutonomousRaidSystem
 
             if (npc.Comp.VisibleHostiles.Count == 0)
                 fightScore -= 11;
-            else if (raid.Mission.Kind == RaidMission.Nuclear && raid.Phase == RaidPhase.Active
-                && npc.Comp.LastAggressor == threat && xform.Coordinates.TryDistance(EntityManager, contact, out var combatDistance)
-                && combatDistance < 5f && damage < 45f)
-                fightScore = MathF.Max(fightScore, NuclearFightPriority - .5f);
+            else if (raid.Phase == RaidPhase.Active && !npc.Comp.NeedsAir && damage < 45f
+                && npc.Comp.VisibleHostiles.Contains(threat)
+                && xform.Coordinates.TryDistance(EntityManager, contact, out var combatDistance))
+            {
+                if (combatDistance <= CloseContactRange)
+                    fightScore = MathF.Max(fightScore, NuclearFightPriority);
+                else if (raid.Mission.Kind == RaidMission.Nuclear && npc.Comp.LastAggressor == threat && combatDistance < 5f)
+                    fightScore = MathF.Max(fightScore, NuclearFightPriority - .5f);
+            }
 
             Consider(ref order, new RaidOrder(RaidIntent.Fight, fightScore, npc.Comp.ContactSearchPoint ?? contact, threat));
         }
@@ -275,7 +281,11 @@ public sealed partial class AutonomousRaidSystem
             && TryComp(npc, out DoAfterComponent? doing) && doing.DoAfters.Count > 0)
             return;
 
+        var finishedSupport = npc.Comp.Intent is RaidIntent.Treat or RaidIntent.Rescue
+            && order.Intent is RaidIntent.Move or RaidIntent.Hold or RaidIntent.Fight;
         SetOrder(npc, brain, order);
+        if (finishedSupport && npc.Comp.Intent == order.Intent)
+            ReadyRaidWeapon(npc, raid);
     }
 
     private static void Consider(ref RaidOrder order, RaidOrder candidate)
@@ -502,7 +512,9 @@ public sealed partial class AutonomousRaidSystem
             return IsAssaultOpponent(raid, target);
 
         var assault = raid.Phase == RaidPhase.Active && npc.Comp.Aggression > .67f && npc.Comp.Role != RaidRole.Medic;
-        return (assault || _combatMode.IsInCombatMode(target)) && _factions.IsFactionHostile(RaidFaction, target);
+        var closePlayer = raid.Phase == RaidPhase.Active && HasComp<ActorComponent>(target)
+            && CanSee(npc, target, CloseContactRange);
+        return (closePlayer || assault || _combatMode.IsInCombatMode(target)) && _factions.IsFactionHostile(RaidFaction, target);
     }
 
     private bool CanSee(EntityUid viewer, EntityUid target, float range)
@@ -882,7 +894,7 @@ public sealed partial class AutonomousRaidSystem
         state.NextProgressCheck = now + TimeSpan.FromSeconds(2.5);
         var previous = state.LastProgress;
         state.LastProgress = xform.Coordinates;
-        if (!terminal && (previous == null || steering.Pathfind || _raidDoorActions.IsRunning(steering.DoAfterId)
+        if (!terminal && (previous == null || steering.Pathfind || _raidDoAfter.IsRunning(steering.DoAfterId)
             || (state.DoorBreakTarget != null && now < state.DoorBreakTouch + TimeSpan.FromSeconds(1.6)
                 && now < state.DoorBreakProgress + DoorWorkTimeout) ||
             TryComp(npc, out DoAfterComponent? doing) && doing.DoAfters.Count > 0))
@@ -901,6 +913,12 @@ public sealed partial class AutonomousRaidSystem
 
         if (state.FailedMoves <= 2 && TryUnblockDoor(npc))
         {
+            if (!terminal)
+            {
+                state.FailedMoves = 0;
+                return;
+            }
+
             state.RetryMovementAt = now + TimeSpan.FromSeconds(.8);
             StopMoving(npc);
             return;

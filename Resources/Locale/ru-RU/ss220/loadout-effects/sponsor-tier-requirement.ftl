@@ -1,1 +1,1 @@
-sponsor-tier-insufficient = Требуется уровень подписки [color=yellow]{$tier}[/color]!
+sponsor-tier-insufficient = Требуется роль команды: [color=yellow]{$tier}[/color].

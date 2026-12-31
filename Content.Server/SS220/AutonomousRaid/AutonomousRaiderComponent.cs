@@ -1,7 +1,9 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Numerics;
+using Content.Shared.Preferences;
 using Content.Shared.SS220.AutonomousRaid;
+using Content.Shared.SS220.TTS;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -11,6 +13,8 @@ namespace Content.Server.SS220.AutonomousRaid;
 public sealed partial class AutonomousRaiderComponent : Component
 {
     [ViewVariables] public EntityUid Raid;
+    internal HumanoidCharacterProfile? VoiceProfile;
+    internal TtsVoice? AssignedVoice;
     [ViewVariables] public EntityUid? IssuedWeapon;
     public readonly List<EntityUid> IssuedMagazines = new();
     [ViewVariables] public int RecoveryCount;

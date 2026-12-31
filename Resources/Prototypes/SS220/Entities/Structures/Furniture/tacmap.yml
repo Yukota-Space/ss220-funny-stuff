@@ -43,7 +43,18 @@
   components:
   - type: Sprite
     layers:
+      - texture: SS220/NormalMaps/tactical_board.png
+        copyToShaderParameters:
+          layerKey: baseRelief
+          parameterTexture: NormalSheet
+          parameterUV: NormalRect
       - state: map
+        map: [baseRelief]
+  - type: NormalMappedSprite
+    layers: [baseRelief]
+  - type: Icon
+    sprite: SS220/Objects/Misc/sec_tacmap.rsi
+    state: map
   - type: TabletopGame
     boardName: tabletop-frankenstein-tacmap
     size: 678,591
@@ -61,7 +72,18 @@
   components:
     - type: Sprite
       layers:
+      - texture: SS220/NormalMaps/tactical_board.png
+        copyToShaderParameters:
+          layerKey: baseRelief
+          parameterTexture: NormalSheet
+          parameterUV: NormalRect
       - state: map_nox
+        map: [baseRelief]
+    - type: NormalMappedSprite
+      layers: [baseRelief]
+    - type: Icon
+      sprite: SS220/Objects/Misc/sec_tacmap.rsi
+      state: map_nox
     - type: TabletopGame
       boardName: tabletop-nox-tacmap
       size: 678,591
@@ -79,7 +101,18 @@
   components:
     - type: Sprite
       layers:
+      - texture: SS220/NormalMaps/tactical_board.png
+        copyToShaderParameters:
+          layerKey: baseRelief
+          parameterTexture: NormalSheet
+          parameterUV: NormalRect
       - state: map_axioma
+        map: [baseRelief]
+    - type: NormalMappedSprite
+      layers: [baseRelief]
+    - type: Icon
+      sprite: SS220/Objects/Misc/sec_tacmap.rsi
+      state: map_axioma
     - type: TabletopGame
       boardName: tabletop-axioma-tacmap
       size: 678,591
@@ -97,7 +130,18 @@
   components:
     - type: Sprite
       layers:
+      - texture: SS220/NormalMaps/tactical_board.png
+        copyToShaderParameters:
+          layerKey: baseRelief
+          parameterTexture: NormalSheet
+          parameterUV: NormalRect
       - state: map_eclipse
+        map: [baseRelief]
+    - type: NormalMappedSprite
+      layers: [baseRelief]
+    - type: Icon
+      sprite: SS220/Objects/Misc/sec_tacmap.rsi
+      state: map_eclipse
     - type: TabletopGame
       boardName: tabletop-eclipse-tacmap
       size: 678,591

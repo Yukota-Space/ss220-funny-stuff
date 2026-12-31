@@ -350,7 +350,9 @@ public sealed class TtsVoicePreferencesSerializer : ITypeSerializer<TtsVoicePref
             if (Enum.TryParse<TtsProvider>(key, out var provider))
             {
                 keyValidationNode = new ValidatedValueNode(node.GetKeyNode(key));
-                if (valueValidationNode is not ErrorNode &&
+                if (TtsVoice.IsLocalSpeakerId(provider, value.Value))
+                    valueValidationNode = new ValidatedValueNode(value);
+                else if (valueValidationNode is not ErrorNode &&
                     protoMan.TryIndex<TtsVoicePrototype>(value.Value, out var ttsVoice) &&
                     ttsVoice.Provider != provider)
                 {

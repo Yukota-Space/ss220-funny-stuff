@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.DisplacementMap;
+using Content.Client.SS220.Appearance; //SS220-hair-physics
 using Content.Shared.Body;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Markings;
@@ -19,6 +20,7 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
     [Dependency] private readonly DisplacementMapSystem _displacement = default!;
     [Dependency] private readonly MarkingManager _marking = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private readonly HairMotionSystem _hairMotion = default!; //SS220-hair-physics
 
     public override void Initialize()
     {
@@ -215,6 +217,11 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
 
                 if (displacement != null && proto.CanBeDisplaced)
                     _displacement.TryAddDisplacement(displacement, (target, target.Comp), index + i + 1, layerId, out _);
+
+                //SS220-hair-physics begin
+                if (proto.BodyPart == HumanoidVisualLayers.Hair)
+                    _hairMotion.Track(target, layerId);
+                //SS220-hair-physics end
             }
 
             applied.Add(marking);
@@ -239,6 +246,11 @@ public sealed class VisualBodySystem : SharedVisualBodySystem
                     continue;
 
                 var layerId = $"{proto.ID}-{rsi.RsiState}";
+
+                //SS220-hair-physics begin
+                if (proto.BodyPart == HumanoidVisualLayers.Hair)
+                    _hairMotion.Untrack(target, layerId);
+                //SS220-hair-physics end
 
                 // If this marking is one that can be displaced, we need to remove the displacement as well; otherwise
                 // altering a marking at runtime can lead to the renderer falling over.

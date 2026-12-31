@@ -1,2 +1,2 @@
-ui-options-visibility-memory = Память видимости
-ui-options-visibility-memory-tooltip = Заменяет чёрную тень серой дымкой. За границей обзора видна только знакомая обстановка: персонажи и новые изменения скрыты.
+ui-options-visibility-memory = Полупрозрачная тень вне обзора
+ui-options-visibility-memory-tooltip = За пределами обзора пол и стены затемнены. Персонажи, предметы и эффекты скрыты.

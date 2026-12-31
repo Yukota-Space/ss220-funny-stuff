@@ -34,7 +34,7 @@ public partial class SharedTtsSystem
                 if (voice.Provider == provider && IsPassVoiceRequirements(voice, data))
                     result.Add(provider, voiceId);
             }
-            else if (provider == TtsProvider.Silero && TtsVoice.IsLocalSileroId(voiceId.Id))
+            else if (TtsVoice.IsLocalSpeakerId(provider, voiceId.Id))
             {
                 // Preserve a selected model speaker when the local inference service is temporarily offline.
                 result.Add(provider, voiceId);

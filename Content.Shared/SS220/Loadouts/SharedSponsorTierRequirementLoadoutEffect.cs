@@ -9,7 +9,7 @@ using Robust.Shared.Utility;
 namespace Content.Shared.SS220.Loadouts;
 
 /// <summary>
-/// Checks for a SponsorTier requirement to be met.
+/// Checks an exact staff assignment. Qualified prototypes keep their legacy names.
 /// </summary>
 public abstract partial class SharedSponsorTierRequirementLoadoutEffect : LoadoutEffect
 {
@@ -24,16 +24,7 @@ public abstract partial class SharedSponsorTierRequirementLoadoutEffect : Loadou
 
     protected bool CheckRequirement(SponsorTier[] playerTiers)
     {
-        var result = false;
-        foreach (var tier in playerTiers)
-        {
-            result = IsExact ? tier == Requirement : (int)tier >= (int)Requirement;
-
-            if (result)
-                break;
-        }
-
-        return result;
+        return DiscordSponsorInfo.IsStaffRole(Requirement) && Array.IndexOf(playerTiers, Requirement) >= 0;
     }
 
     protected FormattedMessage FormInsufficientReason(IPrototypeManager prototypeManager)

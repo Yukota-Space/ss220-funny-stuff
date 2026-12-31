@@ -1,0 +1,22 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<BoxContainer xmlns="https://spacestation14.io" SeparationOverride="12">
+    <BoxContainer Name="Sidebar" MinWidth="160" MaxWidth="228" Orientation="Vertical" VerticalAlignment="Top" SeparationOverride="5">
+        <Label Text="{Loc 'ss220-marking-region'}" StyleClasses="LabelSubText"/>
+        <OptionButton Name="Region" RectClipContent="True"/>
+        <Label Text="{Loc 'ss220-marking-layer'}" StyleClasses="LabelSubText"/>
+        <OptionButton Name="Layer" RectClipContent="True"/>
+        <LineEdit Name="Search" PlaceHolder="{Loc 'ss220-marking-search'}" Margin="0 5 0 0"/>
+        <BoxContainer SeparationOverride="4">
+            <Button Name="SelectedOnly" ToggleMode="True" Text="{Loc 'ss220-marking-selected'}"/>
+            <Button Name="Order" ToggleMode="True" Text="{Loc 'ss220-marking-order'}"/>
+        </BoxContainer>
+        <Label Name="CountLabel" StyleClasses="LabelSubText"/>
+    </BoxContainer>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <Label Name="EmptyState" Visible="False" ClipText="True" Margin="4 12"/>
+        <ScrollContainer Name="Browser" VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True">
+            <BoxContainer Name="Cards" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4"/>
+        </ScrollContainer>
+        <ScrollContainer Name="Sorting" Visible="False" VerticalExpand="True" HScrollEnabled="False"/>
+    </BoxContainer>
+</BoxContainer>

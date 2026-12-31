@@ -94,6 +94,18 @@ public sealed partial class AutonomousRaidSystem
 
             if (rounds > 0)
             {
+                if (!CanStartAction(npc))
+                    return;
+
+                if (_hands.GetActiveItem(npc.Owner) != weapon
+                    && (npc.Comp.DoorBreakTarget == null || now >= npc.Comp.DoorBreakTouch + TimeSpan.FromSeconds(1.6))
+                    && !TryPrepareCombatHand(npc, weapon))
+                {
+                    DeferCombatGun(npc.Comp, weapon, now);
+                    RunMelee(npc, raid, target, position, now);
+                    return;
+                }
+
                 var clear = _interaction.InRangeUnobstructed(npc.Owner, target, SightRange,
                     CollisionGroup.Impassable | CollisionGroup.InteractImpassable);
                 if (!clear)
@@ -114,7 +126,7 @@ public sealed partial class AutonomousRaidSystem
 
                 npc.Comp.FirePosition = null;
                 StopMoving(npc);
-                if (now < npc.Comp.NextAction || !CanStartAction(npc) || !_guns.CanShoot(firearm))
+                if (now < npc.Comp.NextAction || !_guns.CanShoot(firearm))
                     return;
 
                 if (!TryReadyCombatGun(npc, weapon))

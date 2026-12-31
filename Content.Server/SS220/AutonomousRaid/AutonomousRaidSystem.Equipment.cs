@@ -498,20 +498,76 @@ public sealed partial class AutonomousRaidSystem
 
     private bool TryUnblockDoor(Entity<AutonomousRaiderComponent> npc)
     {
-        if (!TryComp(npc, out NPCSteeringComponent? steering) ||
-            !steering.CurrentPath.TryPeek(out var node) ||
-            !TryComp(node.GraphUid, out MapGridComponent? grid))
+        if (!TryComp(npc, out NPCSteeringComponent? steering))
             return false;
 
-        foreach (var target in _map.GetLocalAnchoredEntities(node.GraphUid, grid, node.Box))
+        var count = 0;
+        foreach (var node in steering.CurrentPath)
         {
-            if (TryComp(target, out DoorComponent? door) &&
-                door.State != DoorState.Open &&
-                _interaction.InRangeUnobstructed(npc.Owner, target))
-                return OperateDoor(npc, target, door);
+            if (++count > 3)
+                break;
+
+            if ((node.Data.Flags & Content.Shared.NPC.PathfindingBreadcrumbFlag.Door) == 0
+                || !TryComp(node.GraphUid, out MapGridComponent? grid))
+                continue;
+
+            foreach (var target in _map.GetLocalAnchoredEntities(node.GraphUid, grid, node.Box))
+            {
+                if (TryWorkNearbyDoor(npc, target))
+                    return true;
+            }
         }
 
-        return false;
+        // No path can be reported before the door ever appears in CurrentPath.
+        if (steering.Status != SteeringStatus.NoPath && steering.CurrentPath.Count != 0)
+            return false;
+
+        var xform = Transform(npc);
+        if (xform.GridUid is not { } gridUid || _transform.GetGrid(steering.Coordinates) != gridUid)
+            return false;
+
+        var origin = _transform.WithEntityId(xform.Coordinates, gridUid).Position;
+        var destination = _transform.WithEntityId(steering.Coordinates, gridUid).Position;
+        EntityUid? nearest = null;
+        var best = float.PositiveInfinity;
+        foreach (var candidate in npc.Comp.KnownDoors)
+        {
+            if (candidate.Value.Cost <= 0 || TerminatingOrDeleted(candidate.Key)
+                || _transform.GetGrid(candidate.Value.Position) != gridUid
+                || !TryComp(candidate.Key, out DoorComponent? door) || door.State == DoorState.Open)
+                continue;
+
+            var center = _transform.WithEntityId(candidate.Value.Position, gridUid).Position;
+            var distance = Vector2.DistanceSquared(origin, center);
+            if (distance >= best || !IsImmediateRouteDoor(origin, destination, center)
+                || !_interaction.InRangeUnobstructed(npc.Owner, candidate.Key))
+                continue;
+
+            nearest = candidate.Key;
+            best = distance;
+        }
+
+        return nearest is { } blocked && TryWorkNearbyDoor(npc, blocked);
+    }
+
+    internal static bool IsImmediateRouteDoor(Vector2 origin, Vector2 destination, Vector2 center)
+    {
+        var route = destination - origin;
+        var offset = center - origin;
+        var length = route.LengthSquared();
+        if (length < .01f || offset.LengthSquared() > 2.25f)
+            return false;
+
+        var along = Vector2.Dot(offset, route) / length;
+        return along > 0f && along <= 1f && (offset - along * route).LengthSquared() <= .25f;
+    }
+
+    private bool TryWorkNearbyDoor(Entity<AutonomousRaiderComponent> npc, EntityUid target)
+    {
+        return TryComp(target, out DoorComponent? door) && door.State != DoorState.Open
+            && !EntityManager.IsQueuedForDeletion(target)
+            && _interaction.InRangeUnobstructed(npc.Owner, target)
+            && OperateDoor(npc, target, door);
     }
 
     private float Damage(EntityUid uid)

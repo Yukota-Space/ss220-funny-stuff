@@ -4,6 +4,7 @@
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          xmlns:ui="clr-namespace:Content.Client.Lobby.UI"
          xmlns:signature="clr-namespace:Content.Client.SS220.Signature"
+         xmlns:appearance="clr-namespace:Content.Client.SS220.Appearance"
          xmlns:profile="clr-namespace:Content.Client.Lobby.UI.ProfileEditorControls"
          xmlns:ss220-tts="clr-namespace:Content.Client.SS220.TTS.UI"
          HorizontalExpand="True">
@@ -11,30 +12,20 @@
         <BoxContainer Orientation="Vertical" Margin="10 10 10 10" HorizontalExpand="True">
             <!-- Middle container -->
             <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True">
-                <!-- Name box-->
-                <BoxContainer Orientation="Vertical">
-                    <ui:HighlightedContainer>
-                        <BoxContainer Orientation="Vertical">
-                            <ui:HighlightedContainer>
-                                <BoxContainer Orientation="Vertical">
-                                    <BoxContainer Orientation="Horizontal" VerticalExpand="True">
-                                        <Label Text="{Loc 'humanoid-profile-editor-name-label'}" />
-                                        <LineEdit Name="NameEdit" MinSize="270 0" VerticalAlignment="Center" Margin="5 0 0 0" />
-                                        <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
-                                    </BoxContainer>
-                                    <Button Name="RandomizeEverythingButton" HorizontalAlignment="Center"
-                                            HorizontalExpand="False" MaxWidth="256"
-                                            Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}" />
-                                    <RichTextLabel Name="WarningLabel" HorizontalExpand="False"
-                                                   VerticalExpand="True" MaxWidth="425"
-                                                   HorizontalAlignment="Left" />
-                                </BoxContainer>
-                            </ui:HighlightedContainer>
+                <ui:HighlightedContainer HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'humanoid-profile-editor-name-label'}" VerticalAlignment="Top"/>
+                        <LineEdit Name="NameEdit" SetWidth="170" VerticalAlignment="Top"/>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                            <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}"/>
+                            <Button Name="RandomizeEverythingButton"
+                                    Text="{Loc 'humanoid-profile-editor-randomize-everything-button'}"/>
                         </BoxContainer>
-                    </ui:HighlightedContainer>
-                </BoxContainer>
+                    </BoxContainer>
+                </ui:HighlightedContainer>
+                <Control HorizontalExpand="True"/>
                 <!-- Import/Export -->
-                <BoxContainer Orientation="Vertical" MinSize="60 0" HorizontalExpand="True" HorizontalAlignment="Right">
+                <BoxContainer Orientation="Vertical" MinSize="60 0" HorizontalAlignment="Right">
                     <ui:HighlightedContainer Name="ProfileHighlight">
                         <BoxContainer Orientation="Vertical">
                             <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}"/>
@@ -95,12 +86,7 @@
                                     <OptionButton Name="SpawnPriorityButton" HorizontalAlignment="Right" />
                                 </BoxContainer>
                                 <!-- SS220-TTS-Start -->
-                                <Collapsible Orientation="Vertical" HorizontalExpand="True" BodyVisible="True">
-                                    <CollapsibleHeading Title="{Loc 'ui-humanoid-profile-editor-tts-settings'}" />
-                                    <CollapsibleBody>
-                                        <ss220-tts:TtsVoicePreferencesTable Name="TtsVoicePreferencesTable" HorizontalExpand="True"/>
-                                    </CollapsibleBody>
-                                </Collapsible>
+                                <ss220-tts:TtsVoicePreferencesTable Name="TtsVoicePreferencesTable" HorizontalExpand="True"/>
                                 <!-- SS220-TTS-End -->
                             </BoxContainer>
                             <!-- Skin -->
@@ -118,16 +104,18 @@
                     </ScrollContainer>
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical">
-                    <!-- Jobs -->
-                    <OptionButton Name="PreferenceUnavailableButton" />
-                    <ScrollContainer VerticalExpand="True">
-                        <BoxContainer Name="JobList" Orientation="Vertical" />
+                    <!-- Jobs; SS220-preference-layout -->
+                    <OptionButton Name="PreferenceUnavailableButton"/>
+                    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True"
+                                     ReserveScrollbarSpace="True">
+                        <BoxContainer Name="JobList" Orientation="Vertical" HorizontalExpand="True"/>
                     </ScrollContainer>
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical" Margin="10">
-                    <!-- Antags -->
-                    <ScrollContainer VerticalExpand="True">
-                        <BoxContainer Name="AntagList" Orientation="Vertical" />
+                    <!-- Antags; SS220-preference-layout -->
+                    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True"
+                                     ReserveScrollbarSpace="True">
+                        <BoxContainer Name="AntagList" Orientation="Vertical" HorizontalExpand="True"/>
                     </ScrollContainer>
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical" Margin="10">
@@ -137,8 +125,8 @@
                     </ScrollContainer>
                 </BoxContainer>
                 <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="10">
-                    <!-- Markings -->
-                    <humanoid:MarkingPicker Name="Markings" HorizontalExpand="True" VerticalExpand="True" />
+                    <!-- SS220-appearance-catalog -->
+                    <appearance:AppearanceMarkingPicker Name="Markings" HorizontalExpand="True" VerticalExpand="True" />
                 </BoxContainer>
                 <BoxContainer Name="CAfkPreferences" Orientation="Vertical" Margin="10">
                     <!-- Afk preferences -->

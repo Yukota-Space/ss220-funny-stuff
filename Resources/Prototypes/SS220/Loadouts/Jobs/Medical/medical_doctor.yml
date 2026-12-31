@@ -30,9 +30,7 @@
 # Glasses
 - type: loadout
   id: CyberMedVisor
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     eyes: ClothingSponsorCyberMedVisor
 
@@ -105,9 +103,7 @@
 # Outerclothing
 - type: loadout
   id: CyberJacketMed
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsorCyberJacketMed
 

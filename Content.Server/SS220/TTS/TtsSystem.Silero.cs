@@ -2,7 +2,6 @@ using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Configuration;
-using System.Collections.Concurrent;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -28,8 +27,6 @@ public partial class TtsSystem
 
         private readonly HttpClient _httpClient = CreateHttpClient();
 
-        private readonly ConcurrentDictionary<TtsCacheKey, TtsResponse> _responsesInProgress = new();
-
         protected override string SawmillName => "silero_handler";
 
         protected override TtsProvider Provider => TtsProvider.Silero;
@@ -44,11 +41,7 @@ public partial class TtsSystem
                     : new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", v);
                 _apiToken = v;
             }, true);
-            ConfigurationManager.OnValueChanged(CCVars220.TtsSileroMaxCache, v =>
-            {
-                Cache.Limit = v;
-                Cache.Trim();
-            }, true);
+            ConfigurationManager.OnValueChanged(CCVars220.TtsSileroMaxCache, v => Cache.Limit = v, true);
         }
 
         public override string PrepareText(string sanitizedText, TtsKind kind)
@@ -69,42 +62,8 @@ public partial class TtsSystem
 
             ObserveWanted();
 
-            var cacheKey = new TtsCacheKey(TtsCacheKey.DefaultDivider, text, speaker, kind.ToString());
-
-            if (Cache.TryGet(cacheKey, out var data))
-            {
-                ObserveReused();
-                Log.Debug($"Use cached sound for '{text}' speech by '{speaker}' speaker");
-                return data.Value.GetReference();
-            }
-
-            try
-            {
-                if (!_responsesInProgress.TryGetValue(cacheKey, out var response) || response.Task is null)
-                {
-                    response = TtsResponseManager.Rent();
-                    var task = StartRequest(text, speaker, kind, response);
-                    response.Task = task;
-                    _responsesInProgress[cacheKey] = response;
-                }
-
-                using var pendingReference = response.GetReference();
-                var isSuccess = await response.Task;
-
-                if (isSuccess)
-                {
-                    Cache.Cache(cacheKey, response);
-                    return response.GetReference();
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            finally
-            {
-                _responsesInProgress.TryRemove(cacheKey, out _);
-            }
+            var cacheKey = TtsCache.Key(_apiUrl, speaker, kind.ToString(), text);
+            return await Cache.GetOrGenerate(cacheKey, response => StartRequest(text, speaker, kind, response), ObserveReused);
         }
 
         private async Task<bool> StartRequest(string text, string speaker, TtsKind kind, TtsResponse response)

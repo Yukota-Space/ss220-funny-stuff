@@ -16,6 +16,9 @@
                 <CheckBox Name="LightingPostProcessCheckBox" Text="{Loc 'ui-options-lighting-postprocess'}"/> <!-- SS220 lighting-overhaul -->
                 <CheckBox Name="NormalMapsCheckBox" Text="{Loc 'ui-options-normal-maps'}" ToolTip="{Loc 'ui-options-normal-maps-tooltip'}" /> <!-- SS220-normal-maps -->
                 <CheckBox Name="VisibilityMemoryCheckBox" Text="{Loc 'ui-options-visibility-memory'}" ToolTip="{Loc 'ui-options-visibility-memory-tooltip'}" /> <!-- SS220-visibility-memory -->
+                <CheckBox Name="FloorReflectionsCheckBox" Text="{Loc 'ui-options-floor-reflections'}" ToolTip="{Loc 'ui-options-floor-reflections-tooltip'}" /> <!-- SS220-floor-reflections -->
+                <ui:OptionSlider Name="FloorReflectionIntensitySlider" Title="{Loc 'ui-options-floor-reflection-intensity'}" /> <!-- SS220-floor-reflections -->
+                <CheckBox Name="HairPhysicsCheckBox" Text="{Loc 'ui-options-hair-physics'}" ToolTip="{Loc 'ui-options-hair-physics-tooltip'}" /> <!-- SS220-hair-physics -->
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
                 <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />

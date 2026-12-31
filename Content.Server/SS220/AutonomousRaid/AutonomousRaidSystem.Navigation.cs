@@ -54,7 +54,7 @@ public sealed partial class AutonomousRaidSystem
         if (xform.GridUid == null || state.PerformingEva || !_blocker.CanMove(npc)
             || TryComp(npc, out BuckleComponent? buckle) && buckle.Buckled
             || TryComp(npc, out DoAfterComponent? doing) && doing.DoAfters.Count > 0
-            || TryComp(npc, out NPCSteeringComponent? activeSteering) && _raidDoorActions.IsRunning(activeSteering.DoAfterId)
+            || TryComp(npc, out NPCSteeringComponent? activeSteering) && _raidDoAfter.IsRunning(activeSteering.DoAfterId)
             || state.DoorBreakTarget != null && now < state.DoorBreakTouch + TimeSpan.FromSeconds(1.6)
                 && now < state.DoorBreakProgress + DoorWorkTimeout
             || state.Intent is RaidIntent.Pilot or RaidIntent.Surrender or RaidIntent.Captive
@@ -113,22 +113,30 @@ public sealed partial class AutonomousRaidSystem
             {
                 state.WatchdogGoal = desired;
                 state.WatchdogBestDistance = distance;
+                state.WatchdogPathCount = pathCount > 0 ? pathCount : int.MaxValue;
                 state.WatchdogGoalProgressAt = now;
             }
             else if (distance + .4f < state.WatchdogBestDistance || pathCount > 0 && pathCount < state.WatchdogPathCount)
             {
                 state.WatchdogBestDistance = Math.Min(distance, state.WatchdogBestDistance);
+                if (pathCount > 0)
+                    state.WatchdogPathCount = Math.Min(pathCount, state.WatchdogPathCount);
                 state.WatchdogGoalProgressAt = now;
             }
         }
         else
             state.WatchdogGoal = null;
 
-        state.WatchdogPathCount = pathCount;
         var still = now - state.WatchdogMovementAt >= TimeSpan.FromSeconds(state.Intent == RaidIntent.Hold ? 8 : 6);
         var circling = state.WatchdogGoal != null && now - state.WatchdogGoalProgressAt >= TimeSpan.FromSeconds(16);
         if ((!still && !circling) || now < state.NextWatchdogRetry)
             return false;
+
+        if (goal != null && TryUnblockDoor(npc))
+        {
+            state.NextWatchdogRetry = now + TimeSpan.FromSeconds(1);
+            return false;
+        }
 
         state.WatchdogAttempts = Math.Min(4, state.WatchdogAttempts + 1);
         state.WatchdogRecoveries++;

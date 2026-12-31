@@ -1,2 +1,2 @@
-ui-options-visibility-memory = Remember explored areas
-ui-options-visibility-memory-tooltip = Replaces black fog with a gray veil. Beyond sight you see only the last observed surroundings, never live characters or new changes.
+ui-options-visibility-memory = Translucent field-of-view shadow
+ui-options-visibility-memory-tooltip = Floors and walls outside your view are dimmed. Characters, items and effects remain hidden.

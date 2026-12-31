@@ -26,8 +26,8 @@ public abstract partial class SharedTtsSystem : EntitySystem
     protected bool TtsEnabled = false;
 
     private readonly HashSet<TtsProvider> _enabledProviders = [];
-    private HashSet<string>? _sileroSpeakers;
-    private readonly List<TtsVoice> _localSileroVoices = new();
+    private readonly Dictionary<TtsProvider, HashSet<string>> _speakerCatalogs = [];
+    private readonly Dictionary<TtsProvider, List<TtsVoice>> _localVoices = [];
     private readonly Dictionary<string, TtsVoice> _voicesById = new(StringComparer.Ordinal);
 
     public static readonly TtsVoicePreferences DefaultVoicePreferences = new()
@@ -143,9 +143,9 @@ public abstract partial class SharedTtsSystem : EntitySystem
     /// <inheritdoc cref="TryGetAvailableVoice(TtsVoicePreferences, out TtsVoice?)"/>
     public bool TryGetAvailableVoiceId(TtsVoicePreferences preferences, [NotNullWhen(true)] out ProtoId<TtsVoicePrototype>? voiceId)
     {
-        foreach (var (_, id) in preferences)
+        foreach (var (provider, id) in preferences)
         {
-            if (TryGetVoice(id, out var voice) && IsVoiceOffered(voice))
+            if (TryGetVoice(id, out var voice) && voice.Provider == provider && IsVoiceOffered(voice))
             {
                 voiceId = id;
                 return true;
@@ -180,6 +180,26 @@ public abstract partial class SharedTtsSystem : EntitySystem
             return true;
         }
 
+        // The bundled XTTS service can provide its own default recording.
+        if (_speakerCatalogs.TryGetValue(TtsProvider.NTTS, out var speakers) && speakers.Contains("default")
+            && TryGetVoice("default", out var configured) && configured.Provider == TtsProvider.NTTS
+            && configured.Speaker == "default" && !configured.EditorHidden && configured.Requirement == null
+            && IsVoiceOffered(configured))
+        {
+            protoId = new ProtoId<TtsVoicePrototype>(configured.ID);
+            return true;
+        }
+
+        if (_localVoices.TryGetValue(TtsProvider.NTTS, out var localVoices))
+        {
+            var defaultVoice = localVoices.Find(voice => voice.Speaker == "default");
+            if (defaultVoice != null && IsVoiceOffered(defaultVoice))
+            {
+                protoId = new ProtoId<TtsVoicePrototype>(defaultVoice.ID);
+                return true;
+            }
+        }
+
         foreach (var voice in _voicesById.Values)
         {
             if (voice.EditorHidden || voice.Requirement != null || !IsVoiceOffered(voice))
@@ -195,7 +215,7 @@ public abstract partial class SharedTtsSystem : EntitySystem
     public bool IsVoiceOffered(TtsVoice voice)
     {
         return IsProviderEnabled(voice.Provider)
-            && (voice.Provider != TtsProvider.Silero || _sileroSpeakers == null || _sileroSpeakers.Contains(voice.Speaker));
+            && (!_speakerCatalogs.TryGetValue(voice.Provider, out var speakers) || speakers.Contains(voice.Speaker));
     }
 
     public bool TryGetVoice(ProtoId<TtsVoicePrototype>? id, [NotNullWhen(true)] out TtsVoice? voice)
@@ -204,27 +224,30 @@ public abstract partial class SharedTtsSystem : EntitySystem
         return id is { } key && _voicesById.TryGetValue(key.Id, out voice);
     }
 
-    protected void SetSileroCatalog(string[]? speakers)
+    protected void SetSpeakerCatalog(TtsProvider provider, string[]? speakers)
     {
-        var names = speakers?.ToHashSet(StringComparer.Ordinal);
-        if (names == null ? _sileroSpeakers == null : _sileroSpeakers?.SetEquals(names) == true)
-            return;
-
-        _sileroSpeakers = names;
-        _localSileroVoices.Clear();
-        if (names != null)
+        if (speakers == null)
         {
+            if (!_speakerCatalogs.Remove(provider))
+                return;
+
+            _localVoices.Remove(provider);
+        }
+        else
+        {
+            var names = speakers.ToHashSet(StringComparer.Ordinal);
+            if (_speakerCatalogs.TryGetValue(provider, out var previous) && previous.SetEquals(names))
+                return;
+
+            _speakerCatalogs[provider] = names;
             var registered = _proto.EnumeratePrototypes<TtsVoicePrototype>()
-                .Where(voice => voice.Provider == TtsProvider.Silero)
+                .Where(voice => voice.Provider == provider)
                 .Select(voice => voice.Speaker)
                 .ToHashSet(StringComparer.Ordinal);
-            foreach (var speaker in names.Order(StringComparer.Ordinal))
-            {
-                if (registered.Contains(speaker))
-                    continue;
-
-                _localSileroVoices.Add(TtsVoice.FromLocalSilero(speaker));
-            }
+            _localVoices[provider] = names.Where(speaker => !registered.Contains(speaker))
+                .Order(StringComparer.Ordinal)
+                .Select(speaker => TtsVoice.FromLocalSpeaker(provider, speaker))
+                .ToList();
         }
 
         BuildVoiceCaches();

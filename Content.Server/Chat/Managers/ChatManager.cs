@@ -305,17 +305,6 @@ internal sealed partial class ChatManager : IChatManager
             wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", patronColor),("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
         }
 
-        //SS220-shlepi begin
-        var sponsorInfo = player.ContentData()?.SponsorInfo;
-        if (sponsorInfo is not null && !_adminManager.HasAdminFlag(player, AdminFlags.Admin))
-        {
-            if (sponsorInfo.Tiers.Any() && DiscordSponsorInfo.GetTierColor(sponsorInfo.Tiers.Max()) is { } sponsorColor)
-            {
-                wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", sponsorColor), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
-            }
-        }
-        //SS220-shlepi end
-
         // Corvax-Sponsors-Start
         if (_sponsorsManager.TryGetInfo(player.UserId, out var sponsorData) && sponsorData.OOCColor != null)
         {

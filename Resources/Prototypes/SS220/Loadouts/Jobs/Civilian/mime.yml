@@ -16,9 +16,7 @@
 # Head
 - type: loadout
   id: MoryakHead
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     head: ClothingHeadHatMoryak
 
@@ -33,9 +31,7 @@
 # Mask
 - type: loadout
   id: MoryakMask
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     mask: ClothingMaskMoryak
 
@@ -50,9 +46,7 @@
 # Jumpsuit
 - type: loadout
   id: MoryakJumpsuit
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     jumpsuit: ClothingUniformJumpsuitMoryak
 
@@ -72,9 +66,7 @@
 
 - type: loadout
   id: MoryakShoes
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     shoes: ClothingShoesMoryak
 

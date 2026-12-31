@@ -1,7 +1,6 @@
 using Content.Shared.SS220.TTS;
 using System.Buffers;
 using System.Collections.Concurrent;
-using System.Threading.Tasks;
 
 namespace Content.Server.SS220.TTS;
 
@@ -43,17 +42,10 @@ public partial class TtsSystem
 
     internal sealed class TtsResponse() : ReferenceCounter<TtsAudioBufferData>(new([], 0))
     {
-        public Task<bool>? Task;
-
         protected override void OnAllReferencesDisposed()
         {
             base.OnAllReferencesDisposed();
             TtsResponseManager.Return(this);
-        }
-
-        public void Dereference()
-        {
-            OnReferenceDisposed();
         }
     }
 }

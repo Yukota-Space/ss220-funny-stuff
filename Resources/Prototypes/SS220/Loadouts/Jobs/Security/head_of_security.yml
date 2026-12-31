@@ -82,9 +82,7 @@
 
 - type: loadout
   id: Outer1984HoS
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: HugeShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsor1984HoS
 

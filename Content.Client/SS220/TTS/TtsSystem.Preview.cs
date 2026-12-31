@@ -26,7 +26,16 @@ public sealed partial class TtsSystem
     private void InitializePreview()
     {
         SubscribeNetworkEvent<TtsVoiceTestFailedEvent>(OnVoiceTestFailed);
-        SubscribeNetworkEvent<TtsVoiceCatalogEvent>(args => SetSileroCatalog(args.SileroSpeakers));
+        // Do not offer unconfirmed prototype voices while joining a server.
+        SetSpeakerCatalog(TtsProvider.NTTS, []);
+        SetSpeakerCatalog(TtsProvider.Silero, []);
+        SetSpeakerCatalog(TtsProvider.Derp, []);
+        SubscribeNetworkEvent<TtsVoiceCatalogEvent>(args =>
+        {
+            SetSpeakerCatalog(TtsProvider.NTTS, args.NttsSpeakers);
+            SetSpeakerCatalog(TtsProvider.Silero, args.SileroSpeakers);
+            SetSpeakerCatalog(TtsProvider.Derp, args.DerpConfigured ? null : []);
+        });
     }
 
     public void RequestVoiceTest(ProtoId<TtsVoicePrototype> voiceId)

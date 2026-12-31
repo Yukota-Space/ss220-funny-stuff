@@ -52,9 +52,7 @@
 
 - type: loadout
   id: DevilHorns
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     head: ClothingHeadHatDevilHornsAlt
 
@@ -69,26 +67,20 @@
 
 - type: loadout
   id: JumpsuitJujutsuShlepa
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     jumpsuit: ClothingUniformJumpsuitJujutsuShlepa
 
 # Outer clothing
 - type: loadout
   id: OuterClothingJujutsuShlepa
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsorCoatJujutsuShlepa
 
 - type: loadout
   id: Outer1984
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: HugeShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsor1984
 
@@ -100,9 +92,7 @@
 
 - type: loadout
   id: GlassesujutsuShlepa
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     eyes: ClothingSponsorGlassesJujutsuShlepaSunglasses
 

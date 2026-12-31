@@ -21,7 +21,7 @@ public enum SponsorTier
     SeniorDevTeam,
     HeadDeveloper,
 
-    // Тиры подписок должны идти в конце, для упрощения вычисления лучшего уровня поддержки.
+    // Retained only to decode legacy Discord payloads and saved round-end events.
     Shlopa,
     BigShlopa,
     HugeShlopa,

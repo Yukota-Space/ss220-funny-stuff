@@ -28,7 +28,7 @@ public sealed partial class AutonomousRaidSystem
                     if (!TrySecureIssuedWeapon(npc, held) || _hands.IsHolding(member, held) || !IsPersonalItem(member, held))
                         allSecured = false;
                 }
-                else if (HasComp<BallisticAmmoProviderComponent>(held) && !TryCarrySpare(npc, held))
+                else if (HasComp<BallisticAmmoProviderComponent>(held) && !TryCarrySpare(member, held))
                     allSecured = false;
             }
             ReadInventory(npc);
@@ -57,9 +57,10 @@ public sealed partial class AutonomousRaidSystem
         return false;
     }
 
-    private void ReadyRaidWeapon(Entity<AutonomousRaiderComponent> npc, AutonomousRaidComponent raid)
+    internal void ReadyRaidWeapon(Entity<AutonomousRaiderComponent> npc, AutonomousRaidComponent raid)
     {
-        if (raid.Phase != RaidPhase.Active || npc.Comp.PerformingEva || npc.Comp.Intent == RaidIntent.Captive || !CanStartAction(npc))
+        if (raid.Phase != RaidPhase.Active || npc.Comp.PerformingEva || npc.Comp.Intent == RaidIntent.Captive
+            || npc.Comp.ReloadWeapon != null || !CanStartAction(npc))
             return;
 
         var gun = FindGun(npc);
@@ -86,7 +87,9 @@ public sealed partial class AutonomousRaidSystem
             }
         }
 
-        if (npc.Comp.Intent is (RaidIntent.Hold or RaidIntent.Move) && !_hands.IsHolding(npc.Owner, weapon))
+        if (npc.Comp.Intent is (RaidIntent.Hold or RaidIntent.Move or RaidIntent.Fight)
+            && _hands.GetActiveItem(npc.Owner) != weapon
+            && !(npc.Comp.DoorBreakTarget != null && _time.CurTime < npc.Comp.DoorBreakTouch + DoorWorkTimeout))
             TryPrepareCombatHand(npc, weapon);
     }
 

@@ -358,9 +358,18 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         // If seek has arrived at the target node for example then immediately re-steer.
         var forceSteer = true;
 
-        if (steering.CanSeek && !TrySeek(uid, mover, steering, body, xform, offsetRot, moveSpeed, interest, frameTime, ref forceSteer))
+        var waitingAtRaidDoor = false;
+        if (steering.CanSeek && !TrySeek(uid, mover, steering, body, xform, offsetRot, moveSpeed, interest, frameTime,
+                ref forceSteer, out waitingAtRaidDoor))
         {
             SetDirection(uid, mover, steering, Vector2.Zero);
+            return;
+        }
+
+        if (waitingAtRaidDoor)
+        {
+            steering.LastSteerDirection = Vector2.Zero;
+            SetDirection(uid, mover, steering, Vector2.Zero, clear: false);
             return;
         }
 

@@ -184,6 +184,11 @@ binds:
 - function: ActivateItemInHand
   type: State
   key: Z
+#SS220-gun-bolt-bind
+- function: ToggleGunBolt
+  type: State
+  key: R
+  mod1: Alt
 #SS220 weapon overhaul begin
 - function: ToggleOffset
   type: State

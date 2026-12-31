@@ -3,6 +3,7 @@
     <BoxContainer Margin="4 0" Orientation="Vertical">
         <ItemList Name="MusicList" SelectMode="Button" Margin="3 3 3 3"
         HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="8"/>
+        <Button Access="Public" Name="ChooseMp3Button" Text="{Loc 'station-music-choose'}" />
         <!-- SS220-jukebox-tweak-begin -->
         <BoxContainer Orientation="Vertical">
             <Label Name="Volume" Text="{Loc 'jukebox-menu-slidervolume'}" />

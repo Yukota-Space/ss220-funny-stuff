@@ -69,7 +69,7 @@ public partial class SharedTtsSystem
         _voicesById.Clear();
         foreach (var configured in _proto.EnumeratePrototypes<TtsVoicePrototype>())
             _voicesById.Add(configured.ID, TtsVoice.FromPrototype(configured));
-        foreach (var local in _localSileroVoices)
+        foreach (var local in _localVoices.Values.SelectMany(voices => voices))
             _voicesById.TryAdd(local.ID, local);
 
         foreach (var proto in _voicesById.Values)

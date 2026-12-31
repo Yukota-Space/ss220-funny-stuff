@@ -15,7 +15,7 @@ namespace Content.Server.SS220.AutonomousRaid;
 public sealed partial class AutonomousRaidSystem
 {
     [Dependency] private SharedCuffableSystem _hostageCuffs = default!;
-    [Dependency] private SharedDoAfterSystem _hostageDoAfter = default!;
+    [Dependency] private SharedDoAfterSystem _raidDoAfter = default!;
 
     private static readonly EntProtoId RaidRestraints = "Handcuffs";
     private static readonly TimeSpan CaptiveAttemptWindow = TimeSpan.FromSeconds(12);
@@ -481,7 +481,7 @@ public sealed partial class AutonomousRaidSystem
         foreach (var action in component.DoAfters.Values)
         {
             if (action.Args.Event is not AddCuffDoAfterEvent || action.Args.Target != target
-                || action.Args.Used != restraints || !_hostageDoAfter.IsRunning(action.Id, component))
+                || action.Args.Used != restraints || !_raidDoAfter.IsRunning(action.Id, component))
                 continue;
 
             pending = action.Id;
@@ -496,7 +496,7 @@ public sealed partial class AutonomousRaidSystem
         if (raid.HostageStatus == RaidHostageStatus.Apprehending && raid.HostageCustodian is { } guard
             && raid.HostageCaptive is { } target && raid.HostageCuffs is { } restraints
             && TryGetCaptureAction(guard, target, restraints, out var pending))
-            _hostageDoAfter.Cancel(pending);
+            _raidDoAfter.Cancel(pending);
     }
 
     private void ReleaseHostageState(AutonomousRaidComponent raid)

@@ -146,6 +146,7 @@ public sealed partial class HumanoidProfileEditor
                 category = new BoxContainer
                 {
                     Orientation = LayoutOrientation.Vertical,
+                    HorizontalExpand = true, // SS220-preference-layout
                     Name = department.ID,
                     ToolTip = Loc.GetString("humanoid-profile-editor-jobs-amount-in-department-tooltip",
                         ("departmentName", departmentName))
@@ -192,10 +193,12 @@ public sealed partial class HumanoidProfileEditor
                 var jobContainer = new BoxContainer()
                 {
                     Orientation = LayoutOrientation.Horizontal,
+                    HorizontalExpand = true, // SS220-preference-layout
                 };
 
                 var selector = new RequirementsSelector()
                 {
+                    HorizontalExpand = true, // SS220-preference-layout
                     Margin = new Thickness(3f, 3f, 3f, 0f),
                 };
                 selector.OnOpenGuidebook += OnOpenGuidebook;
@@ -311,10 +314,12 @@ public sealed partial class HumanoidProfileEditor
             var antagContainer = new BoxContainer()
             {
                 Orientation = LayoutOrientation.Horizontal,
+                HorizontalExpand = true, // SS220-preference-layout
             };
 
             var selector = new RequirementsSelector()
             {
+                HorizontalExpand = true, // SS220-preference-layout
                 Margin = new Thickness(3f, 3f, 3f, 0f),
             };
             selector.OnOpenGuidebook += OnOpenGuidebook;

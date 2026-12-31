@@ -37,6 +37,21 @@ public sealed class InteractionOutlineSystem : EntitySystem
 
     private EntityUid? _lastHoveredEntity;
 
+    // SS220-floor-reflections: expose only the outline actually installed on this sprite.
+    internal bool TryGetHoveredOutline(out EntityUid uid, out int width)
+    {
+        uid = default;
+        width = 0;
+        if (!_enabled || !_cvarEnabled || _lastHoveredEntity is not { } hovered ||
+            !TryComp<InteractionOutlineComponent>(hovered, out var outline) ||
+            !TryComp<Robust.Client.GameObjects.SpriteComponent>(hovered, out var sprite) ||
+            !outline.TryGetOutlineWidth(sprite, out width))
+            return false;
+
+        uid = hovered;
+        return true;
+    }
+
     public override void Initialize()
     {
         base.Initialize();

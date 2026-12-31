@@ -48,7 +48,7 @@ public sealed partial class TtsVoiceSelectorEntry : PanelContainer
 
     public void Refresh()
     {
-        NameLabel.Text = Loc.GetString("ss220-tts-catalog-voice-name", ("name", Voice.Name), ("model", Voice.Provider.ToString()));
+        NameLabel.Text = Loc.GetString("ss220-tts-catalog-voice-name", ("name", TtsVoicePreferencesTable.FormatVoiceName(Voice)), ("model", Voice.Provider.ToString()));
         PlayButton.SetVoice(Voice);
 
         var descriptionMsg = FormattedMessage.FromMarkupPermissive(Voice.Description);

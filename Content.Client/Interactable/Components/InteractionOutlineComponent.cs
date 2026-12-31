@@ -58,6 +58,13 @@ namespace Content.Client.Interactable.Components
             }
         }
 
+        // SS220-floor-reflections
+        internal bool TryGetOutlineWidth(SpriteComponent sprite, out int width)
+        {
+            width = _lastRenderScale;
+            return width > 0 && _shader != null && sprite.PostShader == _shader;
+        }
+
         private ShaderInstance MakeNewShader(bool inRange, int renderScale)
         {
             var shaderName = inRange ? ShaderInRange : ShaderOutOfRange;

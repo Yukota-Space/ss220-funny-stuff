@@ -22,9 +22,11 @@ public sealed class TtsVoiceTestFailedEvent(uint requestId) : EntityEventArgs
 }
 
 [Serializable, NetSerializable]
-public sealed class TtsVoiceCatalogEvent(string[]? sileroSpeakers) : EntityEventArgs
+public sealed class TtsVoiceCatalogEvent(string[]? sileroSpeakers, string[]? nttsSpeakers, bool derpConfigured) : EntityEventArgs
 {
     public readonly string[]? SileroSpeakers = sileroSpeakers;
+    public readonly string[]? NttsSpeakers = nttsSpeakers;
+    public readonly bool DerpConfigured = derpConfigured;
 }
 
 [Serializable, NetSerializable]

@@ -16,6 +16,8 @@ namespace Content.Server.SS220.TTS;
 /// </summary>
 internal sealed class TtsDiskCache
 {
+    public const int MaxClipBytes = 8 * 1024 * 1024;
+
     private const string CacheFolder = "tts_cache";
     private const string ProviderFolder = "ntts";
     private const string FileExtension = ".ogg";
@@ -27,6 +29,11 @@ internal sealed class TtsDiskCache
     private volatile bool _enabled;
     private long _maxBytes;
     private long _totalBytes;
+    private long _generation;
+
+    public long Generation => Interlocked.Read(ref _generation);
+
+    public bool Available => _enabled && _directory != null && Interlocked.Read(ref _maxBytes) > 0;
 
     public TtsDiskCache(IResourceManager resources, IConfigurationManager cfg, ISawmill log)
     {
@@ -70,10 +77,11 @@ internal sealed class TtsDiskCache
             if (!File.Exists(path))
                 return false;
 
-            var length = (int)new FileInfo(path).Length;
-            if (length <= 0)
+            var size = new FileInfo(path).Length;
+            if (size is <= 0 or > MaxClipBytes)
                 return false;
 
+            var length = (int)size;
             TtsSystem.TtsResponseManager.AllocBuffer(response, length);
             using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 16 * 1024, FileOptions.SequentialScan))
             {
@@ -113,12 +121,12 @@ internal sealed class TtsDiskCache
         }
     }
 
-    public void Save(TtsCacheKey key, byte[] buffer, int length)
+    public void Save(TtsCacheKey key, byte[] buffer, int length, long generation)
     {
-        if (!_enabled || _directory == null || length <= 0)
+        if (!_enabled || _directory == null || length <= 0 || generation != Generation)
             return;
 
-        if (Interlocked.Read(ref _maxBytes) <= 0)
+        if (length > Math.Min(MaxClipBytes, Interlocked.Read(ref _maxBytes)))
             return;
 
         var path = GetPath(key);
@@ -129,11 +137,17 @@ internal sealed class TtsDiskCache
             using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 16 * 1024, FileOptions.SequentialScan))
             {
                 stream.Write(buffer, 0, length);
-                stream.Flush(true);
             }
 
             lock (_sync)
             {
+                var limit = Interlocked.Read(ref _maxBytes);
+                if (!_enabled || length > limit || generation != Generation)
+                {
+                    File.Delete(tempPath);
+                    return;
+                }
+
                 long oldLength = 0;
                 if (File.Exists(path))
                     oldLength = new FileInfo(path).Length;
@@ -141,8 +155,9 @@ internal sealed class TtsDiskCache
                 File.Move(tempPath, path, true);
                 _totalBytes += length - oldLength;
 
-                if (_totalBytes > Interlocked.Read(ref _maxBytes))
-                    TrimCore();
+                // Evict in batches so a full cache does not rescan the directory per phrase.
+                if (_totalBytes > limit)
+                    TrimCore(Math.Max(length, limit - limit / 10));
             }
         }
         catch (Exception e)
@@ -167,6 +182,7 @@ internal sealed class TtsDiskCache
 
         lock (_sync)
         {
+            Interlocked.Increment(ref _generation);
             try
             {
                 foreach (var file in Directory.EnumerateFiles(_directory, "*" + FileExtension))
@@ -232,12 +248,12 @@ internal sealed class TtsDiskCache
         }
     }
 
-    private void TrimCore()
+    private void TrimCore(long? target = null)
     {
         if (_directory == null)
             return;
 
-        var maxBytes = Interlocked.Read(ref _maxBytes);
+        var maxBytes = target ?? Interlocked.Read(ref _maxBytes);
         if (_totalBytes <= maxBytes)
             return;
 

@@ -31,6 +31,15 @@ public abstract partial class SharedTtsSponsorRequirement : TtsVoiceRequirement
         if (data.Session is not { } session)
             return true;
 
+        if (!DiscordSponsorInfo.IsStaffRole(SponsorTier))
+        {
+            if (Inverted)
+                return true;
+
+            reason = FormattedMessage.FromUnformatted(Loc.GetString("tts-retired-role-requirement"));
+            return false;
+        }
+
         var sponsorTiers = GetSponsorTiers(session);
 
         if (!Inverted)
@@ -68,7 +77,7 @@ public abstract partial class SharedTtsSponsorRequirement : TtsVoiceRequirement
 
     private bool IsPassRequirement(IEnumerable<SponsorTier> tiers)
     {
-        return tiers.Any(t => IsExact ? t == SponsorTier : t >= SponsorTier);
+        return tiers.Contains(SponsorTier);
     }
 
     public abstract SponsorTier[]? GetSponsorTiers(ICommonSession session);

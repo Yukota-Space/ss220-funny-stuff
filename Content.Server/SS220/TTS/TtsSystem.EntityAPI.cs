@@ -1,7 +1,12 @@
+using System.Linq;
 using Content.Server.Chat.Systems;
+using Content.Server.NPC.HTN;
+using Content.Shared.Mind.Components;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Chat;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Components;
+using Content.Shared.SS220.TTS.Requirements;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -14,6 +19,7 @@ public partial class TtsSystem
     {
         SubscribeLocalEvent<TtsComponent, MapInitEvent>(OnInit);
         SubscribeLocalEvent<TtsComponent, EntitySpokeEvent>(OnEntitySpoke);
+        SubscribeLocalEvent<HTNComponent, TransformSpeechEvent>(OnNpcSpeech);
 
         SubscribeLocalEvent<RadioSpokeEvent>(OnRadioReceiveEvent);
         SubscribeLocalEvent<AnnouncementSpokeEvent>(OnAnnouncementSpoke);
@@ -27,6 +33,53 @@ public partial class TtsSystem
             var preferences = _random.Pick(randomPreferences.Preferences);
             SetVoicePreferences(ent.AsNullable(), preferences.Clone());
         }
+    }
+
+    private void OnNpcSpeech(EntityUid uid, HTNComponent brain, TransformSpeechEvent args)
+    {
+        if (uid != args.Sender || !IsAnyProviderEnabled() || HasComp<TtsComponent>(uid) || HasComp<ActorComponent>(uid)
+            || !HasComp<MobStateComponent>(uid) || TryComp(uid, out MindContainerComponent? mind) && mind.HasMind)
+            return;
+
+        if (PickNpcVoice() is { } voice)
+            SetVoicePreferences(uid, new TtsVoicePreferences { [voice.Provider] = voice.ID });
+    }
+
+    internal TtsVoice? PickNpcVoice(IReadOnlyTtsVoicePreferences? preferred = null,
+        TtsVoiceRequirementCheckData? requirements = null, HashSet<(TtsProvider, string)>? reserved = null)
+    {
+        IEnumerable<TtsProvider> providers = Enum.GetValues<TtsProvider>();
+        if (preferred != null)
+            providers = preferred.Select(pair => pair.Key).Concat(providers).Distinct();
+
+        foreach (var provider in providers)
+        {
+            if (!IsProviderEnabled(provider))
+                continue;
+
+            TtsVoice? available = null;
+            TtsVoice? unused = null;
+            var availableCount = 0;
+            var unusedCount = 0;
+            var speakers = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var voice in EnumerateProviderVoices(provider))
+            {
+                if (voice.EditorHidden || !IsVoiceOffered(voice)
+                    || voice.Requirement != null && (requirements is not { } check || !IsPassVoiceRequirements(voice, check))
+                    || !speakers.Add(voice.Speaker))
+                    continue;
+
+                if (_random.Next(++availableCount) == 0)
+                    available = voice;
+                if (reserved != null && !reserved.Contains((provider, voice.Speaker)) && _random.Next(++unusedCount) == 0)
+                    unused = voice;
+            }
+
+            if ((unused ?? available) is { } selected)
+                return selected;
+        }
+
+        return null;
     }
 
     private void OnEntitySpoke(EntityUid uid, TtsComponent component, EntitySpokeEvent args)

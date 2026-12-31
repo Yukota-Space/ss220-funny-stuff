@@ -3,6 +3,7 @@
 using Content.Shared.SS220.CCVars;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.SS220.Visibility;
 
@@ -17,6 +18,7 @@ public sealed class VisibilityMemorySystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(_ => _overlay?.InvalidateArt());
         _config.OnValueChanged(CCVars220.VisibilityMemoryEnabled, SetEnabled, true);
     }
 

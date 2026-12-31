@@ -1,0 +1,42 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: MobStationBartenderAI
+  parent: MobHuman
+  name: station bartender
+  suffix: AI
+  components:
+  - type: StationBartender
+  - type: ActiveListener
+    range: 8
+  - type: ActiveNPC
+  - type: Loadout
+    prototypes: [StationBartenderAIEquipment]
+
+- type: startingGear
+  id: StationBartenderAIEquipment
+  inhand: [DrinkShaker]
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartender
+    shoes: ClothingShoesColorBlack
+    id: BartenderIDCard
+
+- type: emote
+  id: StationBartenderNod
+  name: ss220-bar-nod
+  category: General
+  icon: Interface/Nano/checkbox_checked.svg.96dpi.png
+  whitelist:
+    components: [BarConversation]
+  chatMessages: [ss220-bar-nods]
+  chatTriggers: ["nods to the bartender", "кивает бармену"]
+
+- type: emote
+  id: StationBartenderShake
+  name: ss220-bar-shake
+  category: General
+  icon: Interface/Nano/cross.svg.png
+  whitelist:
+    components: [BarConversation]
+  chatMessages: [ss220-bar-shakes]
+  chatTriggers: ["shakes their head at the bartender", "качает головой бармену"]

@@ -6,8 +6,6 @@
     species:
     - SlimePerson
     - Vox
-  - !type:SponsorTierRequirementLoadoutEffect
-    requirement: Shlopa
 
 - type: loadoutEffectGroup
   id: OxygenBreatherSponsor
@@ -22,8 +20,6 @@
     - Moth
     - Reptilian
     - Tajaran
-  - !type:SponsorTierRequirementLoadoutEffect
-    requirement: Shlopa
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVoxSponsor

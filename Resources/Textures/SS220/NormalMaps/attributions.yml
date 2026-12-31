@@ -19,3 +19,28 @@
   license: "Custom"
   copyright: "Normal map adapted from evidence_board.rsi by TheArturZh (Artur Zhidkov) & SS220 Team. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt"
   source: "https://github.com/SerbiaStrong-220/space-station-14/tree/master/Resources/Textures/SS220/Structures/Furniture/evidence_board.rsi"
+
+- files: ["bar.png", "freezer.png", "grating_maint.png", "steel_maint.png", "tech_maint.png", "tech_maint_drain_vertical.png"]
+  license: "Custom"
+  copyright: "Tangent-space maps derived from floor sprites. Resprited by github user @Kit0vras. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt"
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/2541"
+
+- files: ["freezer_horizontal.png", "freezer_mini.png", "freezer_mini_horizontal.png", "freezer_mini_vertical.png", "freezer_mono.png", "freezer_vertical.png", "grating_maint_drain_horizontal.png", "grating_maint_drain_middle.png", "grating_maint_drain_vertical.png", "grating_maint_horizontal.png", "grating_maint_mono.png", "grating_maint_vertical.png", "steel_california.png", "steel_eight_bricks.png", "steel_maint_drain_horizontal.png", "steel_maint_drain_middle.png", "steel_maint_drain_vertical.png", "steel_maint_horizontal.png", "steel_maint_mini.png", "steel_maint_vertical.png", "steel_mixed_bricks.png", "steel_mixed_bricks_mini.png", "steel_mixed_pavement_horizontal.png", "steel_mixed_pavement_vertical.png", "steel_shifted_eight_bricks.png", "steel_shifted_mini_horizontal.png", "steel_shifted_mini_vertical.png", "tech_maint_horizontal.png", "tech_maint_mini.png", "tech_maint_mono.png", "tech_maint_vertical.png"]
+  license: "Custom"
+  copyright: "Tangent-space maps derived from floor sprites. Created by github user @Kit0vras. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt"
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/2541"
+
+- files: ["steel_maint_mono.png", "tech_maint_drain_horizontal.png", "tech_maint_drain_middle.png"]
+  license: "Custom"
+  copyright: "Tangent-space maps derived from floor sprites. Resprited by github user @Kit0vras. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt Earlier source: Created by github user @Kit0vras. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt https://github.com/SerbiaStrong-220/space-station-14/pull/775"
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/2541"
+
+- files: ["wood_parquet.png", "wood_parquet_black.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Tangent-space maps derived from floor sprites. tgstation commit 8abb19545828230d92ba18827feeb42a67a55d49, Wood tiles are new tg tiles, repaletted by Kit0vras."
+  source: "https://github.com/tgstation/tgstation/"
+
+- files: ["tactical_board.png"]
+  license: "Custom"
+  copyright: "Raised rim derived from sec_tacmap.rsi by TheArturZh (Artur Zhidkov) & SS220 Team, modified by TTTomaTTT for SS220. EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt"
+  source: "https://github.com/SerbiaStrong-220/space-station-14/tree/master/Resources/Textures/SS220/Objects/Misc/sec_tacmap.rsi"

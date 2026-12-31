@@ -22,9 +22,9 @@ public sealed partial class TtsVoicePreferencesTableEntry : BoxContainer
         RobustXamlLoader.Load(this);
         Background.PanelOverride = new StyleBoxFlat()
         {
-            BackgroundColor = TtsVoicePreferencesTable.CellBackgroundColor
+            BackgroundColor = Color.FromHex("#2F2F3B")
         };
-        ProviderNameLabel.SetWidth = TtsVoicePreferencesTable.ProviderColumnWidth;
+        ProviderNameLabel.SetWidth = 250f;
 
         Prototype = proto;
 
@@ -41,7 +41,7 @@ public sealed partial class TtsVoicePreferencesTableEntry : BoxContainer
     public void Refresh()
     {
         ProviderNameLabel.Text = Prototype.Provider.ToString();
-        VoiceNameLabel.Text = Prototype.Name;
+        VoiceNameLabel.Text = TtsVoicePreferencesTable.FormatVoiceName(Prototype);
 
         VoicePlayButton.SetVoice(Prototype);
     }

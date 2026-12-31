@@ -66,6 +66,7 @@ namespace Content.Client.Input
             human.AddFunction(ContentKeyFunctions.Drop);
             human.AddFunction(KeyFunctions220.ItemOffer); // SS220 ItemOffer bind
             human.AddFunction(ContentKeyFunctions.UseItemInHand);
+            human.AddFunction(KeyFunctions220.ToggleGunBolt); //SS220-gun-bolt-bind
             human.AddFunction(ContentKeyFunctions.AltUseItemInHand);
             human.AddFunction(KeyFunctions220.OpenExperienceViewerMenu); // SS220-experience-update
             human.AddFunction(ContentKeyFunctions.OpenCharacterMenu);

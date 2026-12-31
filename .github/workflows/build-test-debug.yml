@@ -33,6 +33,10 @@ jobs:
         cd RobustToolbox/
         git submodule update --init --recursive
 
+    - name: Enable round snapshot engine support
+      shell: pwsh
+      run: ./ToolsSS220/RoundSnapshotTests/Enable-EngineSupport.ps1
+
     - name: Setup .NET Core
       uses: actions/setup-dotnet@v4.1.0
       with:

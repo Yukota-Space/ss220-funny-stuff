@@ -30,9 +30,7 @@
 # Glasses
 - type: loadout
   id: CyberRnDVisor
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     eyes: ClothingSponsorCyberChemVisor
 
@@ -88,9 +86,7 @@
 # Outerclothing
 - type: loadout
   id: CyberJacketRnD
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsorCyberJacketRnD
 

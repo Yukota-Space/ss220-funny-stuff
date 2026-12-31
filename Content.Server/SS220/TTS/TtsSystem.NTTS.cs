@@ -2,7 +2,6 @@ using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Configuration;
-using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.Net;
 using System.Net.Http;
@@ -20,14 +19,12 @@ public partial class TtsSystem
 
     private sealed class TtsNTTSHandler : TtsProviderHandler
     {
-        private const string CacheVersion = "v2";
+        private const string CacheVersion = "v3";
 
         private string _apiUrl = string.Empty;
 
         private readonly HttpClient _httpClient = CreateHttpClient();
 
-        private readonly ConcurrentDictionary<TtsCacheKey, TtsResponse> _responsesInProgress = new();
-        private readonly object _inProgressLock = new();
         private readonly TtsDiskCache _diskCache;
 
         protected override string SawmillName => "ntts_handler";
@@ -44,84 +41,40 @@ public partial class TtsSystem
                     ? null
                     : new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", v);
             }, true);
-            ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSMaxCache, v =>
-            {
-                Cache.Limit = v;
-                Cache.Trim();
-            }, true);
+            ConfigurationManager.OnValueChanged(CCVars220.TtsNTTSMaxCache, v => Cache.Limit = v, true);
         }
 
         public override async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, string speaker, TtsKind kind)
         {
             ObserveWanted();
 
+            var address = _apiUrl;
+            if (string.IsNullOrWhiteSpace(address))
+                return null;
+
+            // Say, whisper and preview use the same neutral output. Radio,
+            // announcement and telepathy may apply different provider/local effects.
+            var effectKind = kind is TtsKind.VoiceTest or TtsKind.Whisper ? TtsKind.Say : kind;
             var processingMode = TtsSystem._useFFMpegProcessing ? "ff1" : "ff0";
-            var cacheKey = new TtsCacheKey(string.Join('\u001F', CacheVersion, processingMode, ((int) kind).ToString(), speaker, text));
-
-            if (Cache.TryGet(cacheKey, out var data))
-            {
-                ObserveReused();
-                Log.Debug($"Use cached sound for '{text}' speech by '{speaker}' speaker");
-                return data.Value.GetReference();
-            }
-
-            TtsResponse response;
-            bool isOwner;
-            lock (_inProgressLock)
-            {
-                if (!_responsesInProgress.TryGetValue(cacheKey, out response!))
-                {
-                    response = TtsResponseManager.Rent();
-                    response.Task = LoadOrGenerateAsync(cacheKey, text, speaker, kind, response);
-                    _responsesInProgress[cacheKey] = response;
-                    isOwner = true;
-                }
-                else
-                {
-                    isOwner = false;
-                }
-            }
-
-            bool isSuccess;
-            using (var pendingReference = response.GetReference())
-            {
-                try
-                {
-                    isSuccess = await response.Task!;
-                    if (isSuccess)
-                        Cache.Cache(cacheKey, response);
-                }
-                finally
-                {
-                    if (isOwner)
-                    {
-                        lock (_inProgressLock)
-                        {
-                            if (_responsesInProgress.TryGetValue(cacheKey, out var current) && ReferenceEquals(current, response))
-                                _responsesInProgress.TryRemove(cacheKey, out _);
-                        }
-                    }
-                }
-            }
-
-            return isSuccess ? response.GetReference() : null;
+            var key = TtsCache.Key(CacheVersion, address, TtsSystem.LocalNttsCatalogRevision ?? "",
+                processingMode, effectKind.ToString(), speaker, text);
+            return await Cache.GetOrGenerate(key,
+                response => LoadOrGenerateAsync(key, address, text, speaker, effectKind, response), ObserveReused);
         }
 
-        private async Task<bool> LoadOrGenerateAsync(TtsCacheKey cacheKey, string text, string speaker, TtsKind kind, TtsResponse response)
+        private async Task<bool> LoadOrGenerateAsync(TtsCacheKey cacheKey, string address, string text, string speaker, TtsKind kind, TtsResponse response)
         {
-            if (_diskCache.TryLoad(cacheKey, response))
+            var generation = _diskCache.Generation;
+            if (_diskCache.Available && await Task.Run(() => _diskCache.TryLoad(cacheKey, response)))
             {
                 ObserveReused();
                 Log.Debug($"Use disk cached sound for '{text}' speech by '{speaker}' speaker");
                 return true;
             }
 
-            if (string.IsNullOrEmpty(_apiUrl))
-                return false;
-
-            var isSuccess = await StartRequest(text, speaker, kind, response);
-            if (isSuccess)
-                _diskCache.Save(cacheKey, response.Value.Buffer, response.Value.Length);
+            var isSuccess = await StartRequest(address, text, speaker, kind, response);
+            if (isSuccess && _diskCache.Available)
+                await Task.Run(() => _diskCache.Save(cacheKey, response.Value.Buffer, response.Value.Length, generation));
 
             return isSuccess;
         }
@@ -132,7 +85,7 @@ public partial class TtsSystem
             _diskCache.Clear();
         }
 
-        private async Task<bool> StartRequest(string text, string speaker, TtsKind kind, TtsResponse response)
+        private async Task<bool> StartRequest(string address, string text, string speaker, TtsKind kind, TtsResponse response)
         {
             Log.Verbose($"Generate new sound for '{text}' speech by '{speaker}' speaker with kind '{kind}'");
 
@@ -141,7 +94,7 @@ public partial class TtsSystem
             {
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(TtsSystem._requestTimeout));
 
-                var requestUrl = $"{_apiUrl}" + ToQueryString(new NameValueCollection() {
+                var requestUrl = address + ToQueryString(new NameValueCollection() {
                         { "speaker", speaker },
                         { "text", text },
                         { "ext", AudioFileExtension }
@@ -163,7 +116,7 @@ public partial class TtsSystem
                 }
 
                 using var httpRequest = new HttpRequestMessage(HttpMethod.Get, requestUrl);
-                using var httpResponse = await _httpClient.SendAsync(httpRequest, cts.Token);
+                using var httpResponse = await _httpClient.SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cts.Token);
                 if (!httpResponse.IsSuccessStatusCode)
                 {
                     if (httpResponse.StatusCode == HttpStatusCode.TooManyRequests)
@@ -183,11 +136,29 @@ public partial class TtsSystem
                 memoryStream.Position = 0;
                 memoryStream.SetLength(0);
 
-                await httpResponse.Content.CopyToAsync(memoryStream, cts.Token);
+                if (httpResponse.Content.Headers.ContentLength > TtsDiskCache.MaxClipBytes)
+                    return false;
 
-                if (memoryStream.Length == 0)
+                using var source = await httpResponse.Content.ReadAsStreamAsync(cts.Token);
+                var buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(16 * 1024);
+                try
                 {
-                    Log.Error("TTS request returned empty audio");
+                    int count;
+                    while ((count = await source.ReadAsync(buffer.AsMemory(), cts.Token)) > 0)
+                    {
+                        if (memoryStream.Length + count > TtsDiskCache.MaxClipBytes)
+                            return false;
+                        memoryStream.Write(buffer, 0, count);
+                    }
+                }
+                finally
+                {
+                    System.Buffers.ArrayPool<byte>.Shared.Return(buffer);
+                }
+
+                if (memoryStream.Length is <= 0 or > TtsDiskCache.MaxClipBytes)
+                {
+                    Log.Error("TTS request returned invalid audio size");
                     ObserveRequest("empty_audio", reqTime);
                     return false;
                 }
@@ -195,6 +166,9 @@ public partial class TtsSystem
                 memoryStream.Position = 0;
                 using var effectStream = await TtsSystem.AddFFMpegEffect(memoryStream, kind, Provider);
                 var streamToRead = effectStream ?? memoryStream;
+
+                if (streamToRead.Length is <= 0 or > TtsDiskCache.MaxClipBytes)
+                    return false;
 
                 streamToRead.Position = 0;
                 TtsResponseManager.AllocBuffer(response, (int)streamToRead.Length);

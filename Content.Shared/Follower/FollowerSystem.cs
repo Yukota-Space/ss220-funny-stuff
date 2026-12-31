@@ -83,7 +83,8 @@ public sealed class FollowerSystem : EntitySystem
         var query = AllEntityQuery<FollowerComponent, TransformComponent, MetaDataComponent>();
         while (query.MoveNext(out var uid, out var follower, out var xform, out var meta))
         {
-            if (meta.EntityPrototype == null || meta.EntityPrototype.MapSavable)
+            if (meta.EntityPrototype == null || meta.EntityPrototype.MapSavable ||
+                ev.Category == Robust.Shared.EntitySerialization.FileCategory.Save && ev.Entities.Contains(uid))
                 continue;
 
             if (!maps.Contains(xform.MapUid))

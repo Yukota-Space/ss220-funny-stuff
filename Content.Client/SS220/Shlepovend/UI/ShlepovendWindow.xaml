@@ -13,7 +13,6 @@
         <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
             <BoxContainer SeparationOverride="8">
                 <Label Text="{Loc 'shlepovend-categories'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="6 0" HorizontalExpand="True"/>
-                <BoxContainer Name="TierButtons" SetWidth="272" SeparationOverride="2"/>
                 <CheckBox Name="AvailableOnly" Text="{Loc 'shlepovend-available-only'}"/>
                 <LineEdit Name="Search" SetWidth="250" PlaceHolder="{Loc 'shlepovend-search'}"/>
             </BoxContainer>
@@ -40,7 +39,6 @@
                             <ScrollContainer Name="DetailsScroll" HScrollEnabled="False" VerticalExpand="True" Margin="10 0">
                                 <BoxContainer Orientation="Vertical" SeparationOverride="8">
                                     <RichTextLabel Name="FullName" SetWidth="200"/>
-                                    <RichTextLabel Name="Tier" SetWidth="200"/>
                                     <RichTextLabel Name="Description" SetWidth="200" Modulate="#E2DED6"/>
                                     <RichTextLabel Name="JobRestriction" SetWidth="200" Modulate="#D8BBA0"/>
                                 </BoxContainer>
@@ -65,13 +63,6 @@
                     <Label Name="NoResults" Text="{Loc 'shlepovend-no-results'}" Align="Center" Visible="False" Margin="0 16"/>
                     <local:ShlepovendCatalog Name="Catalog" HScrollEnabled="False" VerticalExpand="True"/>
                 </BoxContainer>
-            </BoxContainer>
-            <BoxContainer SeparationOverride="8">
-                <Label Name="SubscriptionLabel" HorizontalExpand="True" HorizontalAlignment="Left"
-                       MouseFilter="Pass" Margin="6 0" Modulate="#C5BFB4"/>
-                <Label Text="{Loc 'shlepovend-discord-not-linked'}" Modulate="#C8B9B0" Name="NotLinkedLabel"/>
-                <Button Name="DiscordButton" Text="{Loc 'shlepovend-go-to-discord'}"/>
-                <Button Name="BoostyButton" Text="{Loc 'shlepovend-go-to-boosty'}"/>
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

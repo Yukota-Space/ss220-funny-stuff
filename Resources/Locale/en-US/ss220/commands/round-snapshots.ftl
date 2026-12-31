@@ -1,0 +1,17 @@
+cmd-ssave-desc = Save the current round to a private server slot.
+cmd-ssave-help = { $command } [slot] (default: latest).
+cmd-sload-desc = Continue a saved round on the same build.
+cmd-sload-help = { $command } [slot]. Run from the server console in an empty lobby before map preloading.
+ssnapshot-invalid-slot = Use 1 to 32 ASCII letters, digits, hyphens or underscores for the slot name.
+ssnapshot-need-round = Saving requires an active round with a main map.
+ssnapshot-need-lobby = Start the server with the lobby enabled and use its console before players connect or maps preload. The existing world was not replaced.
+ssnapshot-no-disk = The server has no persistent user data directory.
+ssnapshot-unsavable-mind = A player's current body or mind cannot be saved by the engine. The previous slot was not replaced.
+ssnapshot-world-failed = The engine could not save or read the entire entity graph. Check the server log.
+ssnapshot-missing-content = The saved map or game preset is unavailable.
+ssnapshot-incomplete = The map topology, world contents or player ownership do not match the snapshot.
+ssnapshot-saved = Round saved to slot “{ $slot }”.
+ssnapshot-loaded = Round restored from slot “{ $slot }”. Players may now connect.
+ssnapshot-restart = Component startup failed. Restart the server before trying again. Cause: { $error }
+ssnapshot-engine-unavailable = This engine build does not support safe character snapshots. Run ToolsSS220/RoundSnapshotTests/Enable-EngineSupport.ps1 and rebuild the server. The world and previous saves were not changed.
+ssnapshot-error = Snapshot operation did not complete: { $error }

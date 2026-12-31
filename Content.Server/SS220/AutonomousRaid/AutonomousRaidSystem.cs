@@ -8,6 +8,7 @@ using Content.Server.NPC.HTN;
 using Content.Server.Nuke;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
+using Content.Server.SS220.TTS;
 using Content.Shared.ActionBlocker;
 using Content.Server.Administration.Logs;
 using Content.Shared.Database;
@@ -22,7 +23,6 @@ using Content.Shared.Shuttles.Components;
 using Content.Shared.SS220.AutonomousRaid;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Systems;
-using Content.Shared.SS220.TTS.Prototypes;
 using Content.Shared.SS220.TTS.Requirements;
 using Content.Shared.Station.Components;
 using Robust.Shared.EntitySerialization;
@@ -53,7 +53,7 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private HTNSystem _htn = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
-    [Dependency] private SharedTtsSystem _tts = default!;
+    [Dependency] private TtsSystem _tts = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
@@ -71,6 +71,7 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
+        SubscribeLocalEvent<RaidDebugSpawnerComponent, MapInitEvent>(OnDebugSpawnerInit);
         InitializeFlight();
         InitializeBehavior();
         InitializeSpeech();
@@ -177,12 +178,11 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
             raid.BombCode = nuke.Code;
 
         var names = new HashSet<string>();
-        var voices = new HashSet<ProtoId<TtsVoicePrototype>>();
         var allGear = _prototypes.EnumeratePrototypes<RaidLoadoutPrototype>().ToArray();
         for (var i = 0; i < goal; i++)
         {
             var role = i == 0 ? RaidRole.Commander : SpecialistRoles[(i - 1) % SpecialistRoles.Length];
-            var member = SpawnRaider(home, raid, role, staging[i], i, names, voices, allGear, armament);
+            var member = SpawnRaider(home, raid, role, staging[i], i, names, allGear, armament);
             if (member == null)
                 return false;
             raid.Members.Add(member.Value);
@@ -337,21 +337,20 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
     }
 
     private EntityUid? SpawnRaider(EntityUid home, AutonomousRaidComponent raid, RaidRole role,
-        EntityCoordinates location, int index, HashSet<string> names, HashSet<ProtoId<TtsVoicePrototype>> voices,
-        RaidLoadoutPrototype[] gear, RaidArmamentPrototype armament)
+        EntityCoordinates location, int index, HashSet<string> names,
+        RaidLoadoutPrototype[] gear, RaidArmamentPrototype armament, bool humanOnly = false)
     {
-        var profile = HumanoidCharacterProfile.Random(ExcludedSpecies);
+        HumanoidCharacterProfile RandomProfile() => humanOnly
+            ? HumanoidCharacterProfile.RandomWithSpecies("Human")
+            : HumanoidCharacterProfile.Random(ExcludedSpecies);
+
+        var profile = RandomProfile();
         for (var i = 0; i < 6 && names.Contains(profile.Name); i++)
-            profile = HumanoidCharacterProfile.Random(ExcludedSpecies);
+            profile = RandomProfile();
         if (!names.Add(profile.Name))
             profile = profile.WithName(Loc.GetString("autonomous-raid-name-repeat", ("name", profile.Name), ("number", index + 1)));
 
-        profile = ReserveVoice(profile, voices);
-        var species = _prototypes.Index<SpeciesPrototype>(profile.Species);
-        var uid = EntityManager.CreateEntityUninitialized(species.Prototype, location);
-        EnsureComp<ExperienceComponent>(uid);
-        EntityManager.InitializeAndStartEntity(uid, _transform.GetMapId(location));
-        _spawning.SpawnPlayerMob(location, null, profile, null, uid);
+        var uid = SpawnRaidBody(location, profile);
         var npc = AddComp<AutonomousRaiderComponent>(uid);
         npc.Raid = home;
         npc.Role = role;
@@ -373,9 +372,9 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
         npc.StagingPosition = location;
         npc.LastProgress = location;
 
-        _factions.ClearFactions(uid, dirty: false);
-        _factions.AddFaction(uid, RaidFaction);
-        _tts.SetVoicePreferences(uid, profile.VoicePreferences);
+        npc.VoiceProfile = profile;
+        _tts.SetVoicePreferences(uid, new TtsVoicePreferences());
+        EnsureRaidVoice((uid, npc), raid);
         EnsureComp<Content.Shared.Speech.Components.ActiveListenerComponent>(uid).Range = 7f;
         EquipRaider(uid, role, raid.Difficulty, gear);
         if (!TryEquipRaidArmament((uid, npc), armament))
@@ -400,35 +399,47 @@ public sealed partial class AutonomousRaidSystem : EntitySystem
         return uid;
     }
 
-    private HumanoidCharacterProfile ReserveVoice(HumanoidCharacterProfile profile, HashSet<ProtoId<TtsVoicePrototype>> used)
+    private void EnsureRaidVoice(Entity<AutonomousRaiderComponent> npc, AutonomousRaidComponent raid)
     {
-        var preferences = profile.VoicePreferences.Clone();
-        var requirements = new TtsVoiceRequirementCheckData { Profile = profile };
-        foreach (var (provider, voice) in profile.VoicePreferences)
+        if (npc.Comp.VoiceProfile is not { } profile || !_tts.IsAnyProviderEnabled())
+            return;
+
+        if (npc.Comp.AssignedVoice is { } current && _tts.TryGetVoice(current.ID, out var active)
+            && active.Speaker == current.Speaker && _tts.IsVoiceOffered(active))
+            return;
+
+        var used = new HashSet<(TtsProvider, string)>();
+        foreach (var member in raid.Members)
         {
-            if (used.Add(voice))
-                continue;
-
-            TtsVoice? selected = null;
-            var count = 0;
-            foreach (var candidate in _tts.EnumerateProviderVoices(provider))
-            {
-                if (used.Contains(candidate.ID) || (_tts.IsProviderEnabled(provider) && !_tts.IsVoiceOffered(candidate)) ||
-                    !_tts.IsPassVoiceRequirements(candidate, requirements))
-                    continue;
-
-                if (_random.Next(++count) == 0)
-                    selected = candidate;
-            }
-
-            if (selected == null)
-                continue;
-
-            preferences[provider] = selected.ID;
-            used.Add(selected.ID);
+            if (member != npc.Owner && TryComp(member, out AutonomousRaiderComponent? ally) && ally.AssignedVoice is { } voice)
+                used.Add((voice.Provider, voice.Speaker));
         }
 
-        return profile.WithVoicePreferences(preferences);
+        var requirements = new TtsVoiceRequirementCheckData { Profile = profile };
+        if (_tts.PickNpcVoice(profile.VoicePreferences, requirements, used) is { } selected)
+        {
+            npc.Comp.AssignedVoice = selected;
+            _tts.SetVoicePreferences(npc.Owner, new TtsVoicePreferences { [selected.Provider] = selected.ID });
+            return;
+        }
+
+        if (npc.Comp.AssignedVoice != null)
+        {
+            npc.Comp.AssignedVoice = null;
+            _tts.SetVoicePreferences(npc.Owner, new TtsVoicePreferences());
+        }
+    }
+
+    private EntityUid SpawnRaidBody(EntityCoordinates location, HumanoidCharacterProfile profile)
+    {
+        var species = _prototypes.Index<SpeciesPrototype>(profile.Species);
+        var uid = EntityManager.CreateEntityUninitialized(species.Prototype, location);
+        EnsureComp<ExperienceComponent>(uid);
+        EntityManager.InitializeAndStartEntity(uid, _transform.GetMapId(location));
+        _spawning.SpawnPlayerMob(location, null, profile, null, uid);
+        _factions.ClearFactions(uid, dirty: false);
+        _factions.AddFaction(uid, RaidFaction);
+        return uid;
     }
 
     private float Skill(float difficulty, bool specialist)

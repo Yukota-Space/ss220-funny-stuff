@@ -1,4 +1,3 @@
-using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Prototypes;
 using Content.Shared.SS220.TTS.Requirements;
@@ -31,7 +30,6 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
     ];
 
     private readonly Dictionary<int, string> _categoryOptionIds = [];
-    private readonly HashSet<SponsorTier> _selectedSponsorTiers = [];
     private string? _selectedCategoryId;
 
     public readonly TtsProvider? Provider;
@@ -72,10 +70,6 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
         SearchLineEdit.OnTextChanged += _ => RefreshSearchState();
         OnlyAvailableCheckBox.OnToggled += _ => RefreshSearchState();
         OnlyMySexCheckBox.OnToggled += _ => RefreshSearchState();
-        ShlopaTierCheckBox.OnToggled += _ => RefreshSearchState();
-        BigShlopaTierCheckBox.OnToggled += _ => RefreshSearchState();
-        HugeShlopaTierCheckBox.OnToggled += _ => RefreshSearchState();
-        CriticalMassShlopaTierCheckBox.OnToggled += _ => RefreshSearchState();
         CategoryOptionButton.OnItemSelected += args =>
         {
             CategoryOptionButton.SelectId(args.Id);
@@ -151,16 +145,6 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
         var onlyAvailable = OnlyAvailableCheckBox.Pressed;
         var onlyMySex = OnlyMySexCheckBox.Pressed;
 
-        _selectedSponsorTiers.Clear();
-        if (ShlopaTierCheckBox.Pressed)
-            _selectedSponsorTiers.Add(SponsorTier.Shlopa);
-        if (BigShlopaTierCheckBox.Pressed)
-            _selectedSponsorTiers.Add(SponsorTier.BigShlopa);
-        if (HugeShlopaTierCheckBox.Pressed)
-            _selectedSponsorTiers.Add(SponsorTier.HugeShlopa);
-        if (CriticalMassShlopaTierCheckBox.Pressed)
-            _selectedSponsorTiers.Add(SponsorTier.CriticalMassShlopa);
-
         TtsVoiceRequirementCheckData? sexCheckData = onlyMySex && _requirementsCheckData is { } checkData
             ? checkData with { AllowedRequirements = SexCheckAllowedRequirements }
             : null;
@@ -189,14 +173,10 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
                 var voicePassSex = sexCheckData == null ||
                     _tts.IsPassVoiceRequirements(voiceEntry.Voice, sexCheckData.Value);
 
-                var voicePassSponsorTier = _selectedSponsorTiers.Count == 0 ||
-                    HasSelectedSponsorTier(voiceEntry.Voice.Requirement);
-
                 var voiceVisible = categoryPassFilter &&
                     voicePassSearch &&
                     (!onlyAvailable || !voiceEntry.Locked) &&
-                    voicePassSex &&
-                    voicePassSponsorTier;
+                    voicePassSex;
                 voiceEntry.Visible = voiceVisible;
 
                 if (voiceVisible)
@@ -222,33 +202,5 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
 
         CountLabel.Text = Loc.GetString("ui-tts-provider-voice-selector-window-count", ("count", totalVisible));
         EmptyLabel.Visible = totalVisible == 0;
-    }
-
-    private bool HasSelectedSponsorTier(TtsVoiceRequirement? requirement)
-    {
-        switch (requirement)
-        {
-            case SharedTtsSponsorRequirement sponsorReq:
-                return _selectedSponsorTiers.Contains(sponsorReq.SponsorTier);
-
-            case TtsAllRequirement allReq:
-                foreach (var req in allReq.Requirements)
-                {
-                    if (HasSelectedSponsorTier(req))
-                        return true;
-                }
-                return false;
-
-            case TtsAnyRequirement anyReq:
-                foreach (var req in anyReq.Requirements)
-                {
-                    if (HasSelectedSponsorTier(req))
-                        return true;
-                }
-                return false;
-
-            default:
-                return false;
-        }
     }
 }

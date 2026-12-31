@@ -27,14 +27,8 @@ public sealed partial class AutonomousRaidSystem
 
     private bool TryEquipRaidArmament(Entity<AutonomousRaiderComponent> npc, RaidArmamentPrototype armament)
     {
-        var location = Transform(npc).Coordinates;
-        var weapon = Spawn(armament.Weapon, location);
-        if (!HasComp<GunComponent>(weapon) || !TryLoadIssuedWeapon(weapon, armament))
-        {
-            QueueDel(weapon);
-            Log.Warning($"Cannot load issued raid weapon {armament.Weapon} on {npc.Owner}.");
+        if (!TrySpawnLoadedRaidWeapon(npc, armament, out var weapon))
             return false;
-        }
 
         if (!TrySecureIssuedWeapon(npc, weapon)
             && !_hands.TryPickupAnyHand(npc, weapon, checkActionBlocker: false, animate: false))
@@ -46,18 +40,7 @@ public sealed partial class AutonomousRaidSystem
 
         var issued = npc.Comp.IssuedMagazines;
         var requested = Math.Clamp(armament.SpareMagazines, 1, 4);
-        for (var i = 0; i < requested; i++)
-        {
-            var magazine = Spawn(armament.Magazine, location);
-            if (!IsMagazineFor(magazine, weapon) || !TryCarrySpare(npc, magazine))
-            {
-                QueueDel(magazine);
-                break;
-            }
-
-            issued.Add(magazine);
-        }
-
+        GiveRaidSpares(npc, weapon, armament, requested, issued);
         ReadInventory(npc);
         var spares = 0;
         foreach (var magazine in issued)
@@ -88,6 +71,33 @@ public sealed partial class AutonomousRaidSystem
         return true;
     }
 
+    private bool TrySpawnLoadedRaidWeapon(EntityUid npc, RaidArmamentPrototype armament, out EntityUid weapon)
+    {
+        weapon = Spawn(armament.Weapon, Transform(npc).Coordinates);
+        if (HasComp<GunComponent>(weapon) && TryLoadIssuedWeapon(weapon, armament))
+            return true;
+
+        QueueDel(weapon);
+        Log.Warning($"Cannot load issued raid weapon {armament.Weapon} on {npc}.");
+        return false;
+    }
+
+    private void GiveRaidSpares(EntityUid npc, EntityUid weapon, RaidArmamentPrototype armament, int requested, List<EntityUid>? issued)
+    {
+        var location = Transform(npc).Coordinates;
+        for (var i = 0; i < requested; i++)
+        {
+            var magazine = Spawn(armament.Magazine, location);
+            if (!IsMagazineFor(magazine, weapon) || !TryCarrySpare(npc, magazine))
+            {
+                QueueDel(magazine);
+                break;
+            }
+
+            issued?.Add(magazine);
+        }
+    }
+
     private bool TrySecureIssuedWeapon(Entity<AutonomousRaiderComponent> npc, EntityUid weapon)
     {
         if (TryEquipRaidPocket(npc, weapon))
@@ -102,14 +112,14 @@ public sealed partial class AutonomousRaidSystem
         return TryMakeRaidWeaponSpace(npc, weapon);
     }
 
-    private bool TryEquipRaidPocket(Entity<AutonomousRaiderComponent> npc, EntityUid item)
+    private bool TryEquipRaidPocket(EntityUid npc, EntityUid item)
     {
         return !_inventory.TryGetSlotEntity(npc, "pocket2", out _)
             && _inventory.TryEquip(npc, item, "pocket2", silent: true)
             && IsPersonalItem(npc, item);
     }
 
-    private bool TryStoreRaidItem(Entity<AutonomousRaiderComponent> npc, EntityUid item, string storageSlot)
+    private bool TryStoreRaidItem(EntityUid npc, EntityUid item, string storageSlot)
     {
         if (!_inventory.TryGetSlotEntity(npc, storageSlot, out var bag)
             || !IsPersonalItem(npc, bag.Value)
@@ -188,7 +198,7 @@ public sealed partial class AutonomousRaidSystem
         return _guns.GetAmmoCount(weapon) > 0;
     }
 
-    private bool TryCarrySpare(Entity<AutonomousRaiderComponent> npc, EntityUid magazine)
+    private bool TryCarrySpare(EntityUid npc, EntityUid magazine)
     {
         return TryEquipRaidPocket(npc, magazine)
             || TryStoreRaidItem(npc, magazine, "belt")

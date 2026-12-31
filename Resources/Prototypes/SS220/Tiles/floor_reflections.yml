@@ -1,0 +1,51 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: floorReflectionMaterial
+  id: BrushedSteel
+  reflectivity: 0.34
+  tiles:
+  - FloorSteel
+  - FloorSteelMini
+  - FloorSteelMono
+  - FloorSteelDiagonal
+  - FloorSteelOffset
+  - FloorSteelHerringbone
+  - FloorSteelDiagonalMini
+  - FloorWhite
+  - FloorWhiteMini
+  - FloorWhiteMono
+  - FloorWhiteDiagonal
+  - FloorWhiteOffset
+  - FloorWhiteHerringbone
+  - FloorWhiteDiagonalMini
+  - FloorDark
+  - FloorDarkMini
+  - FloorDarkMono
+  - FloorDarkDiagonal
+  - FloorDarkOffset
+  - FloorDarkHerringbone
+  - FloorDarkDiagonalMini
+
+- type: floorReflectionMaterial
+  id: PolishedStone
+  reflectivity: 0.46
+  tiles:
+  - FloorWhiteMarble
+  - FloorDarkMarble
+  - FloorMarbleBlack
+  - FloorMarbleWhite
+  - FloorGold
+  - FloorSilver
+
+- type: floorReflectionMaterial
+  id: Glass
+  reflectivity: 0.56
+  tiles:
+  - FloorGlass
+  - FloorRGlass
+  - FloorShuttleGlass
+  - FloorRedGlass
+  - FloorPGlass
+  - FloorUGlass
+  - FloorRPGlass
+  - FloorRUGlass

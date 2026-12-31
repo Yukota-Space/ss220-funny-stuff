@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.SS220.Shlepovend;
 
 /// <summary>
-/// Defines a group of Shlepovend rewards, its access requirements, and its round-start token allowance.
+/// Defines a group of Shlepovend rewards and their access requirements.
 /// </summary>
 [Prototype("ShlepaRewardGroup")]
 public sealed partial class ShlepaRewardGroupPrototype : IPrototype
@@ -17,7 +17,7 @@ public sealed partial class ShlepaRewardGroupPrototype : IPrototype
     public string ID { get; private set; } = default!;
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
-    public int RoundstartTokens = 0;
+    public bool PublicCatalog = false;
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
     public Dictionary<EntProtoId, int> Rewards = new();
@@ -33,13 +33,6 @@ public sealed partial class ShlepaRewardGroupPrototype : IPrototype
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
     public string Name = "";
-
-    /// <summary>
-    /// Checks whether you need an exact role, not any tier higher than required.
-    /// Use this for stuff like developer rewards.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly), DataField]
-    public bool IsExactRoleRequired = false;
 
     /// <summary>
     /// Is this group hidden from shlepovend when the requirement is not met.

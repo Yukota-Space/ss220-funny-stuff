@@ -1,0 +1,69 @@
+- type: entity
+  id: BaseRaidHumanDebugSpawner
+  parent: MarkerBase
+  abstract: true
+  suffix: debug
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+
+- type: entity
+  id: SpawnRaidHumanOperative
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (operative)
+  components:
+  - type: RaidDebugSpawner
+    role: Operative
+
+- type: entity
+  id: SpawnRaidHumanCommander
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (commander)
+  components:
+  - type: RaidDebugSpawner
+    role: Commander
+    difficulty: 0.72
+
+- type: entity
+  id: SpawnRaidHumanAssault
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (assault)
+  components:
+  - type: RaidDebugSpawner
+    role: Assault
+
+- type: entity
+  id: SpawnRaidHumanMedic
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (medic)
+  components:
+  - type: RaidDebugSpawner
+    role: Medic
+    difficulty: 0.72
+
+- type: entity
+  id: SpawnRaidHumanEngineer
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (engineer)
+  components:
+  - type: RaidDebugSpawner
+    role: Engineer
+
+- type: entity
+  id: SpawnRaidHumanPilot
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (pilot)
+  components:
+  - type: RaidDebugSpawner
+    role: Pilot
+
+- type: entity
+  id: SpawnRaidHumanScout
+  parent: BaseRaidHumanDebugSpawner
+  name: raider (scout)
+  components:
+  - type: RaidDebugSpawner
+    role: Scout

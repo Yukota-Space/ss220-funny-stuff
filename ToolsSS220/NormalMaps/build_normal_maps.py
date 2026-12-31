@@ -8,6 +8,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from station_materials import station_tiles
+
 
 TEXTURES = Path(__file__).resolve().parents[2] / "Resources" / "Textures"
 NORMALS = TEXTURES / "SS220" / "NormalMaps"
@@ -127,6 +129,48 @@ def write_or_check(path, normal, check):
     sidecar.write_text(SIDECAR, encoding="utf-8", newline="\n")
 
 
+
+def tactical_board_map():
+    directory = TEXTURES / "SS220" / "Objects" / "Misc" / "sec_tacmap.rsi"
+    source = open_rgba(directory / "map.png")
+    coverage = source.getchannel("A")
+    bounds = coverage.getbbox()
+    if bounds is None:
+        raise ValueError("Tactical board has no silhouette")
+    for state in ("map_nox", "map_axioma", "map_eclipse"):
+        variant = open_rgba(directory / f"{state}.png")
+        if variant.size != source.size or variant.getchannel("A").tobytes() != coverage.tobytes():
+            raise ValueError(f"{state}: frame can no longer share the tactical board normal map")
+    left, top, right, bottom = bounds
+    def rim(x, y):
+        distance = min(x - left, right - 1 - x, y - top, bottom - 1 - y)
+        return 1.15 if distance == 0 else (0.35 if distance == 1 else 0.0)
+    heights = [rim(x, y) for y in range(source.height) for x in range(source.width)]
+    return bake(source, heights, tile_strip=False)
+
+
+def bake_station_tiles(check):
+    directory = TEXTURES / "SS220" / "Tiles"
+    registry = TEXTURES.parent / "Prototypes" / "SS220" / "Tiles" / "station_material_normals.yml"
+    rows = []
+    unique = {}
+    for tile_id, source_name, palette in station_tiles():
+        normal = material_map(directory / f"{source_name}.png", palette)
+        # An identical image, including alpha and every variant, needs one GPU texture.
+        key = normal.size, normal.tobytes()
+        if key not in unique:
+            unique[key] = source_name
+            write_or_check(NORMALS / f"{source_name}.png", normal, check)
+        rows.append(f"- type: tileNormalMap\n  id: {tile_id}\n  normal: /Textures/SS220/NormalMaps/{unique[key]}.png")
+    content = HEADER + "\n\n" + "\n\n".join(rows) + "\n"
+    if check:
+        if registry.read_text(encoding="utf-8") != content:
+            raise ValueError(f"{registry}: tile bindings do not match material recipes")
+    else:
+        registry.write_text(content, encoding="utf-8", newline="\n")
+    return len(rows), len(unique)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify assets without writing")
@@ -159,7 +203,10 @@ def main():
     for path, palette in recipes:
         write_or_check(NORMALS / path.name, material_map(path, palette), args.check)
     write_or_check(NORMALS / "evidence_board.png", evidence_board_map(), args.check)
-    print(f"{'Verified' if args.check else 'Baked'} {len(recipes)} tile strips and one sprite normal map.")
+    write_or_check(NORMALS / "tactical_board.png", tactical_board_map(), args.check)
+    tiles, new_maps = bake_station_tiles(args.check)
+    print(f"{'Verified' if args.check else 'Baked'} {len(recipes) + new_maps} tile strips "
+          f"(including {tiles} extended tile bindings) and 2 sprite normal maps.")
 
 
 if __name__ == "__main__":

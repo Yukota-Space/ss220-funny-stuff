@@ -5,7 +5,6 @@
                  SetSize="102 118" Margin="0 0 5 5" RectClipContent="True" ModulateSelfOverride="#FFFFFF">
     <BoxContainer Orientation="Vertical" SeparationOverride="0">
         <BoxContainer Margin="5 0" SetHeight="22" SeparationOverride="3">
-            <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="#F3CB74"/>
             <Label Name="PriceLabel" HorizontalExpand="True" Align="Right" VerticalAlignment="Center"
                    StyleClasses="LabelSubText" FontColorOverride="#F0E9DB"/>
         </BoxContainer>

@@ -21,9 +21,7 @@
 
 - type: loadout
   id: CyberGlassesEngineer
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     eyes: ClothingSponsorCyberEngVisor
 
@@ -63,8 +61,6 @@
 # Outerclothing
 - type: loadout
   id: CyberJacketEngineer
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: BigShlopaSponsorTier
+  effects: []
   equipment:
     outerClothing: ClothingSponsorCyberJacketEng

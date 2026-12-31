@@ -1,0 +1,353 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: tileNormalMap
+  id: FloorSteelCalifornia
+  normal: /Textures/SS220/NormalMaps/steel_california.png
+
+- type: tileNormalMap
+  id: FloorSteelEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorSteelMixedBricks
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks.png
+
+- type: tileNormalMap
+  id: FloorSteelMixedBricksMini
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks_mini.png
+
+- type: tileNormalMap
+  id: FloorSteelMixedPavementHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSteelMixedPavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorSteelShiftedEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_shifted_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorSteelShiftedMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSteelShiftedMiniVertical
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorDarkCalifornia
+  normal: /Textures/SS220/NormalMaps/steel_california.png
+
+- type: tileNormalMap
+  id: FloorDarkEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorDarkMixedBricks
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks.png
+
+- type: tileNormalMap
+  id: FloorDarkMixedBricksMini
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks_mini.png
+
+- type: tileNormalMap
+  id: FloorDarkMixedPavementHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_horizontal.png
+
+- type: tileNormalMap
+  id: FloorDarkMixedPavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorDarkShiftedEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_shifted_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorDarkShiftedMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorDarkShiftedMiniVertical
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorWhiteCalifornia
+  normal: /Textures/SS220/NormalMaps/steel_california.png
+
+- type: tileNormalMap
+  id: FloorWhiteEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorWhiteMixedBricks
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks.png
+
+- type: tileNormalMap
+  id: FloorWhiteMixedBricksMini
+  normal: /Textures/SS220/NormalMaps/steel_mixed_bricks_mini.png
+
+- type: tileNormalMap
+  id: FloorWhiteMixedPavementHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_horizontal.png
+
+- type: tileNormalMap
+  id: FloorWhiteMixedPavementVertical
+  normal: /Textures/SS220/NormalMaps/steel_mixed_pavement_vertical.png
+
+- type: tileNormalMap
+  id: FloorWhiteShiftedEightBricks
+  normal: /Textures/SS220/NormalMaps/steel_shifted_eight_bricks.png
+
+- type: tileNormalMap
+  id: FloorWhiteShiftedMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorWhiteShiftedMiniVertical
+  normal: /Textures/SS220/NormalMaps/steel_shifted_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorFreezer
+  normal: /Textures/SS220/NormalMaps/freezer.png
+
+- type: tileNormalMap
+  id: FloorFreezerHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_horizontal.png
+
+- type: tileNormalMap
+  id: FloorFreezerMini
+  normal: /Textures/SS220/NormalMaps/freezer_mini.png
+
+- type: tileNormalMap
+  id: FloorFreezerMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorFreezerMiniVertical
+  normal: /Textures/SS220/NormalMaps/freezer_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorFreezerMono
+  normal: /Textures/SS220/NormalMaps/freezer_mono.png
+
+- type: tileNormalMap
+  id: FloorFreezerVertical
+  normal: /Textures/SS220/NormalMaps/freezer_vertical.png
+
+- type: tileNormalMap
+  id: FloorSanitary
+  normal: /Textures/SS220/NormalMaps/freezer.png
+
+- type: tileNormalMap
+  id: FloorSanitaryHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSanitaryMini
+  normal: /Textures/SS220/NormalMaps/freezer_mini.png
+
+- type: tileNormalMap
+  id: FloorSanitaryMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSanitaryMiniVertical
+  normal: /Textures/SS220/NormalMaps/freezer_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorSanitaryMono
+  normal: /Textures/SS220/NormalMaps/freezer_mono.png
+
+- type: tileNormalMap
+  id: FloorSanitaryVertical
+  normal: /Textures/SS220/NormalMaps/freezer_vertical.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDark
+  normal: /Textures/SS220/NormalMaps/freezer.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkMini
+  normal: /Textures/SS220/NormalMaps/freezer_mini.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkMiniVertical
+  normal: /Textures/SS220/NormalMaps/freezer_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkMono
+  normal: /Textures/SS220/NormalMaps/freezer_mono.png
+
+- type: tileNormalMap
+  id: FloorSanitaryDarkVertical
+  normal: /Textures/SS220/NormalMaps/freezer_vertical.png
+
+- type: tileNormalMap
+  id: FloorShowroom
+  normal: /Textures/SS220/NormalMaps/freezer.png
+
+- type: tileNormalMap
+  id: FloorShowroomHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_horizontal.png
+
+- type: tileNormalMap
+  id: FloorShowroomMini
+  normal: /Textures/SS220/NormalMaps/freezer_mini.png
+
+- type: tileNormalMap
+  id: FloorShowroomMiniHorizontal
+  normal: /Textures/SS220/NormalMaps/freezer_mini_horizontal.png
+
+- type: tileNormalMap
+  id: FloorShowroomMiniVertical
+  normal: /Textures/SS220/NormalMaps/freezer_mini_vertical.png
+
+- type: tileNormalMap
+  id: FloorShowroomMono
+  normal: /Textures/SS220/NormalMaps/freezer_mono.png
+
+- type: tileNormalMap
+  id: FloorShowroomVertical
+  normal: /Textures/SS220/NormalMaps/freezer_vertical.png
+
+- type: tileNormalMap
+  id: FloorTechMaint2
+  normal: /Textures/SS220/NormalMaps/steel_maint.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_maint_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintMini
+  normal: /Textures/SS220/NormalMaps/steel_maint_mini.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintMono
+  normal: /Textures/SS220/NormalMaps/steel_maint_mono.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintVertical
+  normal: /Textures/SS220/NormalMaps/steel_maint_vertical.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintDrainHorizontal
+  normal: /Textures/SS220/NormalMaps/steel_maint_drain_horizontal.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintDrainMiddle
+  normal: /Textures/SS220/NormalMaps/steel_maint_drain_middle.png
+
+- type: tileNormalMap
+  id: FloorSteelMaintDrainVertical
+  normal: /Textures/SS220/NormalMaps/steel_maint_drain_vertical.png
+
+- type: tileNormalMap
+  id: FloorTechMaint
+  normal: /Textures/SS220/NormalMaps/tech_maint.png
+
+- type: tileNormalMap
+  id: FloorTechMaintHorizontal
+  normal: /Textures/SS220/NormalMaps/tech_maint_horizontal.png
+
+- type: tileNormalMap
+  id: FloorTechMaintMini
+  normal: /Textures/SS220/NormalMaps/tech_maint_mini.png
+
+- type: tileNormalMap
+  id: FloorTechMaintMono
+  normal: /Textures/SS220/NormalMaps/tech_maint_mono.png
+
+- type: tileNormalMap
+  id: FloorTechMaintVertical
+  normal: /Textures/SS220/NormalMaps/tech_maint_vertical.png
+
+- type: tileNormalMap
+  id: FloorTechMaintDrainHorizontal
+  normal: /Textures/SS220/NormalMaps/tech_maint_drain_horizontal.png
+
+- type: tileNormalMap
+  id: FloorTechMaintDrainMiddle
+  normal: /Textures/SS220/NormalMaps/tech_maint_drain_middle.png
+
+- type: tileNormalMap
+  id: FloorTechMaintDrainVertical
+  normal: /Textures/SS220/NormalMaps/tech_maint_drain_vertical.png
+
+- type: tileNormalMap
+  id: FloorTechMaint3
+  normal: /Textures/SS220/NormalMaps/grating_maint.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintHorizontal
+  normal: /Textures/SS220/NormalMaps/grating_maint_horizontal.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintMini
+  normal: /Textures/SS220/NormalMaps/steel_maint_mini.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintMono
+  normal: /Textures/SS220/NormalMaps/grating_maint_mono.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintVertical
+  normal: /Textures/SS220/NormalMaps/grating_maint_vertical.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintDrainHorizontal
+  normal: /Textures/SS220/NormalMaps/grating_maint_drain_horizontal.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintDrainMiddle
+  normal: /Textures/SS220/NormalMaps/grating_maint_drain_middle.png
+
+- type: tileNormalMap
+  id: FloorGratingMaintDrainVertical
+  normal: /Textures/SS220/NormalMaps/grating_maint_drain_vertical.png
+
+- type: tileNormalMap
+  id: FloorBar
+  normal: /Textures/SS220/NormalMaps/bar.png
+
+- type: tileNormalMap
+  id: FloorSteelCheckerLight
+  normal: /Textures/SS220/NormalMaps/bar.png
+
+- type: tileNormalMap
+  id: FloorKitchen
+  normal: /Textures/SS220/NormalMaps/bar.png
+
+- type: tileNormalMap
+  id: FloorKitchenRed
+  normal: /Textures/SS220/NormalMaps/bar.png
+
+- type: tileNormalMap
+  id: FloorWoodParquet
+  normal: /Textures/SS220/NormalMaps/wood_parquet.png
+
+- type: tileNormalMap
+  id: FloorWoodParquetBlack
+  normal: /Textures/SS220/NormalMaps/wood_parquet_black.png
+
+- type: tileNormalMap
+  id: FloorWoodParquetDark
+  normal: /Textures/SS220/NormalMaps/wood_parquet_black.png
+
+- type: tileNormalMap
+  id: FloorWoodParquetLight
+  normal: /Textures/SS220/NormalMaps/wood_parquet_black.png
+
+- type: tileNormalMap
+  id: FloorWoodParquetRed
+  normal: /Textures/SS220/NormalMaps/wood_parquet_black.png

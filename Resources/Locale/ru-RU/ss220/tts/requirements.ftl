@@ -7,11 +7,6 @@ tts-sex-requirement-blacklist-not-pass = Использование голоса
     *[other] полов: { $sexesList }.
 }
 
-tts-sponsor-requirement-whitelist-not-pass = Для использования голоса необходим уровень подписки { $isExact ->
-    [true] { $sponsorTier }.
-    *[false] { $sponsorTier } или выше.
- }
-tts-sponsor-requirement-blacklist-not-pass = Использованеи голоса недоступно для игроков с уровнем подписки { $isExact ->
-    [true] { $sponsorTier }.
-    *[false] { $sponsorTier } и выше.
- }
+tts-sponsor-requirement-whitelist-not-pass = Для этого голоса требуется роль команды: { $sponsorTier }.
+tts-sponsor-requirement-blacklist-not-pass = Этот голос недоступен для роли команды: { $sponsorTier }.
+tts-retired-role-requirement = Этот голос недоступен в данной сборке.

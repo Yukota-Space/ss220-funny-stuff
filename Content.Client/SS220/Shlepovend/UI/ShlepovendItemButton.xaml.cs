@@ -30,7 +30,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
     private float _captionScale;
 
     private EntityUid? _item;
-    private readonly bool _hasTier;
+    private readonly bool _groupAvailable;
 
     public EntProtoId ItemPrototypeId { get; }
     public ProtoId<ShlepaRewardGroupPrototype> RewardGroup { get; }
@@ -40,7 +40,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
     public string Description { get; }
     public int Price { get; }
 
-    public ShlepovendItemButton(ShlepaRewardGroupPrototype group, EntityPrototype prototype, bool hasTier, string? tier)
+    public ShlepovendItemButton(ShlepaRewardGroupPrototype group, EntityPrototype prototype, bool groupAvailable)
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
@@ -49,7 +49,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         RewardGroup = group.ID;
         ItemPrototypeId = prototype.ID;
         Price = group.Rewards[ItemPrototypeId];
-        _hasTier = hasTier;
+        _groupAvailable = groupAvailable;
         if (prototype.TryGetComponent<ClothingComponent>(out var clothing, _entMan.ComponentFactory))
             Slots = clothing.Slots;
 
@@ -57,13 +57,12 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         Description = prototype.Description;
         NameLabel.Text = ItemName;
         PriceLabel.Text = Loc.GetString("shlepovend-price", ("tokens", Price));
-        TierLabel.Text = tier;
-        ToolTip = ItemName + Environment.NewLine + group.Name + Environment.NewLine + PriceLabel.Text;
+        ToolTip = ItemName + Environment.NewLine + PriceLabel.Text;
     }
 
     public void UpdateAccess(ShlepaRewardGroupPrototype group, ProtoId<JobPrototype>? job)
     {
-        HasAccess = _hasTier && SharedShlepovendSystem.IsJobAllowed(group, ItemPrototypeId, job);
+        HasAccess = _groupAvailable && SharedShlepovendSystem.IsJobAllowed(group, ItemPrototypeId, job);
     }
 
     public void SetAvailable(bool available)

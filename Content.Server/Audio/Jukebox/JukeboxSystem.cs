@@ -1,4 +1,5 @@
 using Content.Server.Power.Components;
+using Content.Server.SS220.StationMusic;
 using Content.Server.Power.EntitySystems;
 using Content.Server.SS220.Acoustics;
 using Content.Shared.Audio.Jukebox;
@@ -13,6 +14,7 @@ namespace Content.Server.Audio.Jukebox;
 public sealed class JukeboxSystem : SharedJukeboxSystem
 {
     [Dependency] private readonly StationSpeakerSystem _speakers = default!; //SS220-station-acoustics
+    [Dependency] private readonly StationMusicSystem _imported = default!;
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
     [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
 
@@ -61,7 +63,10 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
     //SS220-jukebox-tweak-begin
     private void OnJukeboxSetGain(EntityUid uid, JukeboxComponent component, JukeboxSetGainMessage args)
     {
+        if (!float.IsFinite(args.Gain))
+            return;
         var gain = Math.Clamp(args.Gain, 0f, 1f);
+        _imported.SetGain(uid, gain);
         Audio.SetGain(component.AudioStream, gain);
         component.Gain = gain;
         Dirty(uid, component);
@@ -111,6 +116,7 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
 
     private void OnComponentShutdown(Entity<JukeboxComponent> ent, ref ComponentShutdown args)
     {
+        _imported.Stop(ent);
         ent.Comp.AudioStream = Audio.Stop(ent.Comp.AudioStream);
     }
 
@@ -142,6 +148,7 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
+        _imported.Stop(ent);
         if (!Audio.IsPlaying(ent.Comp.AudioStream))
         {
             ent.Comp.SelectedSongId = track;
@@ -161,6 +168,8 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
+        if (_imported.TrySetPlaying(ent, true))
+            return true;
         if (Exists(ent.Comp.AudioStream))
         {
             Audio.SetState(ent.Comp.AudioStream, AudioState.Playing);
@@ -187,6 +196,7 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         if (!Resolve(entity, ref entity.Comp, logMissing: false))
             return;
 
+        _imported.Stop(entity);
         Audio.SetState(entity.Comp.AudioStream, AudioState.Stopped);
     }
 
@@ -198,7 +208,8 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         if (!Resolve(entity, ref entity.Comp, logMissing: false))
             return;
 
-        Audio.SetState(entity.Comp.AudioStream, AudioState.Paused);
+        if (!_imported.TrySetPlaying(entity, false))
+            Audio.SetState(entity.Comp.AudioStream, AudioState.Paused);
     }
 
     /// <summary>
@@ -212,6 +223,19 @@ public sealed class JukeboxSystem : SharedJukeboxSystem
         if (!Resolve(entity, ref entity.Comp))
             return;
 
-        Audio.SetPlaybackPosition(entity.Comp.AudioStream, songTime);
+        if (!_imported.TrySeek(entity, songTime))
+            Audio.SetPlaybackPosition(entity.Comp.AudioStream, songTime);
+    }
+
+    public float BeginImportedTrack(Entity<JukeboxComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return 0f;
+        ent.Comp.AudioStream = Audio.Stop(ent.Comp.AudioStream);
+        ent.Comp.SelectedSongId = null;
+        DirectSetVisualState(ent, JukeboxVisualState.Select);
+        ent.Comp.Selecting = true;
+        Dirty(ent);
+        return ent.Comp.Gain;
     }
 }

@@ -196,6 +196,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.UseItemInHand);
             AddButton(ContentKeyFunctions.AltUseItemInHand);
             AddButton(KeyFunctions220.UseGunInHand);//SS220 weapon overhaul
+            AddButton(KeyFunctions220.ToggleGunBolt); //SS220-gun-bolt-bind
             AddButton(KeyFunctions220.ToggleOffset);//SS220 weapon overhaul
             AddButton(KeyFunctions220.ToggleActiveBlocking);//SS220 shield rework
             AddButton(ContentKeyFunctions.ActivateItemInWorld);

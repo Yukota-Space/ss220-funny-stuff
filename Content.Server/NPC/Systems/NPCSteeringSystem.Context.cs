@@ -96,8 +96,10 @@ public sealed partial class NPCSteeringSystem
         float moveSpeed,
         Span<float> interest,
         float frameTime,
-        ref bool forceSteer)
+        ref bool forceSteer,
+        out bool waitingAtRaidDoor)
     {
+        waitingAtRaidDoor = false;
         var ourCoordinates = xform.Coordinates;
         var destinationCoordinates = steering.Coordinates;
         var inLos = true;
@@ -214,15 +216,14 @@ public sealed partial class NPCSteeringSystem
                 // Ignore stuck while handling obstacles.
                 ResetStuck(steering, ourCoordinates);
                 SteeringObstacleStatus status;
+                var raidDoor = steering.RaidDoorCosts != null && (node.Data.Flags & PathfindingBreadcrumbFlag.Door) != 0;
 
                 // Breaking behaviours and the likes.
                 lock (_obstacles)
                 {
                     // We're still coming to a stop so wait for the do_after.
-                    if (body.LinearVelocity.LengthSquared() > 0.01f)
-                    {
+                    if (!raidDoor && body.LinearVelocity.LengthSquared() > 0.01f)
                         return true;
-                    }
 
                     status = TryHandleFlags(uid, steering, node);
                 }
@@ -239,6 +240,7 @@ public sealed partial class NPCSteeringSystem
                         steering.Status = SteeringStatus.NoPath;
                         return false;
                     case SteeringObstacleStatus.Continuing:
+                        waitingAtRaidDoor = raidDoor;
                         CheckPath(uid, steering, xform, needsPath, targetDistance);
                         return true;
                     default:
